@@ -1,12 +1,49 @@
-# GrowUp – Custom SEO Plan
+# GrowUp — Audit Library
 
-Vite + React + TypeScript + Tailwind + React Router. Homepage plus 3 full article pages.
+A dedicated platform for B2B SaaS sample audits and private client audit reports.
 
-```bash
+Production domain:
+https://audits.seo-growup.com
+
+## Audit types
+
+- SEO audit
+- Content audit
+- AI search visibility audit
+- Technical SEO audit
+- Conversion audit
+
+## Routes
+
+- /samples
+- /samples/:auditType
+- /clients/:companyName
+- /clients/:companyName/:auditType
+
+## Design reference
+
+The existing Ben SEO plan is preserved at:
+
+/samples/thanksben
+
+## Technology
+
+- React
+- TypeScript
+- Vite
+- React Router
+- Tailwind CSS
+
+## Local development
+
 npm install
 npm run dev
-```
 
-- Edit articles in `src/data/articles.ts`
-- Edit contact link / brand in `src/data/site.ts`
-- Illustrations are inline SVG in `src/components/Art.tsx` (no external images)
+## Production build
+
+npm run build
+
+## Client access
+
+Private client reports require server-side authentication
+and client-specific access permissions before deployment.

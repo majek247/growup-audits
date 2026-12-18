@@ -16,7 +16,7 @@ export function Seo({
   title,
   description,
   path,
-  image = "/images/blackglogo.png",
+  image = "/images/growupblacklogotransparent.png",
   type = "article",
 }: SeoProps) {
   const url = `${SITE_URL}${path}`;

@@ -1,16 +1,44 @@
+
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
+
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import { Seo } from "./components/Seo";
 import Home from "./pages/Home";
 import ThanksBen from "./samples/thanksben/ThanksBen";
+import AuditPlaceholder from "./pages/AuditPlaceholder";
+
+const auditTypes = [
+  {
+    slug: "seo-audit",
+    title: "SEO Audit",
+  },
+  {
+    slug: "content-audit",
+    title: "Content Audit",
+  },
+  {
+    slug: "ai-search-visibility-audit",
+    title: "AI Search Visibility Audit",
+  },
+  {
+    slug: "technical-seo-audit",
+    title: "Technical SEO Audit",
+  },
+  {
+    slug: "conversion-audit",
+    title: "Conversion Audit",
+  },
+];
 
 function ScrollTop() {
   const { pathname } = useLocation();
+
   useEffect(() => {
     window.scrollTo(0, 0);
   }, [pathname]);
+
   return null;
 }
 
@@ -21,38 +49,47 @@ export default function App() {
     pathname === "/samples" ||
     pathname.startsWith("/samples/");
 
+  const isClientPage =
+    pathname === "/clients" ||
+    pathname.startsWith("/clients/");
+
+  const isWorkspace = isSamplePage || isClientPage;
+
   return (
     <>
       <ScrollTop />
-    
-{!isSamplePage && <Nav />}
+
+      {!isWorkspace && <Nav />}
 
       <Routes>
-
+        {/* EXISTING HOMEPAGE */}
         <Route
           path="/"
           element={
             <>
-        
-
-
-
-<Seo
-  title="Free B2B SaaS SEO Plan & 90-Day Roadmap | GrowUp"
-  description="Get a free, tailored 90-day B2B SaaS SEO plan with priority keywords, recommended pages, competitor opportunities and a roadmap for growing qualified pipeline."
-  path="/"
-  type="website"
-/>
-
-
-
+              <Seo
+                title="Free B2B SaaS SEO Plan & 90-Day Roadmap | GrowUp"
+                description="Get a free, tailored 90-day B2B SaaS SEO plan with priority keywords, recommended pages, competitor opportunities and a roadmap for growing qualified pipeline."
+                path="/"
+                type="website"
+              />
               <Home />
             </>
           }
-
         />
 
-        {/* THANKSBEN SAMPLE */}
+        {/* SAMPLE AUDIT LIBRARY */}
+        <Route
+          path="/samples"
+          element={
+            <AuditPlaceholder
+              title="GrowUp Audit Library"
+              description="Explore our sample SEO, content, AI search visibility, technical SEO and conversion audits."
+            />
+          }
+        />
+
+        {/* EXISTING BEN DESIGN REFERENCE */}
         <Route
           path="/samples/thanksben"
           element={
@@ -68,28 +105,68 @@ export default function App() {
           }
         />
 
+        {/* PUBLIC SAMPLE AUDITS */}
+        {auditTypes.map((audit) => (
+          <Route
+            key={`sample-${audit.slug}`}
+            path={`/samples/${audit.slug}`}
+            element={
+              <AuditPlaceholder
+                title={`Sample ${audit.title}`}
+              />
+            }
+          />
+        ))}
+
+        {/* CLIENT ACCESS PLACEHOLDER */}
+        <Route
+          path="/clients"
+          element={
+            <AuditPlaceholder
+              title="Client Access"
+              description="Client authentication is not yet configured."
+            />
+          }
+        />
+
+        {/* CLIENT WORKSPACE */}
+        <Route
+          path="/clients/:companyName"
+          element={
+            <AuditPlaceholder
+              title="Client Workspace"
+              description="Client authentication is not yet configured."
+            />
+          }
+        />
+
+        {/* CLIENT AUDIT ROUTES */}
+        {auditTypes.map((audit) => (
+          <Route
+            key={`client-${audit.slug}`}
+            path={`/clients/:companyName/${audit.slug}`}
+            element={
+              <AuditPlaceholder
+                title={audit.title}
+                description="Private report access will be available once authentication is configured."
+              />
+            }
+          />
+        ))}
+
+        {/* 404 */}
         <Route
           path="*"
-
           element={
-            <>
-
-
-            <Seo
-  title="Page Not Found | GrowUp"
-  description="This page doesn't exist. Return to GrowUp's free B2B SaaS SEO plan and explore your next 90 days of organic growth priorities."
-  path="/"
-  type="website"
-/>
-
-              <Home />
-            </>
+            <AuditPlaceholder
+              title="Page Not Found"
+              description="The requested page does not exist."
+            />
           }
         />
       </Routes>
-     
-{!isSamplePage && <Footer />}
 
+      {!isWorkspace && <Footer />}
     </>
   );
 }
