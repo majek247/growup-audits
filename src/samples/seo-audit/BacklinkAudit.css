@@ -1,0 +1,480 @@
+ 
+/* GrowUp backlink audit */
+
+.ga-backlink {
+  background: #fafbf9;
+}
+
+/* Overview */
+
+.ga-backlink-overview {
+  display: grid;
+  grid-template-columns: 0.8fr 0.8fr 1.4fr;
+  align-items: center;
+  gap: 30px;
+  padding: 20px 0;
+}
+
+.ga-backlink-total > strong {
+  display: block;
+  color: #011522;
+  font-size: clamp(64px, 7vw, 100px);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.07em;
+}
+
+.ga-backlink-total > p {
+  color: #5c7073;
+  font-size: 13px;
+  line-height: 1.8;
+  margin-top: 15px;
+  max-width: 230px;
+}
+
+.ga-backlink-donut {
+  width: 100%;
+  max-width: 230px;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  margin: 0 auto;
+}
+
+.ga-backlink-donut > div {
+  width: 72%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #fff;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+
+.ga-backlink-donut strong {
+  font-size: 40px;
+  font-weight: 800;
+  line-height: 1;
+  color: #011522;
+}
+
+.ga-backlink-donut span {
+  font-size: 11px;
+  color: #5c7073;
+  margin-top: 6px;
+}
+
+.ga-backlink-legend {
+  display: grid;
+  gap: 16px;
+}
+
+.ga-backlink-legend > div {
+  display: grid;
+  grid-template-columns: 11px 1fr 30px 45px;
+  align-items: center;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.ga-backlink-legend i {
+  width: 11px;
+  height: 11px;
+  border-radius: 2px;
+}
+
+.ga-backlink-legend strong,
+.ga-backlink-legend small {
+  text-align: right;
+}
+
+.ga-backlink-legend strong {
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.ga-backlink-legend small {
+  color: #5c7073;
+  font-size: 11px;
+}
+
+/* Acquisition strategies */
+
+.ga-backlink-strategies {
+  margin-top: 45px;
+}
+
+.ga-backlink-strategy {
+  padding: clamp(22px, 3vw, 34px);
+  background: #fff;
+  border: 1px solid #dce7e4;
+  border-radius: 10px;
+  margin-bottom: 18px;
+}
+
+.ga-backlink-strategy-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.ga-backlink-strategy-header > span {
+  width: 43px;
+  height: 43px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  background: #167273;
+  color: #fff;
+  border-radius: 6px;
+  font-weight: 800;
+}
+
+.ga-backlink-strategy-header small {
+  display: block;
+  color: #167273;
+  font-size: 10px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.ga-backlink-strategy-header h3 {
+  font-size: clamp(19px, 2vw, 26px);
+  font-weight: 700;
+}
+
+.ga-backlink-strategy-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.ga-backlink-strategy-metrics > div {
+  background: #f3f9f5;
+  border: 1px solid #dce7e4;
+  border-radius: 7px;
+  padding: 22px;
+}
+
+.ga-backlink-strategy-metrics span {
+  display: block;
+  color: #5c7073;
+  font-size: 12px;
+  margin-bottom: 9px;
+}
+
+.ga-backlink-strategy-metrics strong {
+  color: #011522;
+  font-size: 36px;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.ga-backlink-strategy-details {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr;
+  gap: 30px;
+  margin-top: 25px;
+}
+
+.ga-backlink-strategy-details h4,
+.ga-backlink-detail h4 {
+  font-size: 14px;
+  font-weight: 700;
+  margin: 18px 0 10px;
+}
+
+.ga-backlink-strategy-details p,
+.ga-backlink-detail p {
+  color: #435f60;
+  font-size: 13px;
+  line-height: 1.85;
+}
+
+.ga-backlink-targets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.ga-backlink-targets a {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 12px;
+  background: #f3f9f5;
+  border: 1px solid #dce7e4;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 700;
+  color: #167273;
+}
+
+.ga-backlink-targets a:hover {
+  border-color: #167273;
+}
+
+.ga-backlink-resources {
+  background: #f3f9f5;
+  border-radius: 7px;
+  padding: 20px 24px;
+}
+
+/* Prospect register */
+
+.ga-backlink-register {
+  margin-top: 35px;
+}
+
+.ga-backlink-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 15px;
+}
+
+.ga-backlink-search {
+  display: flex;
+  align-items: center;
+  flex: 1;
+  min-width: 220px;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid #dce7e4;
+  border-radius: 6px;
+  color: #5c7073;
+}
+
+.ga-backlink-search input {
+  background: transparent;
+  border: 0;
+  width: 100%;
+  color: #011522;
+  font-size: 12px;
+}
+
+.ga-backlink-search input:focus {
+  outline: none;
+}
+
+.ga-backlink-search:focus-within {
+  border-color: #167273;
+}
+
+.ga-backlink-toolbar select {
+  padding: 12px;
+  border: 1px solid #dce7e4;
+  border-radius: 6px;
+  background: #fff;
+  font-size: 12px;
+  color: #011522;
+}
+
+.ga-backlink-export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 16px;
+  min-height: 45px;
+  border-radius: 6px;
+  background: #167273;
+  color: #fff;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.ga-backlink-export:hover {
+  background: #105e5f;
+}
+
+.ga-backlink-export:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.ga-backlink-error {
+  color: #a32f38;
+  font-size: 12px;
+}
+
+.ga-backlink-count {
+  font-size: 11px;
+  color: #5c7073;
+  margin-bottom: 12px;
+}
+
+/* Register table */
+
+.ga-backlink-table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+  font-size: 12px;
+}
+
+.ga-backlink-table th {
+  background: #f3f9f5;
+  border-bottom: 1px solid #dce7e4;
+  padding: 15px;
+  text-align: left;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ga-backlink-table td {
+  padding: 16px 15px;
+  border-bottom: 1px solid #dce7e4;
+}
+
+.ga-backlink-selected,
+.ga-backlink-table tbody tr:hover {
+  background: #edf7f4;
+}
+
+.ga-backlink-domain {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  color: #167273;
+  background: transparent;
+  border: 0;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: left;
+}
+
+.ga-backlink-domain small {
+  color: #5c7073;
+  font-size: 9px;
+}
+
+.ga-backlink-priority {
+  display: inline-flex;
+  padding: 5px 11px;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 800;
+}
+
+.ga-backlink-priority.high {
+  background: #fbe9e9;
+  color: #a32f38;
+}
+
+.ga-backlink-priority.medium {
+  background: #fff3dc;
+  color: #94651b;
+}
+
+.ga-backlink-priority.low {
+  background: #e9f0ed;
+  color: #4b6661;
+}
+
+/* Selected prospect */
+
+.ga-backlink-detail {
+  margin-top: 26px;
+  padding: 28px;
+  border: 1px solid #dce7e4;
+  background: #f3f9f5;
+  border-radius: 8px;
+}
+
+.ga-backlink-detail h3 {
+  font-size: 26px;
+  font-weight: 700;
+}
+
+.ga-backlink-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.ga-backlink-detail-grid > div {
+  padding: 18px;
+  background: #fff;
+  border: 1px solid #dce7e4;
+  border-radius: 6px;
+}
+
+.ga-backlink-detail-grid span {
+  color: #5c7073;
+  display: block;
+  font-size: 11px;
+  margin-bottom: 8px;
+}
+
+.ga-backlink-detail-grid strong {
+  color: #011522;
+  font-size: 13px;
+}
+
+.ga-backlink-visit {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: #167273 !important;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 15px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1100px) {
+  .ga-backlink-overview {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .ga-backlink-legend {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 650px) {
+  .ga-backlink-overview,
+  .ga-backlink-strategy-details,
+  .ga-backlink-detail-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .ga-backlink-total {
+    text-align: center;
+  }
+
+  .ga-backlink-total > p {
+    max-width: 100%;
+  }
+
+  .ga-backlink-search {
+    flex-basis: 100%;
+  }
+
+  .ga-backlink-strategy-metrics > div {
+    padding: 14px;
+  }
+
+  .ga-backlink-detail {
+    padding: 18px;
+  }
+}
+
+@media print {
+  .ga-backlink-toolbar {
+    display: none;
+  }
+
+  .ga-backlink-strategy,
+  .ga-backlink-overview {
+    break-inside: avoid;
+  }
+}
