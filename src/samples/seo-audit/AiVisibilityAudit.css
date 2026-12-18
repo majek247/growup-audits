@@ -1,0 +1,11 @@
+/* Scope the sample audit adjustments to this section; retain the original Ben workspace styling. */
+.ga-audit .ava-section { padding:48px 0 76px; }
+.ava-section .ava-result-note { margin:0 0 16px; color:#49665f; background:#edf6f3; padding:12px 15px; border-radius:5px; font-size:12px; line-height:1.65; }
+.ava-section .av-source-url { overflow-wrap:anywhere; color:#167273; text-decoration:underline; text-underline-offset:3px; }
+.ava-section .av-fix-ref { display:inline-block; color:#167273; overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:3px; }
+.ava-section .ava-validation { font-size:12px; line-height:1.65; color:#4c6963; }
+.ava-section .av-maps code { white-space:normal; overflow-wrap:anywhere; }
+.ava-section .av-evidence blockquote { overflow-wrap:anywhere; }
+@media (max-width:768px) { .ga-audit .ava-section { padding:30px 0 48px; } }
+.ava-section .ava-example-summary { margin:12px 0; color:#163a36; font-size:14px; line-height:1.7; }
+.ava-section .ava-example-summary mark { color:inherit; background:#e3f0ec; }

@@ -1,791 +1,157 @@
-
-import { useState } from "react";
-import { Download, Search, ExternalLink } from "lucide-react";
+import { useMemo, useState } from "react";
+import ExcelJS from "exceljs";
+import { ArrowDownRight, ArrowUpRight, ChevronDown, Download, ExternalLink, Search, Link2 } from "lucide-react";
+import { GAINS, LOSSES, GAPS, type Gap } from "./BacklinkAuditData";
+import "./KeywordPriorities.css";
 import "./BacklinkAudit.css";
 
-const categories = [
-  {
-    name: "Marketing publications",
-    count: 24,
-    colour: "#167273",
-  },
-  {
-    name: "Software review websites",
-    count: 18,
-    colour: "#429B94",
-  },
-  {
-    name: "Technology partners",
-    count: 12,
-    colour: "#83C3BB",
-  },
-  {
-    name: "Industry associations and communities",
-    count: 8,
-    colour: "#A7D8D0",
-  },
-  {
-    name: "Other relevant websites",
-    count: 5,
-    colour: "#CBDDD8",
-  },
-];
+const PERIOD = "20 Sep – 18 Dec 2026";
+const dateLabel = (date: string) => new Date(date + "T12:00:00Z").toLocaleDateString("en-GB", { day:"numeric", month:"short", year:"numeric", timeZone:"UTC" });
+const host = (url: string) => new URL(url).hostname.replace(/^www\./, "");
 
-const opportunities = [
-  {
-    number: "01",
-    title: "Industry research and editorial coverage",
-    category: "Marketing publications",
-    identified: 24,
-    shortlisted: 8,
-    targets: [
-      {
-        name: "MarTech",
-        url: "https://martech.org/",
-      },
-      {
-        name: "MarketingProfs",
-        url: "https://www.marketingprofs.com/",
-      },
-      {
-        name: "Search Engine Land",
-        url: "https://searchengineland.com/",
-      },
-    ],
-    approach:
-      "Develop an original B2B marketing attribution benchmark report using appropriately anonymised and aggregated product data, where authorised and available. Explore which marketing channels and content formats appear throughout successful buying journeys, giving relevant industry publications original research they could reference.",
-    resources:
-      "Data analysis, research production, editorial design and digital PR outreach.",
-    deliverable:
-      "B2B Marketing Attribution Benchmark Report",
-  },
-  {
-    number: "02",
-    title: "Technology partner coverage",
-    category: "Technology partners",
-    identified: 12,
-    shortlisted: 5,
-    targets: [
-      {
-        name: "HubSpot",
-        url: "https://www.hubspot.com/",
-      },
-      {
-        name: "Slack",
-        url: "https://slack.com/",
-      },
-    ],
-    approach:
-      "Review eligibility for relevant integration directories, partner listings, technical guides and joint customer case studies. Prioritise opportunities supported by AttributeIQ's existing integrations and documented product capabilities.",
-    resources:
-      "Partnership management, product documentation, technical support and customer marketing.",
-    deliverable:
-      "Integration and technology partnership outreach programme",
-  },
-  {
-    number: "03",
-    title: "Software discovery and customer reviews",
-    category: "Software review websites",
-    identified: 18,
-    shortlisted: 6,
-    targets: [
-      {
-        name: "G2",
-        url: "https://www.g2.com/",
-      },
-      {
-        name: "Capterra",
-        url: "https://www.capterra.com/",
-      },
-      {
-        name: "TrustRadius",
-        url: "https://www.trustradius.com/",
-      },
-    ],
-    approach:
-      "Review relevant marketing attribution and marketing analytics software categories. Improve product profiles where eligibility and category fit are established, and encourage existing customers to leave genuine, unbiased reviews.",
-    resources:
-      "Product marketing, customer advocacy and review profile management.",
-    deliverable:
-      "Software discovery and customer review programme",
-  },
-];
-
-type Prospect = {
-  id: string;
-  domain: string;
-  website: string;
-  category: string;
-  method: string;
-  priority: "High" | "Medium" | "Low";
-  owner: string;
-  notes: string;
-};
-
-const prospects: Prospect[] = [
-  {
-    id: "BL-001",
-    domain: "martech.org",
-    website: "https://martech.org/",
-    category: "Marketing publications",
-    method: "Original research and editorial outreach",
-    priority: "High",
-    owner: "Digital PR",
-    notes:
-      "Investigate editorial relevance for original marketing attribution research. No backlink gap has been verified.",
-  },
-  {
-    id: "BL-002",
-    domain: "marketingprofs.com",
-    website: "https://www.marketingprofs.com/",
-    category: "Marketing publications",
-    method: "Research-led expert contribution",
-    priority: "High",
-    owner: "Content + Digital PR",
-    notes:
-      "Review contributor requirements and whether practical B2B attribution research fits the editorial audience.",
-  },
-  {
-    id: "BL-003",
-    domain: "searchengineland.com",
-    website: "https://searchengineland.com/",
-    category: "Marketing publications",
-    method: "Organic search attribution research",
-    priority: "Medium",
-    owner: "Digital PR",
-    notes:
-      "Investigate opportunities to share original evidence about organic search and commercial performance.",
-  },
-  {
-    id: "BL-004",
-    domain: "hubspot.com",
-    website: "https://www.hubspot.com/",
-    category: "Technology partners",
-    method: "Integration and partner listing",
-    priority: "High",
-    owner: "Partnerships",
-    notes:
-      "Confirm marketplace eligibility and integration listing requirements before approaching the partner team.",
-  },
-  {
-    id: "BL-005",
-    domain: "slack.com",
-    website: "https://slack.com/",
-    category: "Technology partners",
-    method: "Integration directory",
-    priority: "Medium",
-    owner: "Product + Partnerships",
-    notes:
-      "Review eligibility for relevant integration documentation and directory placement.",
-  },
-  {
-    id: "BL-006",
-    domain: "g2.com",
-    website: "https://www.g2.com/",
-    category: "Software review websites",
-    method: "Product profile and authentic reviews",
-    priority: "High",
-    owner: "Product Marketing",
-    notes:
-      "Confirm the relevant software categories and assess existing profile coverage.",
-  },
-  {
-    id: "BL-007",
-    domain: "capterra.com",
-    website: "https://www.capterra.com/",
-    category: "Software review websites",
-    method: "Software discovery profile",
-    priority: "High",
-    owner: "Product Marketing",
-    notes:
-      "Investigate category relevance and listing eligibility.",
-  },
-  {
-    id: "BL-008",
-    domain: "trustradius.com",
-    website: "https://www.trustradius.com/",
-    category: "Software review websites",
-    method: "Product profile and customer reviews",
-    priority: "Medium",
-    owner: "Customer Advocacy",
-    notes:
-      "Review eligibility and establish an appropriate process for gathering genuine customer feedback.",
-  },
-];
-
-const total = categories.reduce(
-  (sum, category) => sum + category.count,
-  0
-);
-
-let offset = 0;
-
-const chartBackground = `conic-gradient(${categories
-  .map((category) => {
-    const start = offset;
-    offset += (category.count / total) * 100;
-
-    return `${category.colour} ${start}% ${offset}%`;
-  })
-  .join(", ")})`;
-
-const categoryFilters = [
-  "All",
-  ...Array.from(
-    new Set(prospects.map((prospect) => prospect.category))
-  ),
-];
+function ProspectDetails({ prospect }: { prospect: Gap }) {
+  return <div className="ba-detail">
+    <div><span>Recommended approach</span><p>{prospect.approach}</p></div>
+    <div><span>Asset to prepare</span><p>{prospect.asset}</p><span>Owner</span><p>{prospect.owner}</p></div>
+    <div><span>Before outreach</span><p>{prospect.prerequisite} Confirm competitor backlinks, absence of an existing AttributeIQ link, and editorial relevance.</p><a href={prospect.url} target="_blank" rel="noreferrer">View research source <ExternalLink size={13}/></a></div>
+  </div>;
+}
 
 export default function BacklinkAudit() {
+  const [tab, setTab] = useState<"gains"|"losses"|"gaps">("gains");
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState("All");
-  const [selectedId, setSelectedId] = useState("BL-001");
+  const [sort, setSort] = useState("dr");
+  const [gapQuery, setGapQuery] = useState("");
+  const [category, setCategory] = useState("All categories");
+  const [expanded, setExpanded] = useState<string | null>(null);
   const [exporting, setExporting] = useState(false);
   const [error, setError] = useState("");
+  const rows = useMemo(() => {
+    const needle = query.toLowerCase().trim();
+    return (tab === "gains" ? GAINS : LOSSES).filter(row => Object.values(row).join(" ").toLowerCase().includes(needle)).sort((a,b) => sort === "date" ? b.date.localeCompare(a.date) : sort === "domain" ? a.domain.localeCompare(b.domain) : b.dr - a.dr);
+  }, [tab,query,sort]);
+  const prospects = useMemo(() => GAPS.map((gap,i) => ({...gap,rank:i+1})).filter(gap =>
+    (category === "All categories" || gap.category === category) &&
+    Object.values(gap).join(" ").toLowerCase().includes(gapQuery.trim().toLowerCase())
+  ), [category,gapQuery]);
 
-  const filtered = prospects.filter((prospect) => {
-    const matchesCategory =
-      category === "All" || prospect.category === category;
-
-    const searchable = [
-      prospect.id,
-      prospect.domain,
-      prospect.category,
-      prospect.method,
-      prospect.notes,
-    ]
-      .join(" ")
-      .toLowerCase();
-
-    return (
-      matchesCategory &&
-      searchable.includes(query.trim().toLowerCase())
-    );
-  });
-
-  const selected =
-    filtered.find((prospect) => prospect.id === selectedId) ??
-    filtered[0];
-
-  async function exportProspects() {
-    setExporting(true);
-    setError("");
-
+  async function exportWorkbook() {
+    setExporting(true); setError("");
     try {
-      const { default: ExcelJS } = await import("exceljs");
-
       const workbook = new ExcelJS.Workbook();
-
-      workbook.creator = "GrowUp";
-
-      workbook.title =
-        "AttributeIQ | Illustrative Backlink Opportunities";
-
-      const sheet = workbook.addWorksheet(
-        "Backlink Prospects"
-      );
-
-      sheet.columns = [
-        { header: "ID", key: "id", width: 14 },
-        { header: "Domain", key: "domain", width: 30 },
-        { header: "Website", key: "website", width: 42 },
-        { header: "Category", key: "category", width: 35 },
-        { header: "Acquisition method", key: "method", width: 48 },
-        { header: "Priority", key: "priority", width: 15 },
-        { header: "Suggested owner", key: "owner", width: 25 },
-        { header: "Research notes", key: "notes", width: 75 },
-        { header: "Verification status", key: "status", width: 35 },
-      ];
-
-      filtered.forEach((prospect) => {
-        sheet.addRow({
-          ...prospect,
-          status: "Research candidate — not verified",
-        });
+      const notes = workbook.addWorksheet("Read me");
+      notes.addRow(["AttributeIQ · Backlink analysis sample"]);
+      notes.addRow(["Gains and losses are fictional examples, using reserved .example domains and illustrative DR, dates and link details."]);
+      notes.addRow(["Prospects are real research candidates, not verified competitor backlink gaps. Validate against a backlink export before outreach."]);
+      notes.addRow(["Sample period", PERIOD]);
+      notes.getColumn(1).width = 125;
+      for (const [name,data] of [["Top 10 gains",GAINS],["Top 10 losses",LOSSES]] as const) {
+        const sheet = workbook.addWorksheet(name);
+        sheet.addRow(["Referring domain","Illustrative referring URL","Sample DR","Target URL","Anchor","Date","Link type","Context","Action"]);
+        data.forEach(row => sheet.addRow([row.domain,"https://"+row.domain+row.path,row.dr,row.target,row.anchor,row.date,row.type,row.context,row.action]));
+      }
+      const gapSheet = workbook.addWorksheet("Top 10 gap prospects");
+      gapSheet.addRow(["Rank","Domain","Evidence URL","Category","Why investigate","Priority","Asset","Acquisition approach","Owner","Prerequisite"]);
+      GAPS.forEach((gap,i) => gapSheet.addRow([i+1,gap.name,gap.url,gap.category,gap.evidence,gap.priority,gap.asset,gap.approach,gap.owner,gap.prerequisite]));
+      workbook.worksheets.slice(1).forEach(sheet => {
+        sheet.views = [{state:"frozen",ySplit:1}];
+        sheet.autoFilter = {from:{row:1,column:1},to:{row:1,column:sheet.columnCount}};
+        sheet.columns.forEach((col,i) => {col.width = i===0?26:42;});
+        sheet.getRow(1).eachCell(cell => {cell.font={bold:true,color:{argb:"FFFFFFFF"}};cell.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF0A2E2E"}};});
       });
-
-      sheet.getRow(1).height = 32;
-
-      sheet.getRow(1).eachCell((cell) => {
-        cell.font = {
-          bold: true,
-          color: { argb: "FFFFFFFF" },
-        };
-
-        cell.fill = {
-          type: "pattern",
-          pattern: "solid",
-          fgColor: { argb: "FF011522" },
-        };
-      });
-
-      sheet.views = [
-        {
-          state: "frozen",
-          ySplit: 1,
-        },
-      ];
-
-      sheet.autoFilter = "A1:I1";
-
-      sheet.eachRow((row, index) => {
-        if (index > 1) {
-          row.height = 65;
-          row.alignment = {
-            vertical: "top",
-            wrapText: true,
-          };
-        }
-      });
-
-      const buffer = await workbook.xlsx.writeBuffer();
-
-      const blob = new Blob(
-        [new Uint8Array(buffer)],
-        {
-          type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        }
-      );
-
+      const bytes = await workbook.xlsx.writeBuffer();
+      const blob = new Blob([new Uint8Array(bytes)],{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"});
       const url = URL.createObjectURL(blob);
-      const link = document.createElement("a");
-
-      link.href = url;
-      link.download =
-        "AttributeIQ-Sample-Backlink-Prospects.xlsx";
-
-      link.click();
-
-      setTimeout(() => URL.revokeObjectURL(url), 1000);
-    } catch {
-      setError(
-        "The backlink register could not be exported. Please try again."
-      );
-    } finally {
-      setExporting(false);
-    }
+      const a = document.createElement("a"); a.href=url; a.download="AttributeIQ-sample-backlink-analysis.xlsx"; document.body.appendChild(a); a.click(); a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1000);
+    } catch {setError("Could not export the workbook. Please try again.");}
+    finally {setExporting(false);}
   }
 
-  return (
-    <section
-      id="backlinks"
-      className="tb-page-section tb-pad ga-backlink"
-    >
-      <div className="tb-container">
-
-        <header className="tb-section-intro">
-
-          <div className="tb-eyebrow">
-            <span>05</span>
-            BACKLINK ANALYSIS
-          </div>
-
-          <h2>
-            Understand where competitors are earning
-            backlinks and how to compete.
-          </h2>
-
-          <p>
-            Identify relevant referring-domain opportunities,
-            assess practical acquisition routes and
-            prioritise backlink activities that support
-            commercial search visibility.
-          </p>
-
-        </header>
-
-        {/* Competitor backlink gap overview */}
-
-        <div className="ga-report-panel">
-
-          <div className="ga-panel-heading">
-
-            <span className="ga-kicker">
-              ILLUSTRATIVE BACKLINK AUDIT
-            </span>
-
-            <h3>
-              Where Competitors Are Earning Backlinks
-            </h3>
-
-            <p>
-              B2B marketing attribution software ·
-              Three hypothetical competitor backlink profiles
-            </p>
-
-          </div>
-
-          <div className="ga-backlink-overview">
-
-            <div className="ga-backlink-total">
-
-              <strong>{total}</strong>
-
-              <p>
-                Relevant websites linking to competitors
-                but not your business in this illustrative
-                scenario.
-              </p>
-
-            </div>
-
-            <div
-              className="ga-backlink-donut"
-              style={{
-                background: chartBackground,
-              }}
-              role="img"
-              aria-label="Illustrative breakdown of 67 backlink opportunities across five categories"
-            >
-              <div>
-                <strong>{total}</strong>
-                <span>Websites</span>
-              </div>
-            </div>
-
-            <div className="ga-backlink-legend">
-
-              {categories.map((item) => (
-                <div key={item.name}>
-
-                  <i
-                    style={{
-                      background: item.colour,
-                    }}
-                  />
-
-                  <span>{item.name}</span>
-
-                  <strong>{item.count}</strong>
-
-                  <small>
-                    {((item.count / total) * 100).toFixed(1)}%
-                  </small>
-
-                </div>
-              ))}
-
-            </div>
-
-          </div>
-
-          <p className="ga-data-note">
-            Illustrative referring-domain analysis.
-            These counts do not represent verified
-            backlink gaps for AttributeIQ.
-          </p>
-
-        </div>
-
-        {/* Acquisition strategies */}
-
-        <div className="ga-backlink-strategies">
-
-          <div className="ga-panel-heading">
-
-            <h3>
-              Acquisition opportunities worth investigating
-            </h3>
-
-            <p>
-              Recommended approaches, potential outreach
-              targets and resources required.
-            </p>
-
-          </div>
-
-          {opportunities.map((opportunity) => (
-
-            <article
-              className="ga-backlink-strategy"
-              key={opportunity.number}
-            >
-
-              <div className="ga-backlink-strategy-header">
-
-                <span>{opportunity.number}</span>
-
-                <div>
-                  <small>{opportunity.category}</small>
-                  <h3>{opportunity.title}</h3>
-                </div>
-
-              </div>
-
-              <div className="ga-backlink-strategy-metrics">
-
-                <div>
-                  <span>Relevant websites identified</span>
-                  <strong>{opportunity.identified}</strong>
-                </div>
-
-                <div>
-                  <span>Shortlisted for investigation</span>
-                  <strong>{opportunity.shortlisted}</strong>
-                </div>
-
-              </div>
-
-              <div className="ga-backlink-strategy-details">
-
-                <div>
-
-                  <h4>Potential outreach targets</h4>
-
-                  <div className="ga-backlink-targets">
-
-                    {opportunity.targets.map((target) => (
-
-                      <a
-                        key={target.name}
-                        href={target.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                      >
-                        {target.name}
-                        <ExternalLink size={12} />
-                      </a>
-
-                    ))}
-
-                  </div>
-
-                  <h4>Recommended approach</h4>
-
-                  <p>{opportunity.approach}</p>
-
-                </div>
-
-                <div className="ga-backlink-resources">
-
-                  <h4>Resources required</h4>
-
-                  <p>{opportunity.resources}</p>
-
-                  <h4>Suggested deliverable</h4>
-
-                  <p>{opportunity.deliverable}</p>
-
-                </div>
-
-              </div>
-
-            </article>
-
-          ))}
-
-        </div>
-
-        {/* Backlink prospect register */}
-
-        <div className="ga-report-panel ga-backlink-register">
-
-          <div className="ga-panel-heading">
-
-            <span className="ga-kicker">
-              PROSPECT RESEARCH
-            </span>
-
-            <h3>Backlink Acquisition Register</h3>
-
-            <p>
-              Eight named examples of potential research
-              prospects, drawn from the three proposed
-              acquisition strategies.
-            </p>
-
-          </div>
-
-          <div className="ga-backlink-toolbar">
-
-            <label className="ga-backlink-search">
-
-              <Search size={16} />
-
-              <input
-                type="search"
-                aria-label="Search backlink prospects"
-                placeholder="Search domains or acquisition methods..."
-                value={query}
-                onChange={(event) =>
-                  setQuery(event.target.value)
-                }
-              />
-
-            </label>
-
-            <select
-              aria-label="Prospect category"
-              value={category}
-              onChange={(event) =>
-                setCategory(event.target.value)
-              }
-            >
-              {categoryFilters.map((item) => (
-                <option key={item} value={item}>
-                  {item === "All"
-                    ? "All categories"
-                    : item}
-                </option>
-              ))}
-            </select>
-
-            <button
-              type="button"
-              className="ga-backlink-export"
-              onClick={exportProspects}
-              disabled={
-                exporting || filtered.length === 0
-              }
-            >
-              <Download size={15} />
-
-              {exporting
-                ? "Exporting..."
-                : `Export XLSX (${filtered.length})`}
-            </button>
-
-          </div>
-
-          {error && (
-            <p role="alert" className="ga-backlink-error">
-              {error}
-            </p>
-          )}
-
-          <div className="ga-backlink-count">
-            Showing {filtered.length} of {prospects.length} example prospects
-          </div>
-
-          <div className="ga-table-wrap">
-
-            <table className="ga-backlink-table">
-
-              <thead>
-                <tr>
-                  <th scope="col">Referring domain prospect</th>
-                  <th scope="col">Category</th>
-                  <th scope="col">Acquisition method</th>
-                  <th scope="col">Priority</th>
-                </tr>
-              </thead>
-
-              <tbody>
-
-                {filtered.map((prospect) => (
-
-                  <tr
-                    key={prospect.id}
-                    className={
-                      selected?.id === prospect.id
-                        ? "ga-backlink-selected"
-                        : ""
-                    }
-                  >
-
-                    <td>
-                      <button
-                        type="button"
-                        className="ga-backlink-domain"
-                        onClick={() =>
-                          setSelectedId(prospect.id)
-                        }
-                        aria-pressed={
-                          selected?.id === prospect.id
-                        }
-                      >
-                        <small>{prospect.id}</small>
-                        {prospect.domain}
-                      </button>
-                    </td>
-
-                    <td>{prospect.category}</td>
-
-                    <td>{prospect.method}</td>
-
-                    <td>
-                      <span
-                        className={`ga-backlink-priority ${prospect.priority.toLowerCase()}`}
-                      >
-                        {prospect.priority}
-                      </span>
-                    </td>
-
-                  </tr>
-
-                ))}
-
-                {filtered.length === 0 && (
-                  <tr>
-                    <td colSpan={4}>
-                      No prospects match your filters.
-                    </td>
-                  </tr>
-                )}
-
-              </tbody>
-
-            </table>
-
-          </div>
-
-          {selected && (
-
-            <div className="ga-backlink-detail">
-
-              <span className="ga-kicker">
-                {selected.id} / RESEARCH PROSPECT
-              </span>
-
-              <h3>{selected.domain}</h3>
-
-              <div className="ga-backlink-detail-grid">
-
-                <div>
-                  <span>Acquisition method</span>
-                  <strong>{selected.method}</strong>
-                </div>
-
-                <div>
-                  <span>Suggested owner</span>
-                  <strong>{selected.owner}</strong>
-                </div>
-
-                <div>
-                  <span>Verification status</span>
-                  <strong>Requires investigation</strong>
-                </div>
-
-              </div>
-
-              <h4>Recommended next step</h4>
-
-              <p>{selected.notes}</p>
-
-              <a
-                href={selected.website}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="ga-backlink-visit"
-              >
-                Visit website
-                <ExternalLink size={14} />
-              </a>
-
-            </div>
-
-          )}
-
-          <p className="ga-data-note">
-            Named websites are potential research prospects,
-            not verified competitor backlink gaps,
-            confirmed outreach opportunities or guaranteed
-            placements.
-          </p>
-
-        </div>
-
+  return <section id="backlinks" className="tb-page-section tb-pad ka-section ba-section">
+    <div className="tb-container ka-container">
+      <div className="ka-summary">
+        <p>Focus on retaining commercially relevant backlinks, recovering valuable lost links and building new coverage around AttributeIQ’s priority product pages. Review the <strong>top 10 gains and losses</strong> over the last 90 days, then assess <strong>10 potential acquisition targets</strong> across software directories, technology partners, editorial publications and communities.</p>
+        <div className="ka-summary-source">Last 90 days · {PERIOD} · Illustrative link changes; real research prospects, gap status not verified.</div>
       </div>
-    </section>
-  );
+      <div className="ka-separator"/>
+      <nav className="ka-tabs ba-tabs" aria-label="Backlink analysis categories">
+        <button type="button" className={tab==="gains"?"is-active":""} aria-pressed={tab==="gains"} onClick={()=>{setTab("gains");setQuery("");}}>
+          <strong><ArrowUpRight size={19}/> Top 10 Gains</strong><span>10 sample referring domains · Last 90 days</span>
+        </button>
+        <button type="button" className={tab==="losses"?"is-active":""} aria-pressed={tab==="losses"} onClick={()=>{setTab("losses");setQuery("");}}>
+          <strong><ArrowDownRight size={19}/> Top 10 Losses</strong><span>10 sample referring domains · Last 90 days</span>
+        </button>
+        <button type="button" className={tab==="gaps"?"is-active":""} aria-pressed={tab==="gaps"} onClick={()=>{setTab("gaps");setGapQuery("");setCategory("All categories");setExpanded(null);}}>
+          <strong><Link2 size={19}/> Backlink Gap</strong><span>10 high-value research prospects</span>
+        </button>
+      </nav>
+      {tab !== "gaps" ? <>
+      <div className="ka-controls">
+        <label className="ka-search"><Search size={18}/><input aria-label="Search backlinks" placeholder="Search referring domains, anchors or target URLs..." value={query} onChange={e=>setQuery(e.target.value)}/></label>
+        <label className="ka-filter">Sort by<select value={sort} onChange={e=>setSort(e.target.value)}><option value="dr">Sample DR (high–low)</option><option value="date">Most recent</option><option value="domain">Domain A–Z</option></select></label>
+      </div>
+      <div className="ka-toolbar ba-toolbar">
+        <span>{tab==="gains"?"Protect relevant newly acquired links.":"Check link status before attempting recovery."}</span>
+        <button className="ka-export" type="button" disabled={exporting} onClick={exportWorkbook}><Download size={16}/>{exporting?"Preparing...":"Export XLSX"}</button>
+      </div>
+      {error && <p className="ka-error" role="alert">{error}</p>}
+      <div className="ka-card">
+        <div className="ka-table-top"><strong>{rows.length} matching records</strong><span>Illustrative data · DR = sample domain rating</span></div>
+        <div className="ka-table-scroll" tabIndex={0} aria-label="Backlink changes table">
+          <table className="ba-changes-table">
+            <thead><tr><th>Referring domain / page</th><th>Sample DR</th><th>Target URL / anchor</th><th>{tab==="gains"?"First seen":"Lost on"}</th><th>Link type</th><th>Recommended action</th></tr></thead>
+            <tbody>{rows.map(row=><tr key={row.domain}>
+              <td><strong>{row.domain}</strong><small>{row.path}</small></td>
+              <td><span className="ba-dr">{row.dr}</span><div className="ba-dr-track" aria-hidden="true"><i style={{width:row.dr+"%"}}/></div></td>
+              <td><a href={row.target} target="_blank" rel="noreferrer">{row.target.replace("https://attribute-iq.com","")||"/"} <ExternalLink size={12}/></a><small>Anchor: {row.anchor}</small></td>
+              <td className="ba-date">{dateLabel(row.date)}</td>
+              <td><span className={"ba-link-type "+(row.type==="Follow"?"is-follow":"")}>{row.type}</span></td>
+              <td><strong>{row.context}</strong><small>{row.action}</small></td>
+            </tr>)}
+            {!rows.length&&<tr><td className="ka-empty" colSpan={6}>No backlinks match your search.</td></tr>}</tbody>
+          </table>
+        </div>
+      </div>
+
+      </> : <>
+      <div className="ba-gap-tab">
+        <div className="ka-controls">
+          <label className="ka-search"><Search size={18}/><input aria-label="Search backlink prospects" placeholder="Search domains, opportunities or acquisition ideas..." value={gapQuery} onChange={e=>setGapQuery(e.target.value)}/></label>
+          <label className="ka-filter">Category<select value={category} onChange={e=>setCategory(e.target.value)}>{["All categories","Software directory","Technology partner","Editorial","Community & events"].map(c=><option key={c}>{c}</option>)}</select></label>
+        </div>
+        <div className="ka-toolbar ba-toolbar">
+          <span>Top 10 high-value domains to investigate for acquisition.</span>
+          <button className="ka-export" type="button" disabled={exporting} onClick={exportWorkbook}><Download size={16}/>{exporting?"Preparing...":"Export XLSX"}</button>
+        </div>
+        {error && <p className="ka-error" role="alert">{error}</p>}
+        <div className="ka-card">
+          <div className="ka-table-top"><strong>{prospects.length} research prospects</strong><span>Editorial priority · Not verified backlink gaps</span></div>
+          <div className="ka-table-scroll" tabIndex={0} aria-label="Backlink gap research prospects">
+            <table className="ba-gap-table">
+              <thead><tr><th>Rank</th><th>Prospect</th><th>Opportunity</th><th>Evidence / relevance</th><th>Priority</th><th>Acquisition plan</th></tr></thead>
+              <tbody>{prospects.map(gap=><GapRows key={gap.name} gap={gap} expanded={expanded===gap.name} toggle={()=>setExpanded(expanded===gap.name?null:gap.name)}/>)}
+              {!prospects.length&&<tr><td colSpan={6} className="ka-empty">No prospects match your filters.</td></tr>}</tbody>
+            </table>
+          </div>
+        </div>
+        <p className="ka-footnote">Priorities reflect editorial assessment of commercial relevance and feasibility, not measured Domain Rating. No placements are guaranteed. Check existing and competitor backlinks, link attributes, editorial requirements and integration availability before outreach.</p>
+      </div>
+      </>}
+    </div>
+  </section>;
+}
+
+function GapRows({gap,expanded,toggle}:{gap:Gap & {rank:number};expanded:boolean;toggle:()=>void}) {
+  return <>
+    <tr>
+      <td><span className="ka-rank">{String(gap.rank).padStart(2,"0")}</span></td>
+      <td><strong>{gap.name}</strong><a href={gap.url} target="_blank" rel="noreferrer">{host(gap.url)} <ExternalLink size={12}/></a></td>
+      <td><strong>{gap.asset}</strong><small>{gap.category}</small></td>
+      <td>{gap.evidence}</td>
+      <td><span className={"ka-priority "+(gap.priority==="High"?"is-high":"")}>{gap.priority}</span></td>
+      <td><button className="ba-expand" type="button" aria-expanded={expanded} onClick={toggle}>{expanded?"Close":"View plan"} <ChevronDown size={16} className={expanded?"is-open":""}/></button></td>
+    </tr>
+    {expanded&&<tr className="ba-expanded"><td colSpan={6}><ProspectDetails prospect={gap}/></td></tr>}
+  </>;
 }

@@ -4,8 +4,7 @@ import { Seo } from "../../components/Seo";
 import ExecutiveSummary from "./ExecutiveSummary";
  import TechnicalAudit from "./TechnicalAudit";
 import KeywordPriorities from "./KeywordPriorities";
-import ContentPerformance from "./ContentPerformance";
-import ContentOpportunities from "./ContentOpportunities";
+import CompetitorAnalysis from "./CompetitorAnalysis";
 
 import BacklinkAudit from "./BacklinkAudit";
 import AiVisibility from "./AiVisibility";
@@ -29,16 +28,10 @@ const sections = [
       "Identify which searches are worth targeting, which pages should target them and where to focus your SEO resources first.",
   },
   {
-    id: "content",
-    label: "Content Opportunities",
-    description:
-      "Understand which existing pages to retain, update, consolidate or reposition before investing in more content.",
-  },
-  {
     id: "competitors",
-    label: "Competitor Analysis",
-    description:
-      "Explore who you’re competing against across priority commercial searches and what your content needs to do differently.",
+    label: "SERP Analysis",
+   description:
+  "Examine the competitive landscape for your 20 highest-priority searches and identify how to make your existing pages more competitive.",
   },
   {
     id: "backlinks",
@@ -73,12 +66,8 @@ if (activeSection === "keywords") {
   return <KeywordPriorities />;
 }
 
-if (activeSection === "content") {
-  return <ContentPerformance />;
-}
-
 if (activeSection === "competitors") {
-  return <ContentOpportunities />;
+  return <CompetitorAnalysis />;
 }
 
 if (activeSection === "backlinks") {
