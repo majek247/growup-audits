@@ -16,7 +16,10 @@ type AuditLayoutProps = {
   title: string;
   description: string;
   sections: AuditSection[];
-  children: (activeSection: string) => ReactNode;
+  children: (
+  activeSection: string,
+  navigateToSection: (id: string) => void
+) => ReactNode;
 };
 
 export default function AuditLayout({
@@ -184,7 +187,23 @@ onClick={() =>
                   </div>
                 </div>
 
-                <div className="ga-cover-wrap">
+                
+{company === "AttributeIQ" ? (
+  <div className="ga-cover-wrap">
+    <img
+      src="/images/aiqauditlogo.png"
+      alt="GrowUp SEO audit prepared for AttributeIQ"
+      style={{
+        width: "100%",
+        maxWidth: "340px",
+        height: "auto",
+        display: "block",
+        margin: "0 auto"
+      }}
+    />
+  </div>
+) : (
+  <div className="ga-cover-wrap">
                   <div className="ga-report-cover">
                     <img
                       src="/images/growupblacklogotransparent.png"
@@ -207,9 +226,10 @@ onClick={() =>
                     </div>
                   </div>
                 </div>
+                )}
               </div>
             </div>
-    </section>
+          </section>
 )}
 
 {activeIndex > 0 && activeDetails && (
@@ -236,7 +256,7 @@ onClick={() =>
   </section>
 )}
 
-{children(active)}
+{children(active, go)}
 
           <footer className="tb-footer">
             <div className="tb-container">

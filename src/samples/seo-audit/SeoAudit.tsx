@@ -4,6 +4,7 @@ import { Seo } from "../../components/Seo";
 import ExecutiveSummary from "./ExecutiveSummary";
  import TechnicalAudit from "./TechnicalAudit";
 import KeywordPriorities from "./KeywordPriorities";
+import ContentAudit from "./ContentAudit";
 import CompetitorAnalysis from "./CompetitorAnalysis";
 
 import BacklinkAudit from "./BacklinkAudit";
@@ -27,6 +28,14 @@ const sections = [
     description:
       "Identify which searches are worth targeting, which pages should target them and where to focus your SEO resources first.",
   },
+
+{
+  id: "content-audit",
+  label: "Content Audit",
+  description:
+    "Understand which existing pages to retain, improve or consolidate, and where content optimisation could contribute to qualified demand.",
+},
+
   {
     id: "competitors",
     label: "SERP Analysis",
@@ -53,10 +62,17 @@ const sections = [
   },
 ];
 
-function renderSection(activeSection: string) {
-  if (activeSection === "executive-summary") {
-    return <ExecutiveSummary />;
-  }
+function renderSection(
+  activeSection: string,
+  navigateToSection: (id: string) => void
+) {
+if (activeSection === "executive-summary") {
+  return (
+    <ExecutiveSummary
+      onNavigate={navigateToSection}
+    />
+  );
+}
 
  if (activeSection === "technical-seo") {
   return <TechnicalAudit />;
@@ -64,6 +80,10 @@ function renderSection(activeSection: string) {
 
 if (activeSection === "keywords") {
   return <KeywordPriorities />;
+}
+
+if (activeSection === "content-audit") {
+  return <ContentAudit />;
 }
 
 if (activeSection === "competitors") {
@@ -126,11 +146,13 @@ export default function SeoAudit() {
 
       <AuditLayout
         company="AttributeIQ"
-        title="Where organic search can contribute more to your pipeline."
-        description="An assessment of commercial search performance, technical health and growth opportunities, with a prioritised plan for the next 90 days."
+        title="Executive Summary"
+        description="A comprehensive assessment of AttributeIQ’s search performance and where to focus investment over the next 90 days."
         sections={sections}
       >
-        {(activeSection) => renderSection(activeSection)}
+       {(activeSection, navigateToSection) =>
+  renderSection(activeSection, navigateToSection)
+}
       </AuditLayout>
     </>
   );

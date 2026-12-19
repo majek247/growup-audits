@@ -522,3 +522,27 @@
   }
 }
 
+/* Refined executive summary hero */
+.ga-audit .tb-editorial-hero {
+  min-height: unset;
+  padding-top: 36px;
+  padding-bottom: 48px;
+}
+
+.ga-audit .tb-editorial-grid {
+  min-height: unset;
+  padding-top: 32px;
+  padding-bottom: 0;
+  align-items: center;
+}
+
+.ga-audit .ga-cover-wrap {
+  min-height: unset;
+  padding: 0;
+}
+
+.ga-audit .tb-editorial-title {
+  font-size: clamp(36px, 3.5vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -0.045em;
+}
