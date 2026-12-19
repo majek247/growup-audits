@@ -12,6 +12,7 @@ type AuditSection = {
 };
 
 type AuditLayoutProps = {
+  auditKind?: "seo" | "content";
   company: string;
   title: string;
   description: string;
@@ -23,12 +24,26 @@ type AuditLayoutProps = {
 };
 
 export default function AuditLayout({
+  auditKind = "seo",
   company,
   title,
   description,
   sections,
   children,
 }: AuditLayoutProps) {
+
+  const auditLabel =
+    auditKind === "content"
+      ? "Comprehensive content audit"
+      : "Comprehensive SEO audit";
+
+  const auditEyebrow = auditLabel.toUpperCase();
+
+  const auditShortLabel =
+    auditKind === "content"
+      ? "content audit"
+      : "SEO audit";
+
 
 
 
@@ -45,6 +60,11 @@ const activeIndex = sections.findIndex(
 const activeDetails = sections[activeIndex];
 
 function go(id: string) {
+  if (auditKind === "seo" && id === "content-audit") {
+    window.location.assign("/samples/content-audit");
+    return;
+  }
+
   setActive(id);
   setMenu(false);
 
@@ -83,7 +103,7 @@ function go(id: string) {
             {company}
           </span>
 
-          <small>Comprehensive SEO audit</small>
+          <small>{auditLabel}</small>
         </div>
 
         <div className="tb-side-label tb-side-label-nav">
@@ -127,7 +147,7 @@ function go(id: string) {
 
       <div className="tb-shell">
         <div className="ga-mobile-nav">
-          <strong>{company} · SEO audit</strong>
+          <strong>{company} · {auditShortLabel}</strong>
 
           <button
             type="button"
@@ -157,7 +177,7 @@ function go(id: string) {
               <div className="tb-editorial-grid">
                 <div className="tb-editorial-copy">
                   <p className="tb-editorial-eyebrow">
-                    COMPREHENSIVE SEO AUDIT
+                    {auditEyebrow}
                   </p>
 
                   <h1 className="tb-editorial-title">
@@ -174,7 +194,7 @@ function go(id: string) {
                       className="tb-editorial-primary"
 onClick={() =>
   document
-    .getElementById("executive-summary")
+    .getElementById(sections[0]?.id ?? "overview")
     ?.scrollIntoView({
       behavior: "smooth",
       block: "start",
@@ -188,7 +208,7 @@ onClick={() =>
                 </div>
 
                 
-{company === "AttributeIQ" ? (
+{auditKind === "seo" && company === "AttributeIQ" ? (
   <div className="ga-cover-wrap">
     <img
       src="/images/aiqauditlogo.png"
@@ -212,9 +232,13 @@ onClick={() =>
 
                     <div className="ga-cover-line" />
 
-                    <span>COMPREHENSIVE SEO AUDIT</span>
+                    <span>{auditEyebrow}</span>
 
-                    <h2>Your next 90 days.</h2>
+                    <h2>
+                      {auditKind === "content"
+                        ? "Your content audit."
+                        : "Your next 90 days."}
+                    </h2>
 
                     <small>PREPARED FOR</small>
 
@@ -244,7 +268,7 @@ onClick={() =>
       <div className="ga-compact-eyebrow">
         {String(activeIndex + 1).padStart(2, "0")}
         <span aria-hidden="true"> / </span>
-        COMPREHENSIVE SEO AUDIT
+        {auditEyebrow}
       </div>
 
       <h1>{activeDetails.label}</h1>
@@ -276,7 +300,7 @@ onClick={() =>
               </div>
 
               <a href="https://www.seo-growup.com/get-in-touch">
-                Discuss your SEO audit
+                Discuss your {auditShortLabel}
                 <ArrowRight size={17} />
               </a>
 

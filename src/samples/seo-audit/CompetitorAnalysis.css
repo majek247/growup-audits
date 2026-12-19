@@ -62,3 +62,459 @@
   .ca-gsc strong { font-size:13px; }
   .ca-audit .co-serp-type { max-width:85px; white-space:normal; text-align:right; }
 }
+
+/* SERP Analysis — consistent section spacing */
+
+.ga-audit #competition {
+  padding-top: 48px !important;
+  padding-bottom: 76px !important;
+  margin-top: 0 !important;
+  border-top: none !important;
+  background: #ffffff;
+}
+
+.ga-audit #competition::before {
+  display: none !important;
+}
+
+.ga-audit #competition > .tb-container {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  border-top: none !important;
+}
+
+.ga-audit #competition .ca-summary {
+  margin-top: 0 !important;
+  margin-bottom: 34px !important;
+}
+
+.ga-audit #competition .ca-separator {
+  margin-top: 0 !important;
+  margin-bottom: 28px !important;
+}
+
+@media (max-width: 768px) {
+  .ga-audit #competition {
+    padding-top: 30px !important;
+    padding-bottom: 48px !important;
+  }
+}
+
+
+/* =====================================
+   SERP ANALYSIS — PAGE OPTIMISATION
+   ===================================== */
+
+#ga-audit .serp-target-url,
+#competition .serp-target-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #011522;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  margin: 5px 0 24px;
+}
+
+#competition .serp-target-url:hover {
+  color: #167273;
+  text-decoration: underline;
+}
+
+#competition .serp-page-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 24px 0;
+  border-top: 1px solid #e2e8e6;
+  border-bottom: 1px solid #e2e8e6;
+}
+
+#competition .serp-page-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 20px;
+  border-right: 1px solid #e2e8e6;
+}
+
+#competition .serp-page-metrics > div:first-child {
+  padding-left: 0;
+}
+
+#competition .serp-page-metrics > div:last-child {
+  border-right: 0;
+}
+
+#competition .serp-page-metrics span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #637571;
+}
+
+#competition .serp-page-metrics strong {
+  color: #011522;
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+#competition .serp-metrics-caption {
+  font-size: 11px;
+  color: #697a76;
+  margin: 12px 0 24px;
+}
+
+#competition .serp-list-impressions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+#competition .serp-list-impressions small {
+  font-size: 10px;
+  font-weight: 500;
+  color: #697a76;
+}
+
+#competition .serp-content-direction {
+  padding: 22px 0 8px;
+}
+
+#competition .serp-competitor-insight {
+  margin-bottom: 26px;
+}
+
+#competition .serp-content-direction h4 {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  color: #011522;
+  margin: 0 0 12px;
+}
+
+#competition .serp-competitor-insight p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #425653;
+  margin: 0 0 12px;
+}
+
+#competition .serp-recommendations {
+  background: #e7f1ee;
+  border-left: 3px solid #167273;
+  border-radius: 6px;
+  padding: 26px 28px;
+}
+
+#competition .serp-recommendations h4 {
+  color: #167273;
+  margin-bottom: 15px;
+}
+
+#competition .serp-recommendations ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+#competition .serp-recommendations li {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #173b38;
+  padding-left: 3px;
+}
+
+#competition .serp-recommendations li + li {
+  margin-top: 10px;
+}
+
+#competition .serp-recommendations li::marker {
+  color: #167273;
+}
+
+#competition .serp-delivery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 25px 0;
+  border-bottom: 1px solid #e2e8e6;
+}
+
+#competition .serp-delivery > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#competition .serp-delivery span {
+  font-size: 12px;
+  color: #697a76;
+}
+
+#competition .serp-delivery strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #011522;
+}
+
+#competition .serp-direction-footer {
+  padding-top: 22px;
+}
+
+#competition .serp-review-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 1px solid #b6ceca;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #011522;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+#competition .serp-review-button:hover {
+  background: #e7f1ee;
+}
+
+@media (max-width: 600px) {
+  #competition .serp-recommendations {
+    padding: 20px;
+  }
+
+  #competition .serp-page-metrics > div {
+    padding: 0 10px;
+  }
+
+  #competition .serp-page-metrics strong {
+    font-size: 22px;
+  }
+
+  #competition .serp-delivery {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* =====================================
+   SERP ANALYSIS — PAGE OPTIMISATION
+   ===================================== */
+
+#ga-audit .serp-target-url,
+#competition .serp-target-url {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #011522;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  margin: 5px 0 24px;
+}
+
+#competition .serp-target-url:hover {
+  color: #167273;
+  text-decoration: underline;
+}
+
+#competition .serp-page-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  padding: 24px 0;
+  border-top: 1px solid #e2e8e6;
+  border-bottom: 1px solid #e2e8e6;
+}
+
+#competition .serp-page-metrics > div {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 0 20px;
+  border-right: 1px solid #e2e8e6;
+}
+
+#competition .serp-page-metrics > div:first-child {
+  padding-left: 0;
+}
+
+#competition .serp-page-metrics > div:last-child {
+  border-right: 0;
+}
+
+#competition .serp-page-metrics span {
+  font-size: 12px;
+  font-weight: 500;
+  color: #637571;
+}
+
+#competition .serp-page-metrics strong {
+  color: #011522;
+  font-size: clamp(24px, 2.2vw, 34px);
+  font-weight: 800;
+  letter-spacing: -0.045em;
+}
+
+#competition .serp-metrics-caption {
+  font-size: 11px;
+  color: #697a76;
+  margin: 12px 0 24px;
+}
+
+#competition .serp-list-impressions {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 5px;
+}
+
+#competition .serp-list-impressions small {
+  font-size: 10px;
+  font-weight: 500;
+  color: #697a76;
+}
+
+#competition .serp-content-direction {
+  padding: 22px 0 8px;
+}
+
+#competition .serp-competitor-insight {
+  margin-bottom: 26px;
+}
+
+#competition .serp-content-direction h4 {
+  font-size: 17px;
+  font-weight: 750;
+  letter-spacing: -0.035em;
+  color: #011522;
+  margin: 0 0 12px;
+}
+
+#competition .serp-competitor-insight p {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #425653;
+  margin: 0 0 12px;
+}
+
+#competition .serp-recommendations {
+  background: #e7f1ee;
+  border-left: 3px solid #167273;
+  border-radius: 6px;
+  padding: 26px 28px;
+}
+
+#competition .serp-recommendations h4 {
+  color: #167273;
+  margin-bottom: 15px;
+}
+
+#competition .serp-recommendations ul {
+  padding-left: 20px;
+  margin: 0;
+}
+
+#competition .serp-recommendations li {
+  font-size: 14px;
+  line-height: 1.85;
+  color: #173b38;
+  padding-left: 3px;
+}
+
+#competition .serp-recommendations li + li {
+  margin-top: 10px;
+}
+
+#competition .serp-recommendations li::marker {
+  color: #167273;
+}
+
+#competition .serp-delivery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  padding: 25px 0;
+  border-bottom: 1px solid #e2e8e6;
+}
+
+#competition .serp-delivery > div {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+#competition .serp-delivery span {
+  font-size: 12px;
+  color: #697a76;
+}
+
+#competition .serp-delivery strong {
+  font-size: 14px;
+  font-weight: 700;
+  color: #011522;
+}
+
+#competition .serp-direction-footer {
+  padding-top: 22px;
+}
+
+#competition .serp-review-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 18px;
+  border: 1px solid #b6ceca;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 650;
+  color: #011522;
+  text-decoration: none;
+  transition: background 0.2s;
+}
+
+#competition .serp-review-button:hover {
+  background: #e7f1ee;
+}
+
+@media (max-width: 600px) {
+  #competition .serp-recommendations {
+    padding: 20px;
+  }
+
+  #competition .serp-page-metrics > div {
+    padding: 0 10px;
+  }
+
+  #competition .serp-page-metrics strong {
+    font-size: 22px;
+  }
+
+  #competition .serp-delivery {
+    grid-template-columns: 1fr;
+  }
+}
+
+
+/* Recommended changes — restore bullet points */
+
+#competition .serp-recommendations ul {
+  list-style: disc outside !important;
+  padding-left: 22px !important;
+  margin: 0 !important;
+}
+
+#competition .serp-recommendations ul li {
+  display: list-item !important;
+  list-style-type: disc !important;
+  padding-left: 5px !important;
+}
+
+#competition .serp-recommendations ul li::marker {
+  color: #011522 !important;
+  font-size: 13px;
+}
+

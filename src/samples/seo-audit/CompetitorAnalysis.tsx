@@ -2,7 +2,7 @@ import { useRef, useState, type KeyboardEvent } from "react";
 import { ExternalLink, Globe, Search } from "lucide-react";
 import { PRIORITIES, AUDIT_PERIOD } from "./KeywordAuditData";
 import { COVERAGE } from "./CompetitorCoverageData";
-import { COMPETITOR_ESTIMATES, difficultyLabel } from "./CompetitorEstimates";
+import { PAGES } from "./ContentAuditData";
 import "./ContentOpportunities.css";
 import "./CompetitorAnalysis.css";
 
@@ -37,7 +37,50 @@ export default function CompetitorAnalysis() {
   const selected = rows[index] ?? rows[0];
   const [query] = selected.metrics;
   const coverage = COVERAGE[query];
-  const estimate = COMPETITOR_ESTIMATES[query];
+
+  const targetUrl = new URL(
+    selected.target,
+    "https://attribute-iq.com"
+  );
+
+  const targetPath = targetUrl.pathname;
+
+  const pageData = PAGES.find(p => {
+    const url = new URL(p.url);
+
+    return (
+      url.origin === targetUrl.origin &&
+      url.pathname.replace(/\/$/, "") ===
+        targetPath.replace(/\/$/, "") &&
+      url.search === targetUrl.search &&
+      url.hash === targetUrl.hash
+    );
+  });
+
+  const isCometly =
+    query.toLowerCase().trim() === "cometly alternatives";
+
+  const recommendedChanges = isCometly
+    ? [
+        "Rewrite the title around B2B buyers evaluating Cometly alternatives.",
+        "Keep the comparison table prominent and easy to scan.",
+        "Strengthen pricing, feature and CRM integration comparisons using verified product information.",
+        "Demonstrate AttributeIQ’s content-to-revenue attribution capabilities using product screenshots.",
+        "Place a relevant free trial CTA after explaining who AttributeIQ is best suited to."
+      ]
+    : Array.from(
+        new Set(
+          [
+            selected.recommendation,
+            coverage?.angle,
+            pageData?.recommendation
+          ].filter(
+            (value): value is string => Boolean(value)
+          )
+        )
+      );
+
+  
   const googleUrl = "https://www.google.com/search?q=" + encodeURIComponent(query);
 
   function pick(next: number, scroll = false) {
@@ -77,7 +120,10 @@ export default function CompetitorAnalysis() {
                 <button key={row.metrics[0]} data-index={i} type="button" className={`co-item${index===i?" active":""}`} aria-pressed={index===i} onClick={() => pick(i,window.matchMedia("(max-width: 900px)").matches)}>
                   <span className="co-item-n">{String(row.rank).padStart(2,"0")}</span>
                   <span className="co-item-main"><strong>{row.metrics[0]}</strong></span>
-                  <span className="co-item-score"><b>{COMPETITOR_ESTIMATES[row.metrics[0]]?.opportunity ?? "—"}</b><small>/100</small></span>
+                  <span className="co-item-score serp-list-impressions">
+                    <b>{fmt(row.metrics[2])}</b>
+                    <small>query impr.</small>
+                  </span>
                 </button>
               ))}
             </div>
@@ -88,17 +134,53 @@ export default function CompetitorAnalysis() {
               <span className="co-detail-meta">{String(selected.rank).padStart(2,"0")} OF {rows.length} <span>/</span> {selected.focus}</span>
             </div>
             <h3 className="co-query-title">{query}</h3>
-            <div className="co-metrics ca-metrics" aria-label="Illustrative keyword estimates">
-              <div><span>Est. volume</span><strong>{estimate ? fmt(estimate.volume) : "—"}<small>/mo</small></strong></div>
-              <div><span>Difficulty</span><strong>{estimate?.difficulty ?? "—"}<small>/100</small>{estimate && <em className={`ca-difficulty ca-difficulty-${difficultyLabel(estimate.difficulty).toLowerCase()}`}>{difficultyLabel(estimate.difficulty)}</em>}</strong></div>
-              <div><span>Opportunity</span><strong>{estimate?.opportunity ?? "—"}<small>/100</small></strong></div>
+            
+            <a
+              className="serp-target-url"
+              href={selected.target}
+              target="_blank"
+              rel="noreferrer"
+            >
+              {targetPath}
+              <ExternalLink size={14} />
+            </a>
+
+            <div className="serp-page-metrics">
+
+              <div>
+                <span>Impressions</span>
+                <strong>
+                  {pageData
+                    ? fmt(pageData.impressions)
+                    : "—"}
+                </strong>
+              </div>
+
+              <div>
+                <span>Clicks</span>
+                <strong>
+                  {pageData
+                    ? fmt(pageData.clicks)
+                    : "—"}
+                </strong>
+              </div>
+
+              <div>
+                <span>Avg. position</span>
+                <strong>
+                  {pageData?.position == null
+                    ? "—"
+                    : pageData.position.toFixed(2)}
+                </strong>
+              </div>
+
             </div>
-            <p className="ca-estimate-note">Illustrative volume and difficulty estimates; opportunity is an editorial score, not verified keyword-tool data.</p>
-         
-         
-      
 
-
+            <p className="serp-metrics-caption">
+              {pageData
+                ? "Page performance · Last 6 months"
+                : "No matching page data in the supplied Search Console export"}
+            </p>
 
             <nav className="co-section-nav" aria-label="Competitor analysis views">
               <button type="button" aria-pressed={view==="landscape"} className={view==="landscape"?"active":""} onClick={()=>setView("landscape")}>Search Landscape</button>
@@ -136,22 +218,89 @@ export default function CompetitorAnalysis() {
               </div>
             ) : (
               <div className="co-panel">
-                <div className="co-section-heading"><h4>What to review</h4></div>
-                <div className="co-value-grid">
-                  {(coverage?.checks ?? ["Validate live results and the intended ranking page before implementation."]).map((check,i)=>(
-                    <article className="co-value" key={check}><span>{String(i+1).padStart(2,"0")}</span><div><h5>{check}</h5></div></article>
-                  ))}
-                </div>
-                <article className="co-lead">
-                  <span className="co-lead-label">Recommended content direction</span>
-                  <h4>{coverage?.angle ?? selected.focus}</h4>
-                  <p>{selected.recommendation}</p>
-                  <div className="ca-target">
-                    <small>Suggested existing target page</small>
-                    <a href={selected.target} target="_blank" rel="noreferrer">{selected.target.replace("https://attribute-iq.com","")} <ExternalLink size={13} /></a>
-                    <small>Proposed target from the sitemap; confirm the actual ranking URL in Search Console.</small>
+                
+                <div className="serp-content-direction">
+
+                  <div className="serp-competitor-insight">
+
+                    <h4>What competing pages do well</h4>
+
+                    {isCometly ? (
+                      <p>
+                        G2 provides a review-led directory
+                        of alternatives, while Admira and
+                        Upstack Data use vendor comparison
+                        guides. AttributeIQ can differentiate
+                        its content by focusing on B2B buying
+                        requirements, CRM-connected pipeline
+                        and content-to-revenue attribution.
+                      </p>
+                    ) : coverage?.sources.length ? (
+                      <div className="serp-competitor-findings">
+                        {coverage.sources.map(source => (
+                          <p key={source.url}>
+                            <strong>{source.name}:</strong>{" "}
+                            {source.observation}
+                          </p>
+                        ))}
+                      </div>
+                    ) : (
+                      <p>
+                        Competitor research for this keyword
+                        is pending. The recommendations below
+                        are based on the existing keyword
+                        and content assessment.
+                      </p>
+                    )}
+
                   </div>
-                </article>
+
+                  <div className="serp-recommendations">
+
+                    <h4>Recommended changes</h4>
+
+                    <ul>
+                      {recommendedChanges.map(change => (
+                        <li key={change}>{change}</li>
+                      ))}
+                    </ul>
+
+                  </div>
+
+                  <div className="serp-delivery">
+
+                    <div>
+                      <span>Recommended owner</span>
+                      <strong>
+                        SEO &amp; product marketing
+                      </strong>
+                    </div>
+
+                    <div>
+                      <span>Measure success</span>
+                      <strong>
+                        Organic CTR &amp; signups
+                      </strong>
+                    </div>
+
+                  </div>
+
+                  <div className="serp-direction-footer">
+
+                    <a
+                      className="serp-review-button"
+                      href={selected.target}
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      Review existing page
+                      <ExternalLink size={15} />
+                    </a>
+
+                  </div>
+
+                </div>
+                
               </div>
             )}
           </div>

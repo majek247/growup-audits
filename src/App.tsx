@@ -2,6 +2,7 @@
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import SeoAudit from "./samples/seo-audit/SeoAudit";
+import ContentAuditSample from "./samples/content-audit/ContentAuditSample";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import { Seo } from "./components/Seo";
@@ -113,6 +114,8 @@ export default function App() {
     element={
       audit.slug === "seo-audit" ? (
         <SeoAudit />
+      ) : audit.slug === "content-audit" ? (
+        <ContentAuditSample />
       ) : (
         <AuditPlaceholder
           title={`Sample ${audit.title}`}

@@ -4,7 +4,6 @@ import { Seo } from "../../components/Seo";
 import ExecutiveSummary from "./ExecutiveSummary";
  import TechnicalAudit from "./TechnicalAudit";
 import KeywordPriorities from "./KeywordPriorities";
-import ContentAudit from "./ContentAudit";
 import CompetitorAnalysis from "./CompetitorAnalysis";
 
 import BacklinkAudit from "./BacklinkAudit";
@@ -27,11 +26,7 @@ const sections = [
     description: "Commercial searches worth targeting and where to focus first.",
   },
 
-{
-  id: "content-audit",
-  label: "Content Audit",
-  description: "Which existing pages to keep, improve, consolidate or remove.",
-},
+
 
   {
     id: "competitors",
@@ -75,9 +70,7 @@ if (activeSection === "keywords") {
   return <KeywordPriorities />;
 }
 
-if (activeSection === "content-audit") {
-  return <ContentAudit />;
-}
+
 
 if (activeSection === "competitors") {
   return <CompetitorAnalysis />;
@@ -132,7 +125,7 @@ export default function SeoAudit() {
     <>
       <Seo
         title="Sample B2B SaaS SEO Audit: AttributeIQ | GrowUp"
-        description="Explore a sample B2B SaaS SEO audit covering commercial performance, technical SEO, keyword research, content opportunities, competitor analysis, backlinks, AI search visibility and a prioritised 90-day roadmap."
+        description="Explore a sample B2B SaaS SEO audit covering commercial performance, SEO hygiene, quick-win keywords, SERP analysis, backlinks, AI search visibility and a prioritised 90-day roadmap."
         path="/samples/seo-audit"
         type="website"
       />
