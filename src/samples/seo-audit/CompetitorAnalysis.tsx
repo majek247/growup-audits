@@ -59,8 +59,8 @@ export default function CompetitorAnalysis() {
       <div className="tb-container ca-container">
         <div className="ca-summary">
           <p>
-            Review the competitive landscape for the <strong>{rows.length} priority searches</strong> identified in Keyword Priorities.
-            Each search pairs actual AttributeIQ Search Console performance with relevant public competitor pages and a practical recommendation for improving the proposed target page.
+            Review the competitive landscape for the <strong>{rows.length} priority searches</strong> identified in Quick-Win Keywords.
+            Review the recommended content direction and available competitor research for each keyword. Newly selected keywords require fresh competitor research.
           </p>
           <small>Search Console: {AUDIT_PERIOD} · Public page research: 18 Dec 2026 · No competitor ranking positions have been verified.</small>
         </div>

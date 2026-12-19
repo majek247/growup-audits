@@ -18,47 +18,40 @@ const sections = [
   },
   {
     id: "technical-seo",
-    label: "Technical SEO",
-    description:
-      "Identify technical issues that could prevent your most commercially important pages from being discovered, indexed and found in search.",
+    label: "SEO Hygiene",
+    description: "On-page and indexing issues to address, with recommended fixes.",
   },
   {
     id: "keywords",
-    label: "Keyword Priorities",
-    description:
-      "Identify which searches are worth targeting, which pages should target them and where to focus your SEO resources first.",
+    label: "Quick-Win Keywords",
+    description: "Commercial searches worth targeting and where to focus first.",
   },
 
 {
   id: "content-audit",
   label: "Content Audit",
-  description:
-    "Understand which existing pages to retain, improve or consolidate, and where content optimisation could contribute to qualified demand.",
+  description: "Which existing pages to keep, improve, consolidate or remove.",
 },
 
   {
     id: "competitors",
     label: "SERP Analysis",
-   description:
-  "Examine the competitive landscape for your 20 highest-priority searches and identify how to make your existing pages more competitive.",
+   description: "What competing pages do well and how to make yours more competitive.",
   },
   {
     id: "backlinks",
     label: "Backlink Analysis",
-    description:
-      "Identify relevant websites linking to your competitors and opportunities to strengthen your own search authority.",
+    description: "Links gained, links lost and opportunities to build authority.",
   },
   {
     id: "ai-visibility",
     label: "AI Search Visibility",
-    description:
-      "Understand how your brand appears across AI search platforms, which competitors are recommended and where visibility could be improved.",
+    description: "How AttributeIQ appears in AI-generated buyer recommendations.",
   },
   {
     id: "roadmap",
     label: "90-Day Roadmap",
-    description:
-      "Turn the audit findings into a prioritised implementation plan, with clear deliverables, responsibilities and measures of success.",
+    description: "What to implement, in what order and who should own it.",
   },
 ];
 

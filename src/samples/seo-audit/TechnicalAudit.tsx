@@ -1,3 +1,5 @@
+import { useEffect, useRef } from "react";
+import { createPortal } from "react-dom";
 import { useMemo, useState } from "react";
 import ExcelJS from "exceljs";
 import { ChevronLeft, ChevronRight, Download, Search } from "lucide-react";
@@ -5,6 +7,198 @@ import { ISSUE_GROUPS, SAMPLE_NOTE, type Cell } from "./TechnicalAuditData";
 import "./TechnicalAudit.css";
 
 const PAGE_SIZE = 15;
+
+const TECHNICAL_TOOLTIPS: Record<string, string> = {
+  "missing-title":
+    "These pages have no title tag. A title helps search engines and potential customers understand what the page is about.",
+
+  "long-title":
+    "These page titles exceed 60 characters. Longer titles may be shortened in search results, hiding important information that could encourage someone to click.",
+
+  "missing-meta":
+    "These pages have no meta description. A well-written description can help explain what someone will find on the page before they visit it.",
+
+  "long-meta":
+    "These meta descriptions exceed 155 characters. Longer descriptions may be shortened in search results, making the message less clear.",
+
+  "missing-h1":
+    "These pages have no main heading. An H1 helps visitors understand the primary topic of a page and makes its content easier to navigate.",
+
+  "multiple-h1":
+    "As a best practice, each page should have one descriptive H1 that establishes its primary topic, with H2s and H3s used to organise supporting content.",
+
+  "not-indexed":
+    "Google has discovered and crawled these pages but has not indexed them. Until they are indexed, they cannot normally appear in Google search results.",
+
+  "404":
+    "These URLs return a page-not-found error. Check whether each page should be restored, redirected to a relevant replacement or intentionally left removed."
+};
+
+function TechnicalIssueTooltip({
+  id,
+  label,
+}: {
+  id: string;
+  label: string;
+}) {
+  const iconRef = useRef<HTMLSpanElement>(null);
+
+  const [position, setPosition] = useState<{
+    left: number;
+    top: number;
+    width: number;
+    above: boolean;
+  } | null>(null);
+
+  const description = TECHNICAL_TOOLTIPS[id];
+
+  function showTooltip() {
+    if (!iconRef.current || !description) return;
+
+    const rect = iconRef.current.getBoundingClientRect();
+
+    const width = Math.min(
+      300,
+      window.innerWidth - 24
+    );
+
+    const above =
+      window.innerHeight - rect.bottom < 190;
+
+    const left = Math.max(
+      12,
+      Math.min(
+        rect.left + rect.width / 2 - width / 2,
+        window.innerWidth - width - 12
+      )
+    );
+
+    setPosition({
+      left,
+      top: above ? rect.top - 10 : rect.bottom + 10,
+      width,
+      above,
+    });
+  }
+
+  function hideTooltip() {
+    setPosition(null);
+  }
+
+  useEffect(() => {
+    const button =
+      iconRef.current?.closest("button");
+
+    if (!button) return;
+
+    function handleFocus() {
+      if (button?.matches(":focus-visible")) {
+        showTooltip();
+      }
+    }
+
+    function handleKeyDown(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        hideTooltip();
+      }
+    }
+
+    button.addEventListener("focus", handleFocus);
+    button.addEventListener("blur", hideTooltip);
+
+    window.addEventListener(
+      "scroll",
+      hideTooltip,
+      true
+    );
+
+    window.addEventListener(
+      "resize",
+      hideTooltip
+    );
+
+    window.addEventListener(
+      "keydown",
+      handleKeyDown
+    );
+
+    return () => {
+      button.removeEventListener("focus", handleFocus);
+      button.removeEventListener("blur", hideTooltip);
+
+      window.removeEventListener(
+        "scroll",
+        hideTooltip,
+        true
+      );
+
+      window.removeEventListener(
+        "resize",
+        hideTooltip
+      );
+
+      window.removeEventListener(
+        "keydown",
+        handleKeyDown
+      );
+    };
+  }, [id, description]);
+
+  if (!description) return null;
+
+  return (
+    <>
+      <span
+        ref={iconRef}
+        className="ta-info-icon"
+        onMouseEnter={showTooltip}
+        onMouseLeave={hideTooltip}
+        aria-hidden="true"
+      >
+        <svg
+          width="16"
+          height="16"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.7"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <circle cx="12" cy="12" r="9" />
+          <path d="M12 11v5" />
+          <path d="M12 8h.01" />
+        </svg>
+      </span>
+
+      <span className="ta-tooltip-sr">
+        {description}
+      </span>
+
+      {position &&
+        createPortal(
+          <div
+            className="ta-floating-tooltip"
+            aria-hidden="true"
+            style={{
+              left: position.left,
+              top: position.top,
+              width: position.width,
+              transform: position.above
+                ? "translateY(-100%)"
+                : "none",
+            }}
+          >
+            <strong>{label}</strong>
+            <p>{description}</p>
+          </div>,
+          document.body
+        )}
+    </>
+  );
+}
+
+
 
 function textCell(value: Cell, column: string) {
   if (value === "") return <span className="ta-empty">Missing</span>;
@@ -101,21 +295,23 @@ export default function TechnicalAudit() {
      
     <div className="ta-summary">
   <p>
-    Three areas warrant attention this quarter:{" "}
-    <strong>14 missing meta descriptions</strong>,{" "}
-    <strong>12 potentially overlong page titles</strong> and{" "}
-    <strong>9 crawled but unindexed URLs</strong>.
-    Prioritising commercially relevant pages could improve
-    search visibility and click-through rates, subject to
-    validation. These findings are illustrative.
+The immediate priority is to establish why <strong> 9 pages remain outside Google’s index</strong> and whether they target searches relevant to AttributeIQ’s prospective customers. Once these indexing issues have been addressed, review <strong>missing descriptions and lengthy titles</strong> on pages where improved search snippets could attract more qualified visitors.
   </p>
+
 </div>
 
 <div className="ta-separator" />
         <nav className="ta-tabs" aria-label="Technical issue categories">
           {ISSUE_GROUPS.map((item) => (
             <button type="button" key={item.id} aria-pressed={active === item.id} className={active === item.id ? "is-active" : ""} onClick={() => selectGroup(item.id)}>
-              <strong>{item.tab}</strong>
+              <div className="ta-tab-label">
+                <strong>{item.tab}</strong>
+
+                <TechnicalIssueTooltip
+                  id={item.id}
+                  label={item.tab}
+                />
+              </div>
               <small>{item.rows === null ? "Not supplied" : item.rows.length + " records"}</small>
             </button>
           ))}
@@ -156,19 +352,42 @@ export default function TechnicalAudit() {
   </p>
 )}
 
-<div className="ta-context">
-          <div>
-            <h3>{group.label}</h3>
-            <p>{group.description}</p>
-          </div>
-          <div className="ta-action">
+
+        <div className="ta-recommendation-strip">
+          <span className="ta-recommendation-icon">
+            <svg
+              width="22"
+              height="22"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.7"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              aria-hidden="true"
+            >
+              <rect x="5" y="4" width="14" height="17" rx="2" />
+              <rect x="9" y="2" width="6" height="4" rx="1" />
+              <path d="m9 13 2 2 4-4" />
+            </svg>
+          </span>
+
+          <div className="ta-recommendation-copy">
             <strong>Recommended action</strong>
             <p>{group.recommendation}</p>
           </div>
         </div>
+
         <div className="ta-table-card">
           <div className="ta-table-head">
-            <strong>{group.rows === null ? "No source data" : filtered.length.toLocaleString() + " matching records"}</strong>
+            <div className="ta-results-heading">
+              <h3>{group.label}</h3>
+              <small>
+                {group.rows === null
+                  ? "No source data"
+                  : filtered.length.toLocaleString() + " matching records"}
+              </small>
+            </div>
             <span>Illustrative data</span>
           </div>
           <div className="ta-table-scroll" tabIndex={0} aria-label="Scroll technical findings table">
@@ -196,7 +415,8 @@ export default function TechnicalAudit() {
           </div>
         </div>
 
-        <p className="ta-footnote">Prioritise confirmed issues on indexable, commercially relevant pages before making site-wide changes.</p>
+
+    
       </div>
     </section>
   );

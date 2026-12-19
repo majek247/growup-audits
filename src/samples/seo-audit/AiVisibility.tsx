@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
 import ExcelJS from 'exceljs';
-import { PRIORITIES } from './KeywordAuditData';
+import { PREVIOUS_PRIORITY_RESEARCH } from './KeywordAuditData';
 import './AiVisibility.css';
 import './KeywordPriorities.css';
 import './AiVisibilityAudit.css';
@@ -893,7 +893,7 @@ const RAW: (Omit<Prompt, "id" | "keywords"> & { keyword: string })[] = [
   }
 ];
 
-const PROMPTS: Prompt[] = [...PRIORITIES].sort((a,b) => a.rank-b.rank).slice(0,10).flatMap(priority => {
+const PROMPTS: Prompt[] = [...PREVIOUS_PRIORITY_RESEARCH].sort((a,b) => a.rank-b.rank).slice(0,10).flatMap(priority => {
   const raw = RAW.find(item => item.keyword === priority.metrics[0]);
   if (!raw) return [];
   const { keyword, ...entry } = raw;
@@ -1474,7 +1474,7 @@ export default function AiVisibility() {
       <div className="tb-container ka-container">
 
 <div className="ka-summary">
-  <p>Assess how AttributeIQ could appear when buyers ask <strong>10 commercially relevant questions</strong> based on the top 10 Keyword Priorities. Compare four AI search platforms, identify gaps in product evidence and strengthen the pages, independent references and distribution most relevant to each buyer decision.</p>
+  <p>Assess how AttributeIQ could appear when buyers ask <strong>10 commercially relevant questions</strong> from the original commercial keyword shortlist. Compare four AI search platforms, identify gaps in product evidence and strengthen the pages, independent references and distribution most relevant to each buyer decision.</p>
   <div className="ka-summary-source">Illustrative audit scenarios · 10 prompts × 4 platforms · No live AI responses or citations have been collected.</div>
 </div>
 <div className="ka-separator"/>

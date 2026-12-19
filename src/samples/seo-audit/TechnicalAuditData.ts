@@ -99,49 +99,49 @@ export const ISSUE_GROUPS: IssueGroup[] = [
   {
     id: "missing-title", label: "Page Titles Missing", tab: "Missing titles", sheet: "Missing Titles",
     description: "URLs with no HTML title element or an empty title. Review indexable pages and add descriptive, unique titles.",
-    recommendation: "Confirm which URLs should be indexable before assigning a unique page title.",
+    recommendation: "Review the affected URLs, prioritise pages with commercial value and write descriptive titles that help searchers understand what each page offers.",
     columns: titleColumns, rows: missingTitles
   },
   {
     id: "long-title", label: "Page Titles > 60 chars", tab: "Long titles", sheet: "Too Long Title",
     description: "Title text longer than 60 characters. This is a review threshold, not a fixed Google limit or a ranking penalty.",
-    recommendation: "Review titles on priority pages for clarity and possible truncation. Retain important context rather than cutting mechanically.",
+    recommendation: "Shorten titles where necessary, ensuring the most important keywords and product benefits remain visible to potential customers browsing the search results.",
     columns: titleColumns, rows: longTitles
   },
   {
-    id: "missing-meta", label: "Meta Desc Missing", tab: "Missing meta", sheet: "Missing Meta",
+    id: "missing-meta", label: "Meta Description  Missing", tab: "Missing meta", sheet: "Missing Meta",
     description: "URLs without a populated meta description. Search engines may generate their own snippets.",
-    recommendation: "Write useful, distinct descriptions for relevant indexable pages. Exclude utility URLs where appropriate.",
+    recommendation: "Address missing meta descriptions across priority landing pages first, particularly those targeting buyers actively researching and comparing attribution software.",
     columns: metaColumns, rows: missingMeta
   },
   {
     id: "long-meta", label: "Meta Desc > 155 chars", tab: "Long meta", sheet: "Too Long Meta",
     description: "Meta descriptions exceeding the 155-character review threshold. Display length varies by query and device.",
-    recommendation: "Review long descriptions for clarity and relevance; place the most useful information first.",
+    recommendation: "Shorten descriptions where needed, keeping the key product benefits, competitive advantages and information that helps buyers decide whether to click.",
     columns: metaColumns, rows: longMeta
   },
   {
     id: "missing-h1", label: "H1 Missing", tab: "Missing H1", sheet: "Missing H1",
     description: "URLs with no H1 detected. Check the rendered HTML and whether the page needs a descriptive main heading.",
-    recommendation: "Validate the rendered page, then add a clear main heading where appropriate.",
+    recommendation: "Review the affected pages and add a descriptive H1 that clearly communicates the main topic and aligns with the target keyword.",
     columns: headingColumns, rows: missingH1
   },
   {
     id: "multiple-h1", label: "Multiple H1s", tab: "Multiple H1s", sheet: "Multiple H1s",
     description: "URLs with more than one H1. Multiple H1s are not automatically an SEO error; review the heading structure for clarity.",
-    recommendation: "Review the document hierarchy and confirm the main topic is clearly communicated.",
+    recommendation: "Retain one descriptive H1 per page and use H2s and H3s for supporting sections to establish a clear content structure.",
     columns: headingColumns, rows: multipleH1
   },
   {
     id: "not-indexed", label: "Crawled, Not Indexed", tab: "Not indexed", sheet: "Crawled, Not Indexed",
     description: "URLs reported as crawled but not indexed. This may be expected for low-value or duplicate pages.",
-    recommendation: "Inspect high-value URLs first and check canonicalisation, duplication, internal links and content quality.",
+    recommendation: "Prioritise commercially important pages and investigate why Google hasn’t indexed them, reviewing content quality, duplicate pages and links from other pages.",
     columns: crawlColumns, rows: notIndexed
   },
   {
     id: "404", label: "Error 404", tab: "404 errors", sheet: "404, Not Found",
     description: "URLs reported as not found. A 404 can be intentional; investigate internal links and pages that should remain available.",
-    recommendation: "Restore valuable missing pages or redirect to relevant replacements where appropriate. Remove broken internal links.",
+    recommendation: "Check whether these pages were removed intentionally. Restore those still useful to customers and redirect visitors where a relevant replacement exists.",
     columns: crawlColumns, rows: notFound
   }
 ];

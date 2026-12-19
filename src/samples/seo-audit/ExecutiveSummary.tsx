@@ -54,7 +54,7 @@ const pagePerformance = [
 const findings = [
   {
     id: "technical-seo",
-    section: "Technical SEO",
+    section: "SEO Hygiene",
     title: "Remove barriers to organic visibility.",
     description:
       "Validate indexing, metadata and heading issues affecting commercially important pages before implementing site-wide technical changes.",

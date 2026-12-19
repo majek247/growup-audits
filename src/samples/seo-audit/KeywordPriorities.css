@@ -93,3 +93,274 @@
 .ka-priority-recommendation a { color:#167273; display:inline; font-size:12px; font-weight:650; overflow-wrap:anywhere; text-decoration:underline; text-underline-offset:3px; }
 .ka-priority-recommendation a svg { display:inline; vertical-align:middle; }
 .ka-priority-recommendation small { display:block; color:#526564; font-size:12px; line-height:1.7; margin-top:6px; }
+
+/* Match SEO Hygiene spacing */
+
+.ga-audit #keywords.ka-section {
+  padding-top: 48px !important;
+  margin-top: 0 !important;
+  border-top: none !important;
+}
+
+.ga-audit #keywords .ka-container {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+  border-top: none !important;
+}
+
+.ga-audit #keywords .ka-summary {
+  margin-top: 0 !important;
+}
+
+/* Remove inherited decorative lines above the summary */
+
+.ga-audit #keywords.ka-section::before,
+.ga-audit #keywords .ka-container::before {
+  display: none !important;
+  content: none !important;
+}
+
+.ga-audit #keywords .ka-container > hr:first-child {
+  display: none !important;
+}
+
+/* Match mobile spacing */
+
+@media (max-width: 768px) {
+  .ga-audit #keywords.ka-section {
+    padding-top: 30px !important;
+  }
+}
+
+
+/* Keyword priority information tooltips */
+
+.ga-audit #keywords .ka-tabs {
+  overflow: visible;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.ga-audit #keywords .ka-tab-item {
+  position: relative;
+  min-width: 0;
+}
+
+.ga-audit #keywords .ka-tab-item + .ka-tab-item {
+  border-left: 1px solid #edf1f0;
+}
+
+.ga-audit #keywords .ka-tab-select {
+  width: 100%;
+  height: 100%;
+  padding-right: 35px;
+}
+
+/* Information icon */
+
+.ga-audit #keywords .ka-info-button {
+  position: absolute;
+  top: 20px;
+  right: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  min-height: 0;
+  padding: 0;
+  border: none;
+  background: transparent;
+  color: #167273;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.ga-audit #keywords .ka-info-button:hover {
+  background: #dcebe7;
+}
+
+/* Dark tooltip */
+
+.ga-audit #keywords .ka-info-tooltip {
+  position: absolute;
+  top: 48px;
+  right: 0;
+  width: 290px;
+  max-width: calc(100vw - 40px);
+  padding: 17px 19px;
+  background: #0b2e30;
+  color: #ffffff;
+  border-radius: 7px;
+  box-shadow: 0 8px 24px rgba(1, 21, 34, 0.15);
+  z-index: 100;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 0.15s ease;
+  text-align: left;
+  white-space: normal;
+}
+
+.ga-audit #keywords .ka-tab-item:first-child
+.ka-info-tooltip {
+  right: auto;
+  left: 0;
+}
+
+.ga-audit #keywords .ka-info-tooltip.is-visible {
+  opacity: 1;
+  visibility: visible;
+}
+
+.ga-audit #keywords .ka-info-tooltip strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: #add4ce;
+  margin-bottom: 8px;
+}
+
+.ga-audit #keywords .ka-info-tooltip p {
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.75;
+  color: #ffffff;
+  margin: 0;
+}
+
+/* Mobile layout */
+
+@media (max-width: 1000px) {
+
+  .ga-audit #keywords .ka-tabs {
+    grid-template-columns: repeat(5, minmax(175px, 1fr));
+    overflow-x: auto;
+  }
+
+  .ga-audit #keywords .ka-info-tooltip,
+  .ga-audit #keywords .ka-tab-item:first-child
+  .ka-info-tooltip {
+    position: fixed;
+    top: auto;
+    bottom: 24px;
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+  }
+
+}
+
+
+/* Sortable keyword table headings */
+
+.ga-audit #keywords .ka-sort-heading {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  padding: 0;
+  color: inherit;
+  font: inherit;
+  font-weight: inherit;
+  text-transform: inherit;
+  letter-spacing: inherit;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.ga-audit #keywords .ka-sort-arrow {
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1;
+  color: #9aabaa;
+  transition: color 0.15s ease;
+}
+
+.ga-audit #keywords .ka-sort-heading:hover,
+.ga-audit #keywords .ka-sort-heading:hover .ka-sort-arrow {
+  color: #167273;
+}
+
+.ga-audit #keywords .ka-sort-heading.is-active,
+.ga-audit #keywords .ka-sort-heading.is-active .ka-sort-arrow {
+  color: #167273;
+  font-weight: 750;
+}
+
+.ga-audit #keywords .ka-sort-heading:focus-visible {
+  outline: 2px solid #167273;
+  outline-offset: 5px;
+  border-radius: 3px;
+}
+
+
+/* Quick-Win Keywords bottom spacing */
+
+.ga-audit #keywords.ka-section {
+  height: auto !important;
+  max-height: none !important;
+  padding-bottom: 76px !important;
+}
+
+.ga-audit #keywords .ka-container {
+  height: auto !important;
+  max-height: none !important;
+  display: flow-root;
+}
+
+.ga-audit #keywords .ka-footnote {
+  position: static;
+  margin-top: 20px !important;
+  margin-bottom: 0 !important;
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Mobile spacing */
+
+@media (max-width: 768px) {
+  .ga-audit #keywords.ka-section {
+    padding-bottom: 48px !important;
+  }
+}
+
+
+.ga-audit #keywords .ka-toolbar {
+  justify-content: flex-end;
+}
+
+
+/* Clean keyword controls layout */
+
+.ga-audit #keywords .ka-controls {
+  display: flex;
+  align-items: stretch;
+  gap: 12px;
+  margin-bottom: 24px;
+}
+
+.ga-audit #keywords .ka-search {
+  flex: 1;
+  min-width: 0;
+}
+
+.ga-audit #keywords .ka-controls .ka-export {
+  flex-shrink: 0;
+  justify-content: center;
+  margin: 0;
+  padding: 14px 20px;
+  white-space: nowrap;
+}
+
+@media (max-width: 768px) {
+  .ga-audit #keywords .ka-controls {
+    flex-direction: column;
+  }
+
+  .ga-audit #keywords .ka-controls .ka-export {
+    align-self: flex-end;
+  }
+}
+

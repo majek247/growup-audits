@@ -16,7 +16,8 @@ export type GapRow = {
 export const AUDIT_PERIOD = "17 Jun – 16 Dec 2026";
 export const QUERY_SOURCE = "Google Search Console · Web search · last 6 months · exported 18 Dec 2026";
 export const SCREENING_NOTE = "Analyst-screened buying-intent and relevant commercial category queries from the 1,000-row export, with average position 1–20. Excludes navigational brand searches, off-topic or unclear terms, unsupported use cases, and lengthy persona prompts. Borderline queries require judgement. Page 1 is an average-position proxy (1–10), not a guaranteed live ranking. Query and page exports are separate; no query-to-page relationship is assumed.";
-export const GAP_NOTE = "Competitor coverage candidates: exact phrases not found in the provided 1,000-query export after normalisation. Linked competitor pages demonstrate relevant content coverage; competitor rankings, search volume and difficulty have not been measured. Absence from this export is not proof of zero impressions or no ranking. Suggested target URLs come from the supplied AttributeIQ sitemap.";
+export const GAP_NOTE = "Ten new-page opportunities identified through competitor research, AttributeIQ’s existing sitemap and relevance to its core product capabilities. Competitor rankings, search volumes and keyword difficulty require validation.";
+
 export const QUERIES: QueryRow[] = [
   ["cometly alternatives", 0, 13515, 0.0, 6.41],
   ["ruler analytics alternatives", 0, 908, 0.0, 3.58],
@@ -373,21 +374,121 @@ export const QUERIES: QueryRow[] = [
 ];
 
 export const GAPS: GapRow[] = [
-  {"keyword": "saas marketing attribution software", "intent": "Commercial", "competitor": "Dreamdata", "evidenceUrl": "https://dreamdata.io/saas-marketing-attribution", "evidence": "SaaS-specific attribution landing page", "target": "https://attribute-iq.com/features/multi-touch-attribution-software", "action": "Improve existing", "priority": "High", "recommendation": "Add SaaS-specific use cases, examples and implementation details. Validate intent before creating a separate SaaS landing page."},
-  {"keyword": "channel attribution software", "intent": "Commercial", "competitor": "Dreamdata", "evidenceUrl": "https://dreamdata.io/channel-attribution", "evidence": "Channel-level attribution coverage", "target": "https://attribute-iq.com/features/multi-touch-attribution-software", "action": "Improve existing", "priority": "High", "recommendation": "Explain how channel credit is assigned and show a worked paid/organic/CRM reporting example. Link to the channel-influence documentation."},
-  {"keyword": "crm opportunity attribution", "intent": "Commercial", "competitor": "Ruler Analytics", "evidenceUrl": "https://www.ruleranalytics.com/opportunity-attribution/", "evidence": "Opportunity-level attribution page", "target": "https://attribute-iq.com/features/multi-touch-attribution-software", "action": "Improve existing", "priority": "High", "recommendation": "Show how recorded marketing touchpoints are connected to deals; add a HubSpot opportunity walkthrough with verified product behaviour."},
-  {"keyword": "b2b customer journey analytics software", "intent": "Commercial", "competitor": "HockeyStack", "evidenceUrl": "https://www.hockeystack.com/", "evidence": "Buyer journey reporting capability", "target": "https://attribute-iq.com/features/journey-explorer", "action": "Improve existing", "priority": "High", "recommendation": "Show a sample multi-touch B2B journey and how the journey explorer can be used to evaluate pipeline influence."},
-  {"keyword": "marketing attribution software for small businesses", "intent": "Commercial", "competitor": "HockeyStack", "evidenceUrl": "https://www.hockeystack.com/smb", "evidence": "Dedicated SMB positioning", "target": "https://attribute-iq.com/pricing", "action": "Improve existing", "priority": "Medium", "recommendation": "Clarify which smaller B2B teams the product is suitable for, pricing inclusions and the setup resources needed. Avoid a new page until demand is validated."},
-  {"keyword": "account based attribution software", "intent": "Commercial", "competitor": "Dreamdata", "evidenceUrl": "https://dreamdata.io/b2b-attribution", "evidence": "Account and customer journey attribution", "target": "https://attribute-iq.com/features/multi-touch-attribution-software", "action": "Validate product fit", "priority": "Medium", "recommendation": "Confirm account-level functionality and identity handling with the product team before making any claims; then add relevant account-level examples."},
-  {"keyword": "marketing operations attribution software", "intent": "Commercial", "competitor": "Ruler Analytics", "evidenceUrl": "https://www.ruleranalytics.com/ruler-analytics-marketing-operations/", "evidence": "Dedicated marketing-operations use case", "target": "https://attribute-iq.com/features/board-ready-reporting", "action": "Improve existing", "priority": "Medium", "recommendation": "Explain data reconciliation and reporting workflows for marketing operations. Review whether a dedicated role-based page is justified."},
-  {"keyword": "lead source tracking software", "intent": "Commercial", "competitor": "Ruler Analytics", "evidenceUrl": "https://www.ruleranalytics.com/opportunity-attribution/", "evidence": "Lead source and CRM connection coverage", "target": "https://attribute-iq.com/integrations/hubspot", "action": "Improve existing", "priority": "High", "recommendation": "Document what can be recorded from website sessions and CRM records. Include verified screenshots and clarify tracking limitations."},
-  {"keyword": "marketing attribution dashboard software", "intent": "Commercial", "competitor": "HockeyStack", "evidenceUrl": "https://www.hockeystack.com/platform-overview", "evidence": "Attribution and custom reporting coverage", "target": "https://attribute-iq.com/features/board-ready-reporting", "action": "Improve existing", "priority": "High", "recommendation": "Add example dashboard layouts, the commercial metrics they contain and how teams can interpret them."},
-  {"keyword": "b2b revenue analytics software", "intent": "Commercial", "competitor": "Dreamdata", "evidenceUrl": "https://dreamdata.io/dreamdata-free-plan", "evidence": "Revenue analytics positioning", "target": "https://attribute-iq.com/features/board-ready-reporting", "action": "Improve existing", "priority": "Medium", "recommendation": "Strengthen revenue and pipeline reporting messaging with documented examples. Validate demand and avoid duplicating the attribution feature page."},
+  {
+    keyword: "seo attribution software",
+    intent: "Commercial",
+    competitor: "Dreamdata",
+    evidenceUrl: "https://dreamdata.io/library/seo-attribution",
+    evidence: "Dedicated coverage of organic search attribution and revenue measurement.",
+    target: "https://attribute-iq.com/features/seo-attribution-software",
+    action: "Create new page",
+    priority: "High",
+    recommendation: "Create a dedicated product page demonstrating how organic search visits contribute to signups, sales opportunities and closed-won revenue."
+  },
+  {
+    keyword: "content marketing dashboard",
+    intent: "Commercial",
+    competitor: "HockeyStack",
+    evidenceUrl: "https://www.hockeystack.com/blog-posts/content-marketing-dashboard",
+    evidence: "Dedicated guide to measuring content performance and pipeline contribution.",
+    target: "https://attribute-iq.com/blog/content-marketing-dashboard",
+    action: "Create new page",
+    priority: "High",
+    recommendation: "Show marketing leaders how to build a content dashboard that measures the commercial contribution of individual pages and content categories."
+  },
+  {
+    keyword: "hubspot content attribution",
+    intent: "Commercial",
+    competitor: "HubSpot",
+    evidenceUrl: "https://knowledge.hubspot.com/website-and-landing-pages/analyze-revenue-attribution-for-content",
+    evidence: "Content-level revenue attribution and reporting.",
+    target: "https://attribute-iq.com/blog/hubspot-content-attribution",
+    action: "Create new page",
+    priority: "High",
+    recommendation: "Demonstrate how marketing teams can connect website content interactions with HubSpot opportunities and revenue using AttributeIQ."
+  },
+  {
+    keyword: "content influenced pipeline",
+    intent: "Problem-aware",
+    competitor: "Dreamdata",
+    evidenceUrl: "https://docs.dreamdata.io/article/d70v07y3b1-measuring-influenced-pipeline-for-b-2-b-content-the-true-conversion-metric",
+    evidence: "Dedicated resource on measuring content-influenced pipeline.",
+    target: "https://attribute-iq.com/blog/content-influenced-pipeline",
+    action: "Create new page",
+    priority: "High",
+    recommendation: "Explain how to measure content consumption across buyer journeys, distinguish sourced from influenced pipeline and avoid double-counting opportunities."
+  },
+  {
+    keyword: "blog revenue attribution",
+    intent: "Commercial",
+    competitor: "HockeyStack",
+    evidenceUrl: "https://www.hockeystack.com/resources/templates/gaetano-dinardis-blog-vitals-dashboard",
+    evidence: "Blog-level pipeline and revenue measurement dashboard.",
+    target: "https://attribute-iq.com/blog/blog-revenue-attribution",
+    action: "Create new page",
+    priority: "High",
+    recommendation: "Demonstrate how to identify individual blog posts contributing to customer acquisition and revenue, including articles that assist conversions."
+  },
+  {
+    keyword: "seo roi calculator",
+    intent: "Tool",
+    competitor: "Growthack",
+    evidenceUrl: "https://growthack.io/tools/seo-roi-calculator",
+    evidence: "Interactive calculator for estimating SEO returns.",
+    target: "https://attribute-iq.com/tools/seo-roi-calculator",
+    action: "Create new page",
+    priority: "High",
+    recommendation: "Build an interactive calculator using organic traffic, signup conversion rates, customer acquisition, contract values and SEO expenditure."
+  },
+  {
+    keyword: "content marketing roi report template",
+    intent: "Template",
+    competitor: "Ampere",
+    evidenceUrl: "https://ampere.app/resources/content-marketing-roi",
+    evidence: "Content ROI reporting framework and template.",
+    target: "https://attribute-iq.com/tools/content-marketing-roi-report-template",
+    action: "Create new page",
+    priority: "High",
+    recommendation: "Create a downloadable reporting template covering content expenditure, customer acquisition, attributed revenue and future investment decisions."
+  },
+  {
+    keyword: "seo revenue reporting",
+    intent: "Commercial",
+    competitor: "Ruler Analytics",
+    evidenceUrl: "https://www.ruleranalytics.com/blog/analytics/measure-marketing-ruler-analytics/",
+    evidence: "Marketing performance reporting connected to CRM revenue.",
+    target: "https://attribute-iq.com/blog/seo-revenue-reporting",
+    action: "Create new page",
+    priority: "High",
+    recommendation: "Show SEO teams how to report organic search performance alongside customer acquisition, pipeline and revenue using practical reporting examples."
+  },
+  {
+    keyword: "content attribution models",
+    intent: "Problem-aware",
+    competitor: "Ten Speed",
+    evidenceUrl: "https://www.tenspeed.io/blog/content-attribution-model",
+    evidence: "Dedicated framework for content attribution models.",
+    target: "https://attribute-iq.com/blog/content-attribution-models",
+    action: "Create new page",
+    priority: "Medium",
+    recommendation: "Compare first-touch, last-touch and multi-touch content attribution using the same customer journey to illustrate how each model assigns credit."
+  },
+  {
+    keyword: "b2b content audit template",
+    intent: "Template",
+    competitor: "Ten Speed",
+    evidenceUrl: "https://www.tenspeed.io/blog/content-marketing-audit",
+    evidence: "B2B content audit framework incorporating commercial performance.",
+    target: "https://attribute-iq.com/tools/b2b-content-audit-template",
+    action: "Create new page",
+    priority: "Medium",
+    recommendation: "Build a content audit template that helps marketing teams decide which pages to keep, update, merge, redirect or delete using search and commercial performance data."
+  }
 ];
 
 export type PriorityRow = { rank: number; metrics: QueryRow; target: string; focus: string; recommendation: string };
-export const PRIORITY_NOTE = "A curated first-wave list using exact query metrics from the full Search Console export (including selected core terms beyond position 20). Ordered by analyst judgement of commercial fit, impressions, CTR opportunity, ranking distance and existing page coverage. Targets are proposed URLs from the supplied sitemap, not verified query-to-page assignments. Similar query variants are grouped into one target rather than separate pages.";
-export const PRIORITIES: PriorityRow[] = [
+export const PRIORITY_NOTE = "Twenty keywords selected exclusively from commercially relevant Search Console queries with zero clicks and average positions between 1 and 10. Ordered by commercial relevance, impressions and suitability for optimisation. Suggested URLs are existing pages from the supplied sitemap, not verified ranking URLs. Confirm the actual ranking page before implementation.";
+export const PREVIOUS_PRIORITY_RESEARCH: PriorityRow[] = [
   {"rank": 1, "metrics": ["cometly alternatives", 0, 13515, 0.0, 6.41], "target": "https://attribute-iq.com/blog/top-cometly-alternatives", "focus": "CTR recovery", "recommendation": "Inspect the actual ranking page and live SERP; test a clearer B2B-focused title and snippet, refresh the comparison table and add product evidence."},
   {"rank": 2, "metrics": ["ruler analytics alternatives", 0, 908, 0.0, 3.58], "target": "https://attribute-iq.com/blog/top-ruler-analytics-alternatives", "focus": "CTR recovery", "recommendation": "Review the page receiving impressions in GSC, sharpen the alternative comparison and clarify fit for B2B pipeline reporting."},
   {"rank": 3, "metrics": ["buyer intent software", 0, 599, 0.0, 19.55], "target": "https://attribute-iq.com/features/buyer-intent-software", "focus": "Ranking improvement", "recommendation": "Strengthen the product page with verified intent-signal examples, buyer use cases and relevant internal links."},
@@ -408,4 +509,268 @@ export const PRIORITIES: PriorityRow[] = [
   {"rank": 18, "metrics": ["dreamdata pricing", 2, 75, 0.026699999999999998, 10.77], "target": "https://attribute-iq.com/blog/dreamdata-roi-cost-analysis", "focus": "Ranking improvement", "recommendation": "Refresh pricing and total-cost evidence; separate documented information from estimates and keep the cost comparison concise."},
   {"rank": 19, "metrics": ["lead attribution software for marketing", 0, 52, 0.0, 18.6], "target": "https://attribute-iq.com/blog/best-lead-attribution-software", "focus": "Ranking improvement", "recommendation": "Clarify how leads are linked to campaigns and CRM outcomes, add a comparison framework and include relevant internal links."},
   {"rank": 20, "metrics": ["ga4 multi touch attribution", 2, 48, 0.0417, 7.27], "target": "https://attribute-iq.com/blog/ga4-multi-touch-attribution", "focus": "CTR recovery", "recommendation": "Protect the existing clicks; validate GA4 explanations, show where CRM-linked reporting adds value and test the title and snippet."},
+];
+
+
+export const PRIORITIES: PriorityRow[] = [
+  {
+    "rank": 1,
+    "metrics": [
+      "cometly alternatives",
+      0,
+      13515,
+      0.0,
+      6.41
+    ],
+    "target": "https://attribute-iq.com/blog/top-cometly-alternatives",
+    "focus": "Click-through improvement",
+    "recommendation": "Refresh the comparison table, clarify how AttributeIQ differs and test a title that directly addresses buyers considering switching from Cometly."
+  },
+  {
+    "rank": 2,
+    "metrics": [
+      "ruler analytics alternatives",
+      0,
+      908,
+      0.0,
+      3.58
+    ],
+    "target": "https://attribute-iq.com/blog/top-ruler-analytics-alternatives",
+    "focus": "Click-through improvement",
+    "recommendation": "Strengthen the comparison around pricing, implementation and pipeline reporting. Give buyers clear criteria for deciding between the available platforms."
+  },
+  {
+    "rank": 3,
+    "metrics": [
+      "bizible pricing",
+      0,
+      287,
+      0.0,
+      9.54
+    ],
+    "target": "https://attribute-iq.com/blog/bizible-pricing-breakdown",
+    "focus": "Click-through improvement",
+    "recommendation": "Verify available pricing information, explain factors affecting total cost and distinguish confirmed pricing from estimates."
+  },
+  {
+    "rank": 4,
+    "metrics": [
+      "content marketing roi attribution software",
+      0,
+      272,
+      0.0,
+      2.9
+    ],
+    "target": "https://attribute-iq.com/features/content-attribution-software",
+    "focus": "Click-through improvement",
+    "recommendation": "Show how content interactions can be connected to pipeline and revenue, supported by verified product screenshots and reporting examples."
+  },
+  {
+    "rank": 5,
+    "metrics": [
+      "pipeline attribution tracking solutions",
+      0,
+      257,
+      0.0,
+      3.19
+    ],
+    "target": "https://attribute-iq.com/blog/best-pipeline-attribution-software",
+    "focus": "Click-through improvement",
+    "recommendation": "Compare platforms based on pipeline tracking, CRM integration and the ability to distinguish sourced from influenced opportunities."
+  },
+  {
+    "rank": 6,
+    "metrics": [
+      "dreamdata vs hockeystack for b2b attribution",
+      0,
+      203,
+      0.0,
+      4.01
+    ],
+    "target": "https://attribute-iq.com/blog/dreamdata-vs-hockeystack",
+    "focus": "Click-through improvement",
+    "recommendation": "Present a clear comparison of both platforms, addressing data sources, reporting capabilities, implementation requirements and pricing."
+  },
+  {
+    "rank": 7,
+    "metrics": [
+      "top buyer intent tracking software for sales.",
+      0,
+      192,
+      0.0,
+      2.96
+    ],
+    "target": "https://attribute-iq.com/blog/top-buyer-intent-tracking-tools",
+    "focus": "Click-through improvement",
+    "recommendation": "Compare tools based on the intent signals they capture, how sales teams can use them and their integration requirements."
+  },
+  {
+    "rank": 8,
+    "metrics": [
+      "which content marketing software tools provide the best content performance \nanalytics and roi measurement?",
+      0,
+      177,
+      0.0,
+      3.86
+    ],
+    "target": "https://attribute-iq.com/blog/best-content-marketing-roi-tools",
+    "focus": "Click-through improvement",
+    "recommendation": "Separate tools that measure engagement from those that connect content performance to pipeline and revenue."
+  },
+  {
+    "rank": 9,
+    "metrics": [
+      "best b2b saas revenue attribution platforms multi-touch attribution crm ads \nweb analytics",
+      0,
+      146,
+      0.0,
+      3.81
+    ],
+    "target": "https://attribute-iq.com/blog/top-revenue-attribution-platforms",
+    "focus": "Click-through improvement",
+    "recommendation": "Strengthen the comparison of revenue attribution platforms around CRM connectivity, advertising data and customer journey reporting."
+  },
+  {
+    "rank": 10,
+    "metrics": [
+      "what is the best calibermind alternative for b2b marketing attribution?",
+      0,
+      113,
+      0.0,
+      4.48
+    ],
+    "target": "https://attribute-iq.com/blog/affordable-caliber-mind-alternatives",
+    "focus": "Click-through improvement",
+    "recommendation": "Address the comparison directly, including implementation complexity, reporting requirements, pricing approach and suitability for different B2B teams."
+  },
+  {
+    "rank": 11,
+    "metrics": [
+      "best campaign tracking tools for multi-channel attribution",
+      0,
+      135,
+      0.0,
+      3.14
+    ],
+    "target": "https://attribute-iq.com/blog/best-multi-channel-attribution-software",
+    "focus": "Click-through improvement",
+    "recommendation": "Compare campaign tracking capabilities across channels, explaining how each platform connects marketing activity to commercial outcomes."
+  },
+  {
+    "rank": 12,
+    "metrics": [
+      "find straightforward software for tracking lead attribution.",
+      0,
+      113,
+      0.0,
+      2.59
+    ],
+    "target": "https://attribute-iq.com/blog/best-lead-attribution-software",
+    "focus": "Click-through improvement",
+    "recommendation": "Prioritise ease of implementation, lead source tracking and CRM integration when comparing the available software."
+  },
+  {
+    "rank": 13,
+    "metrics": [
+      "pricing comparison of marketing attribution software for mid market \ncompanies budget",
+      0,
+      78,
+      0.0,
+      4.23
+    ],
+    "target": "https://attribute-iq.com/blog/b2b-attribution-software-cost",
+    "focus": "Click-through improvement",
+    "recommendation": "Add a transparent comparison of subscription costs, implementation requirements and factors affecting the total investment."
+  },
+  {
+    "rank": 14,
+    "metrics": [
+      "dreamdata alternatives for b2b marketing teams",
+      0,
+      67,
+      0.0,
+      3.55
+    ],
+    "target": "https://attribute-iq.com/blog/affordable-dreamdata-alternatives",
+    "focus": "Click-through improvement",
+    "recommendation": "Explain where competing platforms differ in setup, attribution reporting, pricing and suitability for B2B marketing teams."
+  },
+  {
+    "rank": 15,
+    "metrics": [
+      "what are the best alternatives to factors.ai for b2b marketing attribution?",
+      0,
+      37,
+      0.0,
+      8.27
+    ],
+    "target": "https://attribute-iq.com/blog/top-factors-ai-alternatives",
+    "focus": "Click-through improvement",
+    "recommendation": "Refresh the comparison around buyer intent, account identification, attribution capabilities and documented product differences."
+  },
+  {
+    "rank": 16,
+    "metrics": [
+      "what are the top competitors to hockeystack for pipeline attribution?",
+      0,
+      34,
+      0.0,
+      6.21
+    ],
+    "target": "https://attribute-iq.com/blog/affordable-hockeystack-alternatives",
+    "focus": "Click-through improvement",
+    "recommendation": "Strengthen the comparison around pipeline attribution, CRM integration and the reporting needs of B2B marketing teams."
+  },
+  {
+    "rank": 17,
+    "metrics": [
+      "best multi-touch attribution platforms for b2b",
+      0,
+      33,
+      0.0,
+      5.15
+    ],
+    "target": "https://attribute-iq.com/blog/best-multi-touch-attribution-tools",
+    "focus": "Click-through improvement",
+    "recommendation": "Compare supported attribution models, available data sources, implementation requirements and reporting limitations."
+  },
+  {
+    "rank": 18,
+    "metrics": [
+      "board-ready revenue reporting",
+      0,
+      32,
+      0.0,
+      5.06
+    ],
+    "target": "https://attribute-iq.com/features/board-ready-reporting",
+    "focus": "Click-through improvement",
+    "recommendation": "Show an example of executive reporting that connects marketing expenditure, pipeline and revenue using verified product capabilities."
+  },
+  {
+    "rank": 19,
+    "metrics": [
+      "best alternatives to bizible for b2b attribution",
+      0,
+      24,
+      0.0,
+      8.08
+    ],
+    "target": "https://attribute-iq.com/blog/affordable-bizible-alternatives",
+    "focus": "Click-through improvement",
+    "recommendation": "Clarify the available alternatives, their CRM requirements and the practical considerations involved in switching attribution platforms."
+  },
+  {
+    "rank": 20,
+    "metrics": [
+      "hubspot attribution multi-touch conversions",
+      0,
+      23,
+      0.0,
+      8.87
+    ],
+    "target": "https://attribute-iq.com/blog/hubspot-multi-touch-attribution",
+    "focus": "Click-through improvement",
+    "recommendation": "Explain HubSpot’s attribution capabilities and limitations, supported by documented workflows and relevant integration examples."
+  }
 ];

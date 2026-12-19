@@ -249,9 +249,11 @@ onClick={() =>
 
       <h1>{activeDetails.label}</h1>
 
-      {activeDetails.description && (
-        <p>{activeDetails.description}</p>
-      )}
+     {activeDetails.description && (
+       <p>{activeDetails.description}</p>
+     )}
+
+      
     </div>
   </section>
 )}
