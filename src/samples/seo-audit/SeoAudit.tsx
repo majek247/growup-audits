@@ -4,7 +4,8 @@ import { Seo } from "../../components/Seo";
 import ExecutiveSummary from "./ExecutiveSummary";
  import TechnicalAudit from "./TechnicalAudit";
 import KeywordPriorities from "./KeywordPriorities";
-import CompetitorAnalysis from "./CompetitorAnalysis";
+
+import ConversionAudit from "./ConversionAudit";
 
 import BacklinkAudit from "./BacklinkAudit";
 import AiVisibility from "./AiVisibility";
@@ -30,8 +31,8 @@ const sections = [
 
   {
     id: "competitors",
-    label: "SERP Analysis",
-   description: "What competing pages do well and how to make yours more competitive.",
+    label: "Conversion Rate Optimisation",
+   description: "Page-level improvements to turn more organic visitors into signups.",
   },
   {
     id: "backlinks",
@@ -73,7 +74,7 @@ if (activeSection === "keywords") {
 
 
 if (activeSection === "competitors") {
-  return <CompetitorAnalysis />;
+  return <ConversionAudit />;
 }
 
 if (activeSection === "backlinks") {
