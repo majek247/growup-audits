@@ -563,3 +563,32 @@
   margin-top: 14px;
   margin-bottom: 0;
 }
+
+/* AI SEARCH VISIBILITY HEADER SPACING */
+
+#audit-main:has(#ai-visibility) .ga-compact-hero {
+  padding-bottom: 36px !important;
+}
+
+@media (max-width: 700px) {
+  #audit-main:has(#ai-visibility) .ga-compact-hero {
+    padding-bottom: 24px !important;
+  }
+}
+
+/* AI SEARCH VISIBILITY CONTENT SPACING */
+
+#audit-main #ai-visibility.ava-section {
+  padding-top: 44px !important;
+}
+
+#audit-main #ai-visibility .ka-summary {
+  margin-top: 0 !important;
+}
+
+@media (max-width: 700px) {
+  #audit-main #ai-visibility.ava-section {
+    padding-top: 24px !important;
+  }
+}
+

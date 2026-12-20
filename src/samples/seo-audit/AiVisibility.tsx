@@ -1473,9 +1473,20 @@ export default function AiVisibility() {
     <section className="tb-page-section tb-pad av-section ava-section" id="ai-visibility">
       <div className="tb-container ka-container">
 
+<div
+  aria-hidden="true"
+  style={{
+    height: "44px",
+    minHeight: "44px",
+    flexShrink: 0,
+  }}
+/>
+
 <div className="ka-summary">
   <p>Assess how AttributeIQ could appear when buyers ask <strong>10 commercially relevant questions</strong> from the original commercial keyword shortlist. Compare four AI search platforms, identify gaps in product evidence and strengthen the pages, independent references and distribution most relevant to each buyer decision.</p>
-  <div className="ka-summary-source">Illustrative audit scenarios · 10 prompts × 4 platforms · No live AI responses or citations have been collected.</div>
+
+
+
 </div>
 <div className="ka-separator"/>
 {/* ---------- Overview ---------- */}

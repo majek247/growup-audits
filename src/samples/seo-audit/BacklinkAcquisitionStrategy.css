@@ -1,0 +1,895 @@
+/* BACKLINK ACQUISITION STRATEGY */
+
+#backlinks:has(.bas-root) .ba-new-toolbar {
+  display: none !important;
+}
+
+.bas-root {
+  --bas-ink: #011522;
+  --bas-teal: #167273;
+  --bas-muted: #697b75;
+  --bas-border: #e3e9e6;
+
+  display: grid;
+  gap: 30px;
+  width: 100%;
+  padding-top: 28px;
+  padding-bottom: 55px;
+  color: var(--bas-ink);
+}
+
+.bas-root *,
+.bas-root *::before,
+.bas-root *::after {
+  box-sizing: border-box;
+}
+
+.bas-root h2,
+.bas-root h3,
+.bas-root h4,
+.bas-root p,
+.bas-root ul {
+  margin: 0;
+}
+
+.bas-root button,
+.bas-root input {
+  font: inherit;
+}
+
+/* COMMERCIAL SUMMARY */
+
+.bas-summary {
+  padding: 28px 30px;
+  background: #e3f0ec;
+  border-radius: 5px;
+}
+
+.bas-summary h3 {
+  color: var(--bas-teal);
+  font-size: 18px;
+  font-weight: 750;
+  margin-bottom: 12px;
+}
+
+.bas-summary p {
+  color: var(--bas-ink);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.bas-summary strong {
+  font-weight: 750;
+}
+
+/* THREE OVERVIEW METRICS */
+
+.bas-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.bas-metrics article {
+  padding: 24px;
+  border: 1px solid var(--bas-border);
+  border-radius: 6px;
+  background: #fff;
+  overflow: visible;
+  min-width: 0;
+}
+
+.bas-metric-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  color: var(--bas-muted);
+  font-size: 13px;
+  font-weight: 550;
+}
+
+.bas-metrics article > strong {
+  display: block;
+  font-size: 38px;
+  font-weight: 800;
+  color: var(--bas-teal);
+  letter-spacing: -1.5px;
+  margin: 12px 0 7px;
+}
+
+.bas-metrics article > small {
+  display: block;
+  color: var(--bas-muted);
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.bas-metrics article:last-child .ba-info-tooltip {
+  right: -10px;
+  left: auto;
+}
+
+/* SECTION HEADER */
+
+.bas-section-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding-top: 5px;
+}
+
+.bas-section-toolbar h3,
+.bas-section-heading h3 {
+  font-size: 23px;
+  font-weight: 800;
+  color: var(--bas-ink);
+  letter-spacing: -0.6px;
+}
+
+.bas-export {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  min-height: 46px;
+  padding: 12px 17px;
+
+  border: 1px solid #b8ceca;
+  border-radius: 5px;
+
+  background: #fff;
+  color: var(--bas-teal);
+
+  font-size: 13px !important;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.bas-export:hover {
+  background: #edf5f2;
+}
+
+.bas-export:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+/* SIDE-BY-SIDE WORKSPACE */
+
+.bas-workspace {
+  display: grid;
+  grid-template-columns:
+    minmax(245px, 32%)
+    minmax(0, 1fr);
+
+  align-items: start;
+  gap: 40px;
+  margin-top: -8px;
+}
+
+/* LEFT CAMPAIGN LIST */
+
+.bas-campaign-list {
+  border: 1px solid var(--bas-border);
+  background: #fff;
+  border-radius: 5px;
+  overflow: hidden;
+}
+
+.bas-list-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 20px 18px;
+  border-bottom: 1px solid var(--bas-border);
+}
+
+.bas-list-heading > strong {
+  font-size: 17px;
+  font-weight: 750;
+}
+
+.bas-list-heading > span {
+  font-size: 11px;
+  white-space: nowrap;
+  color: var(--bas-muted);
+}
+
+.bas-campaign-button {
+  display: grid;
+  grid-template-columns: 24px minmax(0, 1fr) 15px;
+  align-items: center;
+  gap: 10px;
+
+  width: 100%;
+  padding: 24px 15px;
+
+  border: 0;
+  border-bottom: 1px solid var(--bas-border);
+  border-left: 3px solid transparent;
+
+  background: #fff;
+  color: var(--bas-ink);
+
+  text-align: left;
+  cursor: pointer;
+}
+
+.bas-campaign-button:last-child {
+  border-bottom: 0;
+}
+
+.bas-campaign-button:hover {
+  background: #f4f8f6;
+}
+
+.bas-campaign-button.is-active {
+  background: #e3f0ec;
+  border-left-color: var(--bas-teal);
+}
+
+.bas-campaign-number {
+  color: var(--bas-teal);
+  font-size: 13px;
+  font-weight: 750;
+}
+
+.bas-campaign-copy {
+  display: grid;
+  gap: 7px;
+}
+
+.bas-campaign-copy > strong {
+  font-size: 13px;
+  line-height: 1.6;
+  font-weight: 700;
+}
+
+.bas-campaign-copy > small {
+  color: var(--bas-muted);
+  font-size: 11px;
+}
+
+.bas-campaign-button > svg {
+  color: #81918a;
+}
+
+/* RIGHT CAMPAIGN DETAIL */
+
+.bas-detail {
+  min-width: 0;
+  display: grid;
+  gap: 25px;
+}
+
+.bas-detail-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+
+.bas-detail-top > span:first-child {
+  font-size: 10px;
+  font-weight: 750;
+  color: var(--bas-teal);
+  letter-spacing: 0.4px;
+}
+
+.bas-priority {
+  display: inline-block;
+  padding: 6px 10px;
+  font-size: 10px;
+  font-weight: 750;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.bas-priority.bas-high {
+  background: #e3f0e9;
+  color: #286d4e;
+}
+
+.bas-priority.bas-medium {
+  background: #fbf1dd;
+  color: #906a27;
+}
+
+.bas-campaign-title {
+  font-size: clamp(25px, 2.5vw, 34px);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -1px;
+  margin-top: -13px !important;
+}
+
+.bas-detail section h3 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+
+  margin-bottom: 16px;
+
+  font-size: 17px;
+  font-weight: 750;
+  line-height: 1.5;
+}
+
+/* PRIORITY PAGES */
+
+.bas-pages {
+  background: #f2f6f4;
+  padding: 23px;
+  border: 1px solid #e6ede9;
+  border-radius: 5px;
+}
+
+.bas-page-list {
+  display: grid;
+  gap: 0;
+}
+
+.bas-page-list > a {
+  display: grid;
+  grid-template-columns: 18px minmax(0, 1fr) 13px;
+  align-items: center;
+  gap: 11px;
+
+  padding: 13px 0;
+
+  border-bottom: 1px solid #dce6e1;
+
+  text-decoration: none;
+  color: var(--bas-teal);
+
+  font-size: 12px;
+  line-height: 1.7;
+  font-weight: 650;
+}
+
+.bas-page-list > a:first-child {
+  padding-top: 0;
+}
+
+.bas-page-list > a:last-child {
+  border-bottom: 0;
+  padding-bottom: 0;
+}
+
+.bas-page-list > a > span {
+  overflow-wrap: anywhere;
+}
+
+.bas-page-list > a:hover > span {
+  text-decoration: underline;
+}
+
+/* LINKABLE ASSETS */
+
+.bas-assets {
+  padding-bottom: 23px;
+  border-bottom: 1px solid var(--bas-border);
+}
+
+.bas-asset-list {
+  display: grid;
+  gap: 13px;
+}
+
+.bas-asset-list > div {
+  display: flex;
+  align-items: flex-start;
+  gap: 11px;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.bas-asset-list > div > svg {
+  flex-shrink: 0;
+  color: var(--bas-teal);
+  margin-top: 2px;
+}
+
+/* WHO TO APPROACH */
+
+.bas-outreach-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.bas-outreach-tags > span {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 11px;
+
+  border: 1px solid #dce7e2;
+  border-radius: 4px;
+
+  background: #f4f8f6;
+
+  font-size: 12px;
+  color: #34594f;
+  line-height: 1.5;
+}
+
+/* RECOMMENDED ACTIONS */
+
+.bas-actions {
+  padding: 24px 25px;
+  background: #e3f0ec;
+  border-radius: 5px;
+  border-left: 3px solid var(--bas-teal);
+}
+
+.bas-actions h3 {
+  color: var(--bas-teal);
+}
+
+.bas-actions ul,
+.bas-phase-content ul {
+  display: grid;
+  gap: 11px;
+  list-style-type: disc !important;
+  padding-left: 19px !important;
+}
+
+.bas-actions li,
+.bas-phase-content li {
+  display: list-item !important;
+  list-style-type: disc !important;
+
+  padding-left: 3px;
+
+  font-size: 13px;
+  line-height: 1.85;
+  color: var(--bas-ink);
+}
+
+.bas-actions li::marker,
+.bas-phase-content li::marker {
+  color: #011522;
+}
+
+/* OWNER AND MEASUREMENT */
+
+.bas-delivery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 22px;
+
+  padding-bottom: 23px;
+  border-bottom: 1px solid var(--bas-border);
+}
+
+.bas-delivery > div {
+  display: grid;
+  align-content: start;
+  gap: 8px;
+}
+
+.bas-delivery span {
+  font-size: 12px;
+  color: var(--bas-muted);
+}
+
+.bas-delivery strong {
+  font-size: 13px;
+  line-height: 1.75;
+  font-weight: 700;
+}
+
+/* PREVIOUS / NEXT */
+
+.bas-navigation {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 15px;
+}
+
+.bas-navigation button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+
+  padding: 9px 12px;
+
+  border: 1px solid #d7e2dd;
+  border-radius: 4px;
+
+  color: var(--bas-teal);
+  background: #fff;
+
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.bas-navigation button:hover:not(:disabled) {
+  background: #eaf3ef;
+}
+
+.bas-navigation button:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+.bas-navigation > span {
+  font-size: 12px;
+  color: var(--bas-muted);
+}
+
+/* 90-DAY ROADMAP */
+
+.bas-roadmap {
+  margin-top: 22px;
+  padding-top: 30px;
+  border-top: 1px solid var(--bas-border);
+}
+
+.bas-section-heading {
+  margin-bottom: 24px;
+}
+
+.bas-phases {
+  border: 1px solid var(--bas-border);
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.bas-phase {
+  display: grid;
+  grid-template-columns: 100px minmax(0, 1fr);
+  align-items: start;
+  gap: 28px;
+  padding: 27px;
+
+  border-bottom: 1px solid var(--bas-border);
+}
+
+.bas-phase:last-child {
+  border-bottom: 0;
+}
+
+.bas-phase-period {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+
+  padding: 17px 12px;
+
+  background: #e3f0ec;
+  border-radius: 4px;
+}
+
+.bas-phase-period > span {
+  font-size: 11px;
+  color: var(--bas-teal);
+}
+
+.bas-phase-period > strong {
+  font-size: 23px;
+  color: var(--bas-teal);
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.bas-phase-content h4 {
+  font-size: 17px;
+  font-weight: 750;
+  margin-bottom: 13px;
+}
+
+.bas-phase-content ul {
+  gap: 5px;
+}
+
+/* MEASUREMENT TABLE */
+
+.bas-success {
+  padding-top: 5px;
+}
+
+.bas-table-card {
+  border: 1px solid var(--bas-border);
+  border-radius: 6px;
+  background: #fff;
+  overflow: hidden;
+}
+
+.bas-table-scroll {
+  overflow-x: auto;
+}
+
+.bas-table-card table {
+  width: 100%;
+  min-width: 650px;
+  border-collapse: collapse;
+}
+
+.bas-table-card th {
+  background: #edf2f0;
+  color: var(--bas-ink);
+
+  padding: 17px 22px;
+
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  text-align: left;
+}
+
+.bas-table-card td {
+  padding: 22px;
+  font-size: 13px;
+  line-height: 1.65;
+  border-bottom: 1px solid #e8eeeb;
+}
+
+.bas-table-card tr:last-child td {
+  border-bottom: 0;
+}
+
+.bas-table-card tbody tr:hover {
+  background: #f7faf8;
+}
+
+.bas-table-card td:nth-child(2) {
+  color: var(--bas-teal);
+}
+
+.bas-table-card td:nth-child(2) strong {
+  font-weight: 750;
+}
+
+.bas-table-card td:first-child {
+  font-weight: 650;
+}
+
+.bas-note {
+  color: var(--bas-muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 15px !important;
+}
+
+.bas-error {
+  color: #a34136;
+  font-size: 13px;
+}
+
+.bas-root button:focus-visible,
+.bas-root a:focus-visible {
+  outline: 2px solid var(--bas-teal);
+  outline-offset: 3px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+
+  .bas-workspace {
+    grid-template-columns:
+      minmax(205px, 30%)
+      minmax(0, 1fr);
+
+    gap: 22px;
+  }
+
+  .bas-metrics article {
+    padding: 20px;
+  }
+
+  .bas-campaign-button {
+    padding: 20px 11px;
+  }
+
+  .bas-list-heading {
+    padding: 17px 12px;
+  }
+
+  .bas-list-heading > strong {
+    font-size: 15px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+
+  .bas-root {
+    padding-top: 22px;
+    gap: 24px;
+  }
+
+  .bas-summary {
+    padding: 21px;
+  }
+
+  .bas-summary p {
+    font-size: 14px;
+  }
+
+  .bas-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bas-metrics article:last-child {
+    grid-column: 1 / -1;
+  }
+
+  .bas-metrics article > strong {
+    font-size: 31px;
+  }
+
+  .bas-metric-label {
+    font-size: 12px;
+  }
+
+  .bas-section-toolbar h3,
+  .bas-section-heading h3 {
+    font-size: 20px;
+  }
+
+  .bas-workspace {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .bas-campaign-list {
+    display: flex;
+    overflow-x: auto;
+    align-items: stretch;
+  }
+
+  .bas-list-heading {
+    display: none;
+  }
+
+  .bas-campaign-button {
+    flex: 0 0 205px;
+    min-height: 100px;
+
+    border-left: 0;
+    border-bottom: 3px solid transparent;
+
+    border-right: 1px solid var(--bas-border);
+  }
+
+  .bas-campaign-button:last-child {
+    border-bottom: 3px solid transparent;
+  }
+
+  .bas-campaign-button.is-active {
+    border-bottom: 3px solid var(--bas-teal);
+  }
+
+  .bas-detail {
+    gap: 22px;
+  }
+
+  .bas-pages,
+  .bas-actions {
+    padding: 20px;
+  }
+
+  .bas-delivery {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .bas-phase {
+    grid-template-columns: 70px minmax(0, 1fr);
+    gap: 15px;
+    padding: 20px;
+  }
+
+  .bas-phase-period {
+    padding: 12px 8px;
+  }
+
+  .bas-phase-period > strong {
+    font-size: 18px;
+  }
+
+  .bas-phase-content h4 {
+    font-size: 15px;
+  }
+
+  .bas-navigation {
+    justify-content: space-between;
+  }
+}
+
+@media (max-width: 420px) {
+
+  .bas-section-toolbar {
+    flex-wrap: wrap;
+  }
+
+  .bas-export {
+    margin-left: auto;
+  }
+
+  .bas-metrics article {
+    padding: 16px;
+  }
+
+  .bas-phase {
+    grid-template-columns: 1fr;
+  }
+
+  .bas-phase-period {
+    justify-self: start;
+    min-width: 85px;
+  }
+}
+
+/* SINGLE-COLUMN ACQUISITION ROADMAP */
+
+.bas-root .bas-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  gap: 16px;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+@media (max-width: 900px) {
+  .bas-root .bas-phases {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.bas-root .bas-phase,
+.bas-root .bas-phase:last-child {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  padding: 26px 28px;
+  border: 1px solid #e3e9e6;
+  border-radius: 6px;
+  background: #ffffff;
+}
+
+.bas-root .bas-phase-period {
+  display: inline-flex;
+  align-items: center;
+  justify-self: start;
+  gap: 10px;
+  padding: 9px 14px;
+  border-radius: 4px;
+  background: #e3f0ec;
+}
+
+.bas-root .bas-phase-period > span {
+  font-size: 12px;
+  font-weight: 600;
+}
+
+.bas-root .bas-phase-period > strong {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.bas-root .bas-phase-content h4 {
+  font-size: 18px;
+  margin-bottom: 12px;
+}
+
+.bas-root .bas-phase-content ul {
+  gap: 7px;
+}
+
+@media (max-width: 700px) {
+  .bas-root .bas-phase {
+    padding: 21px;
+  }
+}

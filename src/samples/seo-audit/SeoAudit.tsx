@@ -36,7 +36,7 @@ const sections = [
   {
     id: "backlinks",
     label: "Backlink Analysis",
-    description: "Links gained, links lost and opportunities to build authority.",
+    description: "Backlink quality, competitor coverage and opportunities for growth.",
   },
   {
     id: "ai-visibility",
