@@ -1,6 +1,9 @@
 export type Priority = "High" | "Medium";
 export type Evidence = { image: string; label: string; alt: string; point?: [number, number]; extra?: string; date?: string };
 export type Finding = {
+  journey?: { name: string; description: string }[];
+  additionalRecommendation?: string;
+
   id: string; title: string; priority: Priority; evidence: Evidence;
   observation: string; barrier: string; changes: string[]; example?: string; strengths?: string[]; experiments?: {name:string; hypothesis:string; metric:string}[];
   owner: string; metric: string; test: string; phase: 1 | 2 | 3;
@@ -30,15 +33,17 @@ export const pages: ReviewPage[] = [
           "The 14-day trial is prominent; the no-card message and ungated demo offer two sensible paths for buyers at different stages.",
           "The animated journey gives buyers a concrete example of the product’s output."
         ],
-        "observation": "The headline communicates the benefit, but the first screen does not explicitly identify B2B teams, the GA4 setup required, or what someone can achieve within their trial. The case study is in a separate banner rather than near the decision to sign up.",
+        "observation": "The headline communicates what AttributeIQ tracks, but it doesn’t clearly explain what a marketing team gains from having this information. The supporting copy is quite dense, while the free trial button gives visitors little indication of what they’ll be able to see or achieve after signing up. The animated deal journey would also benefit from being accompanied by real customer evidence.",
         "barrier": "A buyer can understand the proposition without knowing whether their own data is ready or whether they need HubSpot to see revenue. That uncertainty can postpone a trial.",
-        "changes": [
-          "Keep the existing headline and primary trial button. Test adding a short line identifying B2B marketing teams and the first task they can complete using their own GA4 data.",
-          "Clarify the distinction between GA4 conversion journeys and HubSpot-connected revenue journeys without implying that every user gets CRM reporting immediately.",
-          "Bring a verified result from the existing $4.7M influenced-pipeline case study close to the CTA, linking to the methodology. Label the animated journey as an example.",
-          "Retain the interactive demo as a secondary action; verify that the primary trial CTA leads to a predictable setup experience."
-        ],
-        "example": "Connect GA4 to see which pages appear in converting journeys. Connect HubSpot to explore pipeline and revenue attribution on eligible plans.",
+       
+     "changes": [
+  "Lead with the commercial benefit of knowing which content and campaigns contribute to pipeline and revenue.",
+  "Simplify the supporting copy and explain how GA4 and HubSpot are used.",
+  "Replace “Try 14 Days for Free” with “Start your free trial” and retain the interactive demo as the secondary CTA.",
+  "Add a verified customer result near the trial button to build confidence before signup."
+],
+
+        "example": "See which content and campaigns contribute to your revenue.\n\nConnect GA4 and HubSpot to understand what your buyers engage with before becoming customers.\n\nCTA: Start your free trial\n\n14 days free · No credit card required.",
         "owner": "Product marketing & growth",
         "metric": "Homepage visitor → completed signup; activated trials",
         "test": "Compare the revised trial explanation against the existing hero. Track signup completion and GA4 connection, not only CTA clicks."
@@ -59,15 +64,16 @@ export const pages: ReviewPage[] = [
           "The £89K example makes the relationship between content, conversion events and deal outcomes tangible.",
           "The existing feature link supports buyers who want more detail."
         ],
-        "observation": "The section asks visitors to click through ‘mockups’ and directs Journey Explorer users to a feature page. There is no clearly visible trial invitation beside the demonstrated journey. The founder quote explains the rationale, but does not provide independent customer validation.",
+        "observation": "The interactive demo helps visitors understand what AttributeIQ looks like in practice. However, the headline is broad, and the supporting copy doesn’t give visitors a compelling reason to explore each feature. More importantly, there is no clear invitation to try the platform with their own data after exploring the demo.",
         "barrier": "Visitors who have just found the workflow they need may continue browsing instead of starting a trial with their own data.",
         "changes": [
-          "Introduce the preview as sample data and give each tab a specific task, such as locating the first content interaction before a conversion or reviewing attributed revenue.",
-          "Add a contextual trial CTA after the active preview while keeping the existing feature link. Change the trial message with the selected workflow, not the underlying signup route.",
-          "Label example deal amounts and identities as illustrative. Clarify CRM requirements for revenue workflows and qualify identity-resolution claims.",
-          "Where permission and evidence exist, add one relevant customer result or case-study link next to the founder explanation."
+          "Replace the headline with a clearer invitation to explore the product.",
+          "Explain how each feature can be used in practice, such as identifying which blog posts appear in closed-won deals or spotting prospects revisiting pricing pages.",
+          "Increase the text contrast of inactive demo tabs and give each tab a visible clickable area.",
+          "Add a “Start your free trial” button next to the existing feature exploration link across all four demos, with the 14-day trial and no-credit-card messaging directly underneath."
         ],
-        "example": "Explore the journey behind one of your own conversions. Start your free trial.",
+       "example": "See what AttributeIQ can tell you about your marketing performance.\n\nFrom tracking buyer journeys to reporting on revenue, explore how AttributeIQ works through the interactive demos below.\n\nCTA: Try it with your own data",
+       
         "owner": "Product marketing & frontend",
         "metric": "Demo-engaged visitors → completed signups",
         "test": "Record active demo tab, meaningful interaction and subsequent trial completion. Compare the contextual CTA against the existing experience and monitor feature-page exploration."
@@ -87,15 +93,14 @@ export const pages: ReviewPage[] = [
           "The five-step explanation makes data sourcing, identity matching, CRM linkage, journey reconstruction and modelling visible.",
           "Technical buyers can see how the platform goes beyond a conventional dashboard."
         ],
-        "observation": "The section moves directly into detailed technical explanations and code-style illustrations. Buyers must work through five steps before understanding which actions they need to take themselves. The copy also makes broad identity-persistence claims without spelling out their conditions.",
+        "observation": "The five-step breakdown helps explain where AttributeIQ’s attribution data comes from. However, the section reads more like technical documentation than a homepage designed for marketing leaders. The code snippets and technical terminology explain how the platform processes data without making it clear what customers need to do themselves.",
         "barrier": "A CMO may interpret the technical depth as implementation complexity, even where the initial account connection is relatively straightforward.",
         "changes": [
-          "Add a short buyer-facing setup summary ahead of the five steps: what the customer connects, what AttributeIQ handles, and what is needed for CRM revenue reporting.",
-          "Keep the technical explanation intact for evaluators, but clarify where historical data availability and identity matching depend on configuration, consent and available identifiers.",
-          "Distinguish the first data sync from the time needed to observe enough conversions for useful patterns. Link to the implementation documentation.",
-          "Add a trial invitation at the end of the explanation so a buyer who understands the method can move directly into setup."
+          "Replace the headline with “How to get AttributeIQ up and running.”",
+          "Replace the code snippets with a simple, step-by-step visual walkthrough showing how users connect their GA4 property to AttributeIQ, integrate HubSpot and begin tracking customer journeys and revenue.",
+          "Highlight the estimated setup time and how soon users can expect to see their first attribution results."
         ],
-        "example": "Connect GA4 first. Add HubSpot for eligible revenue workflows. AttributeIQ reconstructs journeys from the data available to it.",
+        "example": "How to get AttributeIQ up and running\n\nExplore each step, from connecting your GA4 property and HubSpot account to tracking marketing’s contribution to revenue.",
         "owner": "Product & product marketing",
         "metric": "Setup-information visitors → completed signups and GA4 activation",
         "test": "Track engagement with the setup explanation and signup completion. Review onboarding feedback for misunderstandings about technical requirements."
@@ -116,17 +121,18 @@ export const pages: ReviewPage[] = [
           "The feature lists and monthly/annual toggle support self-service evaluation.",
           "The Pro card visually highlights the revenue-attribution offering."
         ],
-        "observation": "Starter and Pro are positioned partly around team size and maturity. The more important difference is whether a buyer needs website conversion attribution or CRM-linked revenue reporting. The section does not clearly explain the trial-to-paid transition.",
+        "observation": "The pricing is transparent, and the three plans cater to different types of customers. However, the plan descriptions don’t adequately explain the circumstances under which someone should choose Starter over Pro. The most important difference, tracking website conversions versus attributing revenue to marketing, is buried within the feature lists.",
         "barrier": "Small B2B teams with HubSpot may assume Starter is sufficient, while other buyers may hesitate because they do not know what happens to access or their data at the end of 14 days.",
         "changes": [
-          "Rewrite plan descriptions around reporting outcomes: GA4 conversion journeys, CRM-linked revenue reporting, and management of multiple client accounts.",
-          "Make HubSpot and other confirmed prerequisites clear before the relevant trial action.",
-          "Explain when a subscription is selected, what happens when the trial ends, and how retained settings or data are handled. Confirm billing and retention rules first.",
-          "Preserve plan and billing preference across signup where appropriate, without implying that clicking a trial button starts a paid subscription."
+          "Replace the headline with one that helps visitors identify the right plan for their needs.",
+          "Make HubSpot-connected revenue attribution a prominent selling point of the Pro plan.",
+          "Rewrite each plan description around what customers want to achieve rather than their team size.",
+          "Add a short explanation of which plan customers can access during the free trial."
         ],
         "owner": "Pricing & product marketing",
         "metric": "Pricing-section visitors → completed signups; paid conversion",
-        "test": "Track pricing card, cadence and selected plan through signup; compare trial completion and activation, with mismatched-plan requests as a guardrail."
+        "test": "Track pricing card, cadence and selected plan through signup; compare trial completion and activation, with mismatched-plan requests as a guardrail.",
+        "example": "Choose the right attribution plan for your business\n\nStarter: Understand which pages and channels contribute to website conversions.\n\nPro: Connect marketing activity to pipeline and revenue in HubSpot.\n\nAgency: Manage attribution and reporting across multiple client accounts."
       },
       {
         "id": "home-security",
@@ -143,17 +149,18 @@ export const pages: ReviewPage[] = [
           "The section acknowledges the sensitivity of marketing and CRM data before the final signup decision.",
           "It attributes SOC 2 and ISO certification to infrastructure providers and links to detailed security documentation."
         ],
-        "observation": "The badges provide reassurance at a high level, but the immediate questions for a prospective user are what Google permissions will be requested, how data is stored and what happens if access is revoked.",
+        "observation": "The security badges help establish credibility, but the section focuses more on the infrastructure providers than on how AttributeIQ protects customer data. Before connecting GA4 and HubSpot, marketing teams will want to understand what information the platform accesses, where it is stored and who can access it.",
         "barrier": "A buyer with the authority to access GA4 or CRM data can still abandon signup if they cannot explain the requested access to their security or engineering team.",
         "changes": [
-          "Add a short, verified explanation of the actual permissions required, how data is used, and how a customer can revoke access or request deletion.",
-          "Keep infrastructure providers’ certifications distinct from any certifications held by AttributeIQ itself. Avoid unsupported guarantees about privacy or compliance.",
-          "Surface the security link at the public onboarding entry and beside Google authentication, rather than relying on visitors to remember this section.",
-          "Make the security documentation easy to share internally without requiring an account."
+          "Replace the headline with one focused on how customer data is protected.",
+          "Add a short explanation of the information AttributeIQ collects from GA4 and HubSpot.",
+          "Explain where customer data is hosted and what happens when an integration is disconnected.",
+          "Retain the security badges, but clearly distinguish infrastructure provider credentials from AttributeIQ’s own security controls."
         ],
         "owner": "Engineering & product",
         "metric": "Authentication starts → completed signups; security-related support questions",
-        "test": "Review actual OAuth permissions against the published explanation. Compare authentication completion and collect qualitative feedback from buyers."
+        "test": "Review actual OAuth permissions against the published explanation. Compare authentication completion and collect qualitative feedback from buyers.",
+        "example": "How we protect your marketing and customer data\n\nUnderstand what data AttributeIQ accesses, how it is stored and how we protect the information connected to your account."
       },
       {
         "id": "home-faq",
@@ -170,17 +177,18 @@ export const pages: ReviewPage[] = [
           "The existing FAQ addresses meaningful setup concerns instead of relying on generic marketing questions.",
           "Its implementation answer distinguishes a roughly 15-minute connection, first data within 24 hours and a longer observation period that depends on conversion volume."
         ],
-        "observation": "Some of the strongest answers to trial objections are buried near the bottom, inside a long FAQ response. The visible implementation tab makes important answers about other topics dependent on a further interaction.",
+        "observation": "The FAQs cover several relevant questions about implementation and attribution accuracy. However, they dedicate more attention to technical scenarios than to the immediate concerns someone might have before starting a free trial. Basic questions about trial access, setup requirements and subscription commitments are not immediately visible.",
         "barrier": "A visitor may leave before learning whether their stack is supported or whether the 14-day trial is sufficient for their data volume.",
         "changes": [
-          "Bring a short summary of the verified setup and first-sync expectations into the hero and trial entry. Retain the longer FAQ answer for context.",
-          "Keep the detailed distinction between initial data availability and reliable attribution patterns. Do not imply that every account will obtain meaningful revenue findings within 14 days.",
-          "Make trial-specific questions easy to locate: what can I test without HubSpot, what happens after 14 days, and what data will be available? Verify the answers against actual product behaviour.",
-          "Place the trial CTA next to the relevant answers or immediately after the FAQ."
+          "Introduce a “Free Trial & Pricing” category and make it the default tab.",
+          "Explain which features customers can access during the trial and what happens when it expires.",
+          "Clarify whether HubSpot, BigQuery or developer support is required to get started.",
+          "Add a free trial button below the FAQs to give visitors a clear next step."
         ],
         "owner": "Product marketing & customer success",
         "metric": "FAQ visitors → completed signup; onboarding support requests",
-        "test": "Track FAQ interactions and trial completion; check whether common pre-signup questions decline after the changes."
+        "test": "Track FAQ interactions and trial completion; check whether common pre-signup questions decline after the changes.",
+        "example": "What’s included in the 14-day free trial?\nDo I need HubSpot to use AttributeIQ?\nDo I need a developer to set up AttributeIQ?\nHow soon can I see my first attribution report?\nWhat happens when my free trial ends?"
       },
       {
         "id": "home-closing",
@@ -197,14 +205,15 @@ export const pages: ReviewPage[] = [
           "The final section recaps the product’s purpose and repeats the free-trial invitation after buyers have seen the demo, plans and security details.",
           "The no-credit-card reassurance remains present."
         ],
-        "observation": "The headline restates the general promise, but does not tell a buyer what their first practical task will be. The secondary ‘See How It Works’ link goes to documentation rather than the already available interactive demo.",
+        "observation": "The final CTA reinforces AttributeIQ’s core value and gives visitors another opportunity to start a free trial. However, the “See How It Works” button directs visitors to the documentation page rather than the interactive product demo. This creates an unnecessary detour for visitors who want to explore the product before signing up.",
         "barrier": "At the end of the page, visitors have enough context to act. A vague next step or unexpected documentation destination can introduce a further detour.",
         "changes": [
-          "Test an outcome-led closing heading that asks the buyer to use their own data, while retaining the established 14-day free-trial button.",
-          "Use a single clear secondary path: label the documentation link ‘Read setup instructions’ or link back to the existing interactive demo if that is the intended destination.",
-          "Repeat the verified first-step requirement and no-card message. Keep signup routing consistent with the hero and navigation."
+          "Redirect “See How It Works” to the interactive demo section immediately after the hero.",
+          "Rename the secondary CTA to “View interactive demo” for consistency with the hero section.",
+          "Standardise the primary CTA to “Start your free trial.”",
+          "Replace the headline with a more direct, action-oriented message."
         ],
-        "example": "See which content appears in your converting customer journeys. Start your 14-day free trial.",
+        "example": "Find out which marketing activities contribute to your revenue\n\nConnect your GA4 and HubSpot data to understand the marketing activity behind your deals.\n\nPrimary CTA: Start your free trial\n\nSecondary CTA: View interactive demo",
         "owner": "Growth & frontend",
         "metric": "Closing CTA visitors → completed signup",
         "test": "Measure final-section impressions, CTA clicks and completed signups. Compare outcome-led wording with the existing closing section."
@@ -224,45 +233,72 @@ export const pages: ReviewPage[] = [
           "AttributeIQ already has a self-service trial, ungated feature previews, transparent pricing, detailed FAQs and an existing case study.",
           "The public onboarding page provides a useful branded setup introduction that can be reused across trial entry points."
         ],
-        "observation": "The principal opportunity is to connect the existing page content into a coherent trial journey. The first-visit consent modal obscures the product, and a previously reviewed navigation trial button opened Google authentication directly rather than explaining the setup first.",
+        "observation": "Rather than optimising individual homepage sections in isolation, I would focus on improving the journey from someone's first visit to their first meaningful experience with AttributeIQ.",
         "barrier": "The biggest risk is losing an interested buyer between evaluating the product and connecting their data. A homepage redesign alone will not resolve that if signup entry, permissions and onboarding remain unclear.",
-        "changes": [
-          "Replace the blocking consent presentation with a compact, non-obscuring option that keeps accept, reject and preferences equally accessible and respects consent before optional tracking.",
-          "Align trial CTAs with the existing branded onboarding introduction, preserving landing-page and campaign source. Check actual Google permissions and all CTA routes before changing them.",
-          "Add a concise first-use checklist next to trial entry: account requirements, GA4 connection, first available journey and optional eligible CRM connection.",
-          "Reuse verified customer evidence close to the trial decision. Do not invent customer logos, quotes or revenue claims.",
-          "Instrument the funnel from homepage visit through trial CTA, authentication, account creation and first successful data connection. Prioritise completed signups; assess activation and paid conversion as quality measures."
-        ],
+        "changes": [],
         "experiments": [
           {
-            "name": "Trial entry and consent",
-            "hypothesis": "A non-obscuring consent prompt plus a predictable branded signup entry will reduce avoidable abandonment.",
-            "metric": "Completed signups per eligible homepage visitor; consent choice parity"
+            "name": "Product understanding",
+            "hypothesis": "Test a clearer, commercially focused hero message.",
+            "metric": "Hero CTA click rate"
           },
           {
-            "name": "First-use messaging",
-            "hypothesis": "Explaining the first meaningful task and setup requirements near the hero will increase qualified trial starts.",
-            "metric": "Completed signups and GA4 activation"
+            "name": "Product evaluation",
+            "hypothesis": "Introduce guided demos based on practical marketing use cases.",
+            "metric": "Demo engagement and subsequent signups"
           },
           {
-            "name": "Contextual demo CTA",
-            "hypothesis": "A workflow-specific invitation after an interactive product preview will convert more engaged evaluators.",
-            "metric": "Completed signups among demo-engaged visitors"
+            "name": "Trial consideration",
+            "hypothesis": "Explain trial access, setup time and data requirements near the CTA.",
+            "metric": "Signup initiation rate"
           },
           {
-            "name": "Customer evidence near trial",
-            "hypothesis": "A verified case-study finding beside the CTA will increase confidence before authorising data access.",
-            "metric": "Trial completion and data connection"
+            "name": "Trial signup",
+            "hypothesis": "Review the registration process and test removing unnecessary fields or steps.",
+            "metric": "Signup completion rate"
+          },
+          {
+            "name": "Product activation",
+            "hypothesis": "Introduce a guided onboarding checklist based on the customer’s intended use case.",
+            "metric": "First-report completion rate"
+          },
+          {
+            "name": "Paid conversion",
+            "hypothesis": "Test onboarding emails based on completed and outstanding setup actions.",
+            "metric": "Trial-to-paid conversion rate"
           }
         ],
         "owner": "Growth, product & engineering",
         "metric": "Homepage completed signups, activation and paid conversion",
-        "test": "Establish baseline counts and traffic by device/source. Fix verified signup defects first; test one meaningful hypothesis at a time. If volume is insufficient for a reliable A/B test, use usability sessions and comparable cohorts without claiming causal lift."
+        "test": "Establish baseline counts and traffic by device/source. Fix verified signup defects first; test one meaningful hypothesis at a time. If volume is insufficient for a reliable A/B test, use usability sessions and comparable cohorts without claiming causal lift.",
+        "journey": [
+          {
+            "name": "Product understanding",
+            "description": "Understand what AttributeIQ does and why it matters."
+          },
+          {
+            "name": "Product evaluation",
+            "description": "Explore the features, pricing and customer evidence."
+          },
+          {
+            "name": "Trial signup",
+            "description": "Create an account without unnecessary friction."
+          },
+          {
+            "name": "Product activation",
+            "description": "Connect data and view a meaningful attribution report."
+          },
+          {
+            "name": "Paid subscription",
+            "description": "Identify enough ongoing value to become a customer."
+          }
+        ],
+        "additionalRecommendation": "Assess whether the 14-day trial gives customers sufficient time to evaluate the product, particularly businesses with limited conversion volume or no existing historical BigQuery data. A trial that expires before users experience meaningful value could undermine improvements made to the homepage."
       }
     ]
   },
   {
-    name: "Multi-Touch Attribution", path: "/features/multi-touch-attribution-software", intent: "Marketers comparing GA4 reporting with dedicated B2B attribution products.",
+    name: "Multi-Touch Attribution", path: "/features/multi-touch-attribution-software", intent: "B2B marketers looking to understand which marketing activities contribute to pipeline and revenue.",
     objective: "Help buyers investigate content and channel contribution using their own data.",
     findings: [
       {
@@ -281,17 +317,18 @@ export const pages: ReviewPage[] = [
           "The £48,200 example contrasts first, last and multi-touch credit; the walkthrough offers a lower-commitment route.",
           "The trial is visible above the fold with no card required."
         ],
-        "observation": "The example demonstrates how credit allocation changes, but the hero does not distinguish GA4 conversion attribution from HubSpot-connected revenue attribution. A buyer may assume the revenue example is available immediately on any plan.",
+        "observation": "Visitors searching for multi-touch attribution software are likely already familiar with the concept and are evaluating potential providers. However, the hero spends more time explaining the benefits of multi-touch attribution than selling AttributeIQ itself. The headline lacks product differentiation, while the visual teaches visitors how attribution models differ rather than showing what they can actually achieve using the software.",
         "barrier": "A prospect who is uncertain about plan fit, required data or the first useful result is less likely to begin a trial.",
         "changes": [
-          "Keep the headline and trial CTA; add a one-line explanation of what buyers can see with GA4 alone and what requires HubSpot on an eligible plan.",
-          "Label the £48,200 deal as sample data. Make clear that attribution credit is not proof of incremental revenue.",
-          "Keep the interactive walkthrough as a secondary route, with a contextual trial invitation after it."
+          "Rewrite the headline to highlight AttributeIQ’s ability to connect individual pages, channels and campaigns to pipeline and revenue.",
+          "Use the supporting copy to explain how the platform works with GA4 and HubSpot.",
+          "Replace the attribution model comparison with an actual product screenshot showing revenue attribution by page or channel.",
+          "Move the existing attribution model comparison further down the page and introduce verified customer evidence near the trial CTA."
         ],
         "owner": "Product marketing",
         "metric": "Landing-page visitor → completed signup; GA4 connection",
         "test": "Compare a readiness-focused hero against the current version; monitor CRM connection and plan-fit queries.",
-        "example": "Connect GA4 to explore conversion paths. Add HubSpot on an eligible plan to trace marketing interactions to pipeline and revenue."
+        "example": "Multi-touch attribution for B2B marketing teams\n\nConnect GA4 and HubSpot to see which pages, campaigns and channels contribute to pipeline and revenue, down to individual deals.\n\nPrimary CTA: Start your free trial\n\nSecondary CTA: View interactive demo"
       },
       {
         "id": "mta-section-2",
@@ -308,16 +345,18 @@ export const pages: ReviewPage[] = [
           "The before-and-after scenario speaks to a CMO’s budget conversation.",
           "The organic contribution example explains why last-touch reporting can be incomplete."
         ],
-        "observation": "The example shows £6,800 per month and £40,800 per year, which do not reconcile on a 12-month basis. The conversation also presents attributed revenue as sufficient evidence to change expenditure.",
+        "observation": "Given that this section immediately follows the hero, the priority should be demonstrating the software in action. Instead, visitors are presented with another explanation of single-touch versus multi-touch attribution, accompanied by a fictional conversation between a CMO and CFO. The scenario feels oversimplified, occupies considerable space and delays access to the interactive product demo.  ",
         "barrier": "Inconsistent figures undermine trust precisely when a buyer is evaluating whether the product can support executive decisions.",
         "changes": [
-          "Correct the arithmetic: £6,800 per month is £81,600 annually or £40,800 over six months. Label the entire scenario as illustrative.",
-          "Explain that modelled attribution should inform budget review alongside spend, customer acquisition and incrementality evidence.",
-          "Add a contextual trial CTA after the comparison and link to a verified customer example where available."
+          "Remove the fictional CMO and CFO conversation and present a wider, interactive version of attributeiq’s multi-touch attribution dashboard, similar to the homepage demo but dedicated to this feature.",
+          "Use a white background to create visual separation from the dark hero section and improve dashboard readability.",
+          "Allow visitors to explore page-level and channel-level attribution, apply filters and open individual customer journeys using clearly labelled sample data.",
+          "Position a “Start your free trial” button directly below the interactive dashboard."
         ],
         "owner": "Product marketing & finance",
         "metric": "Comparison-engaged visitors → completed signups",
-        "test": "Track section exposure, trial initiation and completion; check revised numbers and claims with product before release."
+        "test": "Track section exposure, trial initiation and completion; check revised numbers and claims with product before release.",
+        "example": "Explore AttributeIQ’s multi-touch attribution dashboard\n\nSwitch between pages and channels, compare attribution results and explore the customer journeys behind each conversion.\n\nCTA: Start your free trial"
       },
       {
         "id": "mta-section-3",
@@ -334,17 +373,16 @@ export const pages: ReviewPage[] = [
           "Page and channel tabs make the feature tangible.",
           "The example shows conversion counts and page-level contribution, giving buyers a usable preview."
         ],
-        "observation": "Several metrics are presented at once, including 24 conversions and an average journey of 4.2 touches. The visitor is not told which row to inspect first or how the figures relate to attribution credit. The trial action sits before the interactive value moment.",
+        "observation": "With the proposed interactive product demo positioned immediately after the hero, this section would become redundant. Retaining two demonstrations of the same feature would unnecessarily extend the page without introducing additional value to visitors evaluating the software.",
         "barrier": "A visitor may experiment with filters without understanding what the same report could reveal about their own site.",
         "changes": [
-          "Give a short task: select the page view, inspect the pricing row, then compare its channel contribution.",
-          "Explain the denominator and difference between visits, journeys containing a page and credited conversions. Label all sample figures.",
-          "Place a trial invitation below the active report and preserve the chosen workflow through signup where feasible."
+          "Remove this section once the redesigned interactive demo is implemented.",
+          "Incorporate any useful functionality from the existing demo into the new version.",
+          "Update all interactive demo CTA links to point to the new section directly below the hero."
         ],
         "owner": "Product & growth",
         "metric": "Walkthrough engagement → completed signups",
-        "test": "Track tab selection, filter use and downstream signup; test a contextual CTA against the current position.",
-        "example": "Find out which pages appear in your own converting journeys. Start a free trial."
+        "test": "Track tab selection, filter use and downstream signup; test a contextual CTA against the current position."
       },
       {
         "id": "mta-section-4",
@@ -361,16 +399,19 @@ export const pages: ReviewPage[] = [
           "The £63,400 example links product analysis to a recognisable deal timeline.",
           "Pre- and post-conversion events make the feature useful beyond a single acquisition touch."
         ],
-        "observation": "The section uses a complete deal example but does not explain which events come from the CRM versus GA4 or what happens when contact matching is incomplete.",
+        "observation": "The Journey Explorer is already accessible through the proposed interactive demo, making a separate demonstration unnecessary. At this stage, visitors will have seen what the software does and how they can use it. The next logical step is to explain what getting started involves, which integrations are required and how quickly they can expect to see attribution data from their own accounts.",
         "barrier": "Buyers need to know whether their current tracking stack can reproduce this workflow before committing to signup.",
         "changes": [
-          "Label the example and identify the sources of the website, conversion and CRM milestones.",
-          "Show the conditions required to reproduce the example, including eligible CRM connection and available identifiers.",
-          "Place the existing trial CTA after a concrete first task: open a converted journey and inspect its earlier touchpoints."
+          "Remove the standalone Journey Explorer section and retain its functionality within the main interactive demo.",
+          "Replace this section with a practical, step-by-step setup walkthrough showing how to connect GA4, configure HubSpot and access attribution reports.",
+          "Use screenshots of the actual onboarding process to demonstrate what each step involves.",
+          "Highlight the estimated setup time, account permissions, technical requirements and expected availability of initial data.",
+          "Include a free trial CTA immediately after the setup walkthrough."
         ],
         "owner": "Product marketing & onboarding",
         "metric": "Deal-example viewers → signup; first journey viewed",
-        "test": "Review signup interviews and measure first meaningful journey view among visitors who engage with the section."
+        "test": "Review signup interviews and measure first meaningful journey view among visitors who engage with the section.",
+        "example": "Getting started with multi-touch attribution\n\nHere’s what’s involved in connecting your existing marketing and sales data to AttributeIQ.\n\nStep 1: Connect your GA4 property\n\nStep 2: Connect HubSpot and configure deal matching\n\nStep 3: Explore your attribution reports\n\nCTA: Start your free trial"
       },
       {
         "id": "mta-section-5",
@@ -387,16 +428,18 @@ export const pages: ReviewPage[] = [
           "The four use cases cover budget defence, attribution, sales context and deal progression.",
           "Specific examples are easier to understand than abstract feature claims."
         ],
-        "observation": "Illustrative outcomes such as faster closes or £869K attribution may read as proven customer results. Observing touches alone cannot demonstrate that marketing caused a shorter sales cycle.",
+        "observation": "The section repeats benefits already demonstrated through the hero and proposed interactive demo. It also relies on hypothetical scenarios and broad marketing claims rather than evidence of how customers have used AttributeIQ to improve their reporting and decision-making.",
         "barrier": "Unqualified claims can create scepticism and attract users expecting outcomes the product cannot guarantee.",
         "changes": [
-          "Separate sample outputs from verified customer evidence; attach methodology to any real outcome.",
-          "Frame the sales use case as better preparation, not a promise of faster deals. Encourage respectful use of observed engagement.",
-          "Pair the most commercially relevant use case with a trial task and keep the existing CTA."
+          "Remove the existing four-benefit section and replace it with a featured customer case study.",
+          "Present the customer’s original attribution challenge, how they implemented AttributeIQ and what they discovered.",
+          "Include verified performance data and actual product screenshots from the case study, where available.",
+          "Add a link to the full case study alongside a free trial CTA."
         ],
         "owner": "Product marketing",
         "metric": "Benefit-section visitors → completed signups; qualified activations",
-        "test": "Compare evidence-led versus benefit-led copy; review trial feedback for mismatched expectations."
+        "test": "Compare evidence-led versus benefit-led copy; review trial feedback for mismatched expectations.",
+        "example": "How marketing teams use AttributeIQ in practice\n\nSee how businesses use multi-touch attribution to understand their marketing performance and inform budget decisions."
       },
       {
         "id": "mta-section-6",
@@ -413,16 +456,19 @@ export const pages: ReviewPage[] = [
           "The four-step workflow makes GA4 collection, reconstruction and attribution modelling visible.",
           "The methodology helps technically minded buyers evaluate the product."
         ],
-        "observation": "The process describes what AttributeIQ does, but not exactly what the customer must configure. Initial sync and sufficient historical data are different milestones.",
+        "observation": "The technical process has already been addressed through the proposed setup walkthrough and interactive demo. Repeating how AttributeIQ collects, processes and analyses data adds unnecessary length to the page. At this stage, visitors who have explored the product and reviewed customer evidence are more likely to want to understand pricing, available plans and which subscription meets their attribution requirements.",
         "barrier": "Buyers may postpone signup if they cannot assess the work needed from marketing operations or engineering.",
         "changes": [
-          "Separate customer actions from automated processing: GA4 export, required access, CRM connection if needed, and first report.",
-          "Confirm historical coverage, export availability, consent and identity limits; avoid promising reconstruction of events that were never collected.",
-          "Provide setup documentation and a trial CTA at the end of the workflow."
+          "Remove the existing process section and replace it with the pricing section from the homepage.",
+          "Display the Starter, Pro and Agency plans alongside their monthly and annual pricing.",
+          "Clearly distinguish between website conversion attribution available on Starter and HubSpot-connected revenue attribution available on Pro.",
+          "Explain which features customers can access during the 14-day free trial.",
+          "Include a free trial CTA within each pricing card and a link to the full feature comparison."
         ],
         "owner": "Product & onboarding",
         "metric": "Completed signup → GA4 connected; first report viewed",
-        "test": "Measure onboarding drop-off by connection step and record time to first available report."
+        "test": "Measure onboarding drop-off by connection step and record time to first available report.",
+        "example": "Choose the right multi-touch attribution plan for your business\n\nCompare pricing and features based on your reporting requirements, data integrations and the number of accounts you manage."
       },
       {
         "id": "mta-section-7",
@@ -439,16 +485,18 @@ export const pages: ReviewPage[] = [
           "The FAQs answer whether GA4 alone is sufficient and whether HubSpot is necessary.",
           "Setup timing and model explanations help evaluators understand the product."
         ],
-        "observation": "Important readiness information appears only near the bottom. The discussion of GA4 sampling and attribution models needs qualification; models allocate credit rather than prove causation.",
+        "observation": "The FAQs focus heavily on educating visitors about multi-touch attribution rather than helping them evaluate AttributeIQ as a software provider. Questions about attribution models and marketing mix modelling are better suited to informational articles. At this stage, visitors are more likely to have specific concerns about product compatibility, reporting accuracy, subscription plans and trial requirements.",
         "barrier": "Buyers can abandon the earlier trial CTA before reaching the conditions that answer their objections.",
         "changes": [
-          "Move the CRM and GA4 prerequisites into the hero and trial entry, while retaining full explanations here.",
-          "Clarify which GA4 reports can be sampled and distinguish modelled credit from causal impact.",
-          "Explain what “within 24 hours” refers to and that data availability depends on setup and source data. Add a trial action after the FAQ."
+          "Reduce the number of introductory questions about multi-touch attribution and move them to relevant educational articles.",
+          "Prioritise product-specific questions that help visitors determine whether AttributeIQ meets their reporting requirements.",
+          "Address potential limitations around historical data, unmatched contacts and attribution accuracy.",
+          "Include questions about pricing, CRM compatibility and what customers can achieve during the free trial."
         ],
         "owner": "Product marketing & product",
         "metric": "FAQ-engaged visitors → signup; setup-support questions",
-        "test": "Log FAQ opens and link clicks; measure signup completion and changes in readiness-related support."
+        "test": "Log FAQ opens and link clicks; measure signup completion and changes in readiness-related support.",
+        "example": "What does AttributeIQ offer that GA4 attribution reporting doesn’t?\nWhich attribution models does AttributeIQ support?\nCan I use AttributeIQ without a HubSpot account?\nCan I access my historical GA4 data?\nHow does AttributeIQ handle unmatched customer journeys?\nWhich subscription includes revenue attribution?\nHow soon can I see my first attribution report?\nWhat can I realistically achieve during my 14-day free trial?"
       },
       {
         "id": "mta-section-8",
@@ -465,65 +513,18 @@ export const pages: ReviewPage[] = [
           "Trial and pricing actions are easy to identify.",
           "The no-card reassurance lowers perceived risk."
         ],
-        "observation": "The final message repeats a broad promise of full-funnel clarity instead of telling the buyer what useful task to complete first.",
+        "observation": "The final CTA repeats the benefits of multi-touch attribution rather than giving visitors a compelling reason to try AttributeIQ. After exploring the product demo, setup requirements and proposed pricing section, visitors should be encouraged to connect their accounts and begin collecting attribution data.",
         "barrier": "The last decision point is a chance to turn interest into an actual product evaluation.",
         "changes": [
-          "Keep the free trial offer and pricing link.",
-          "Test a headline about tracing a first conversion journey, with optional CRM reporting explained.",
-          "Repeat no-card reassurance and confirm what happens after 14 days."
+          "Replace the abstract headline with a direct invitation to try the software.",
+          "Focus the supporting copy on connecting existing accounts and beginning to track customer journeys, without implying immediate access to historical attribution data.",
+          "Standardise the primary CTA to “Start your free trial.”",
+          "Redirect the secondary CTA to the interactive demo section rather than taking visitors to a separate pricing page."
         ],
         "owner": "Growth",
         "metric": "Final CTA visitors → completed signup",
         "test": "Track final CTA separately from the hero; compare signup and activation rates.",
-        "example": "Trace the pages behind your first conversion. Try AttributeIQ free for 14 days."
-      },
-      {
-        "id": "mta-section-9",
-        "title": "Overall recommendations & experiments",
-        "priority": "High",
-        "phase": 3,
-        "evidence": {
-          "image": "cro-mta-1",
-          "label": "Multi-Touch Attribution · existing page evidence for cross-section review",
-          "alt": "Actual AttributeIQ Multi-Touch Attribution page preview",
-          "date": "21 December 2026"
-        },
-        "strengths": [
-          "The page already demonstrates attribution through several concrete workflows.",
-          "Trial access, pricing and detailed methodology are present."
-        ],
-        "observation": "The biggest opportunity is to make the reporting example achievable for a buyer’s own stack while replacing illustrative commercial claims with clearly labelled, defensible evidence.",
-        "barrier": "Buyers should be able to move from understanding the feature to seeing its value on their own data, without unexpected setup or pricing requirements.",
-        "changes": [
-          "Fix the incorrect budget figure and qualify revenue attribution claims before experimentation.",
-          "Add a consistent GA4-versus-HubSpot readiness explanation and track the path from walkthrough to trial activation.",
-          "Consider a short verified customer report excerpt and a guided first-use checklist, not a new generic feature video."
-        ],
-        "owner": "Growth, product marketing & product",
-        "metric": "Completed signups per landing-page visitor; activated trials; paid conversion",
-        "test": "Instrument the current funnel first. Run changes sequentially or use comparable source cohorts when volumes are too low for an A/B test. Review activation and paid conversion as guardrails; do not infer incremental uplift from CTA clicks alone.",
-        "experiments": [
-          {
-            "name": "Data readiness beside the hero",
-            "hypothesis": "Explaining the GA4 and CRM requirements will reduce uncertainty before trial.",
-            "metric": "Completed signup and GA4 connection"
-          },
-          {
-            "name": "Trial CTA after report interaction",
-            "hypothesis": "A trial invitation after a buyer reviews a sample report will capture stronger intent.",
-            "metric": "Walkthrough-engaged signups"
-          },
-          {
-            "name": "Customer evidence near the budget comparison",
-            "hypothesis": "A verified example with definitions will strengthen confidence without making causal claims.",
-            "metric": "Signup rate and paid conversion"
-          },
-          {
-            "name": "First-use onboarding task",
-            "hypothesis": "A defined first report gives new users a reason to connect data.",
-            "metric": "First conversion report viewed"
-          }
-        ]
+        "example": "Start tracking what contributes to your pipeline and revenue\n\nConnect your GA4 and HubSpot accounts and begin tracking how pages, campaigns and channels contribute to revenue\n\nPrimary CTA: Start your free trial\n\nSecondary CTA: View interactive demo"
       }
     ]
   },
@@ -546,7 +547,7 @@ export const pages: ReviewPage[] = [
           "The Slack alert preview gives buyers a recognisable first-party workflow.",
           "The headline connects buyer intent to pipeline prioritisation."
         ],
-        "observation": "The language about competitor research can imply visibility outside a customer’s own website. “Real-time” is prominent while the later demo describes a six-hour HubSpot sync; CRM and plan requirements are not clear at the hero.",
+        "observation": "The Slack preview shows a recognisable sales workflow and gives the hero a practical focus. Some wording could nevertheless imply that AttributeIQ observes competitor research outside the customer’s own website. Clarify that signals come from tracked first-party activity and available contact matches, distinguish alert timing from HubSpot refresh intervals, and explain the supported CRM and plan before a visitor starts a trial.",
         "barrier": "Buyers may start a trial expecting third-party intent or a different CRM, creating avoidable drop-off.",
         "changes": [
           "State clearly that the signals are drawn from tracked interactions on the customer’s own website and available contact matches.",
@@ -573,7 +574,7 @@ export const pages: ReviewPage[] = [
           "The two scenarios make sales preparation concrete.",
           "The pricing-page and case-study visits show why behavioural context can be useful."
         ],
-        "observation": "The example links browsing signals to a successful sales conversation as if the outcome were caused by the tool. It also risks encouraging reps to reference personal browsing too directly.",
+        "observation": "The contrast between an unprepared sales conversation and one informed by engagement makes the feature easy to understand. The example should not imply that observing those visits guarantees a successful conversation or sale. Show how the information helps reps prepare useful follow-up material without confronting prospects with their browsing history, then give buyers an opportunity to configure a comparable alert.",
         "barrier": "Revenue teams need a trusted, appropriate way to use engagement rather than a promise of guaranteed pipeline.",
         "changes": [
           "Label the conversation as a hypothetical example. Show how a rep can prepare useful material without exposing individual browsing to the prospect.",
@@ -599,7 +600,7 @@ export const pages: ReviewPage[] = [
           "The selectable contact list demonstrates activity history and CRM context.",
           "The preview makes the difference between a generic website metric and a contact-level signal visible."
         ],
-        "observation": "The headline promises “every anonymous visitor” as a named contact, but identification depends on available matching data. Visitors cannot easily see a path from selecting a sample contact to evaluating their own data.",
+        "observation": "The interactive contact list is a strong way to demonstrate what a sales team could see. The headline about identifying every anonymous visitor goes further than the matching process can support. Explain which visitors can be linked to known contacts, what remains anonymous and why. Then invite someone exploring the sample contacts to see what coverage their own website can provide.",
         "barrier": "Overpromising identification creates trust problems and can attract buyers who expect unrestricted deanonymisation.",
         "changes": [
           "Replace the absolute headline with a claim about matched, known contacts. Explain what remains anonymous when no match exists.",
@@ -626,7 +627,7 @@ export const pages: ReviewPage[] = [
           "The four examples make it easier to imagine alert rules for different deal stages.",
           "Slack delivery and CRM stages support practical sales prioritisation."
         ],
-        "observation": "The rules show outcomes but do not establish what users need to configure, how often alerts fire, or which CRM data is refreshed on a schedule.",
+        "observation": "The example rules make the alerts feel applicable to a real sales process. Before a buyer connects Slack, however, they need to understand how the rules are configured, when CRM information is refreshed and how unwanted repeat alerts can be managed. A supported first-rule template and test notification would make the trial more useful than simply promising real-time alerts.",
         "barrier": "A buyer may worry about noisy alerts or assume a rule can trigger before the underlying contact status is available.",
         "changes": [
           "Turn existing examples into clearly labelled suggested rule templates, using only supported conditions.",
@@ -652,7 +653,7 @@ export const pages: ReviewPage[] = [
           "The benefits cover timely follow-up, shared context and sales preparation.",
           "The existing call-to-action appears near these use cases."
         ],
-        "observation": "The page implies stronger sales outcomes without showing independently measured evidence or explaining how observed signals differ from inferred buying intent.",
+        "observation": "Shared engagement context and timely follow-up are credible reasons for a revenue team to evaluate the product. The benefits are less convincing when they imply stronger sales outcomes without supporting evidence. Distinguish observed activity from inferred buying intent and make the trial about finding out whether the team’s own contacts produce signals worth acting on.",
         "barrier": "Buyers may distrust unverified claims, especially if the real goal is reliable sales prioritisation.",
         "changes": [
           "Separate observable engagement from inferred intent; avoid suggesting a visit guarantees purchase readiness.",
@@ -678,7 +679,7 @@ export const pages: ReviewPage[] = [
           "The four-step process explains identification, capture, CRM sync and alert triggering.",
           "The sequence answers technical questions raised by the demo."
         ],
-        "observation": "The description emphasises continuity of identity but does not surface the customer prerequisites or what happens when a visit is unmatched.",
+        "observation": "The four-step workflow explains how identification, journey capture, CRM synchronisation and alerting fit together. The practical requirements deserve more attention: the necessary tracking configuration, HubSpot access and optional Slack permissions. Buyers also need to know that the first useful alert depends on qualifying activity and available matches, rather than assuming that every visit can be identified as soon as they sign up.",
         "barrier": "Users may enter a trial without access to HubSpot, the tracking setup or Slack permissions required for their chosen workflow.",
         "changes": [
           "Add a short readiness checklist for the supported tracking configuration, HubSpot and optional Slack permissions.",
@@ -704,7 +705,7 @@ export const pages: ReviewPage[] = [
           "First-party versus third-party intent and supported CRM are addressed.",
           "The FAQ provides plan and pricing context for sales teams."
         ],
-        "observation": "The most important questions—HubSpot-only support and eligible plan pricing—are answered after multiple trial invitations. Unlimited-contact wording should match actual subscription limits.",
+        "observation": "The FAQ answers the distinction between first-party and third-party intent and explains supported integrations and pricing. These are important buying criteria, not just questions for the bottom of the page. Put the HubSpot and eligible-plan requirements beside the trial offer, and make sure contact limits and alert timing reflect the actual subscription and product behaviour.",
         "barrier": "A buyer who uses another CRM may sign up for the wrong workflow, while a qualified HubSpot user may not see the relevant plan.",
         "changes": [
           "Surface supported CRM and eligible plan information beside the first CTA.",
@@ -730,7 +731,7 @@ export const pages: ReviewPage[] = [
           "The final section provides an explicit trial and pricing alternative.",
           "The setup-oriented headline speaks to time-to-value."
         ],
-        "observation": "“Under a day” depends on setup, existing data and a qualifying event. The CTA does not say which first action the user should take.",
+        "observation": "The closing headline addresses a legitimate concern about setup time, but starting to track intent within a day is not the same as receiving a useful live buying signal. The latter depends on configuration and qualifying activity. A clearer first task would be to connect the supported CRM, configure one rule and test delivery where the product supports it.",
         "barrier": "A trial can feel unsuccessful if no real contact revisits a tracked page immediately.",
         "changes": [
           "Make the first task explicit: connect the supported CRM and configure one rule.",
@@ -741,54 +742,6 @@ export const pages: ReviewPage[] = [
         "metric": "Final CTA → completed signup; first rule configured",
         "test": "Track CTA source and rule creation; compare the percentage of trials reaching a test or live alert.",
         "example": "Set up your first buyer intent rule. Try AttributeIQ free for 14 days."
-      },
-      {
-        "id": "intent-section-9",
-        "title": "Overall recommendations & experiments",
-        "priority": "High",
-        "phase": 3,
-        "evidence": {
-          "image": "cro-intent-1",
-          "label": "Buyer Intent Tracking · existing page evidence for cross-section review",
-          "alt": "Actual AttributeIQ Buyer Intent Tracking page preview",
-          "date": "21 December 2026"
-        },
-        "strengths": [
-          "The page has a clear sales workflow and interactive examples.",
-          "Alert rules provide a natural first-use goal."
-        ],
-        "observation": "The main improvement is to set accurate expectations about identification and supported systems, then guide prospects towards a useful first alert.",
-        "barrier": "Buyers should be able to move from understanding the feature to seeing its value on their own data, without unexpected setup or pricing requirements.",
-        "changes": [
-          "Correct the “every anonymous visitor” claim and make HubSpot eligibility prominent.",
-          "Add a supported rule template and onboarding checklist; measure meaningful alert configuration.",
-          "Consider permissioned customer evidence on alert relevance, not unverified claims about deal outcomes."
-        ],
-        "owner": "Growth, product marketing & product",
-        "metric": "Completed signups per landing-page visitor; activated trials; paid conversion",
-        "test": "Instrument the current funnel first. Run changes sequentially or use comparable source cohorts when volumes are too low for an A/B test. Review activation and paid conversion as guardrails; do not infer incremental uplift from CTA clicks alone.",
-        "experiments": [
-          {
-            "name": "First-party eligibility near hero",
-            "hypothesis": "Qualified visitors will better understand whether the workflow fits their own site and CRM.",
-            "metric": "Completed signups and HubSpot activation"
-          },
-          {
-            "name": "Trial CTA below contact demo",
-            "hypothesis": "The CTA follows a buyer’s discovery of the actual contact workflow.",
-            "metric": "Demo-engaged signups"
-          },
-          {
-            "name": "First-rule template",
-            "hypothesis": "A specific supported rule reduces the effort required to evaluate alerts.",
-            "metric": "First configured rule and test alert"
-          },
-          {
-            "name": "Customer evidence",
-            "hypothesis": "A verified alert use case may build trust in the practical workflow.",
-            "metric": "Signup and trial-to-paid conversion"
-          }
-        ]
       }
     ]
   },
@@ -811,7 +764,7 @@ export const pages: ReviewPage[] = [
           "The headline explains customer journey visibility across the buying process.",
           "The £63,400 deal timeline makes the output tangible; both free trial and pricing are accessible."
         ],
-        "observation": "The hero does not clearly distinguish the journey that can be reconstructed with GA4 alone from the CRM-connected deal journey shown. A buyer cannot immediately explore this example.",
+        "observation": "The sample £63,400 journey helps buyers understand the level of detail AttributeIQ can provide. What is less obvious is whether their own GA4 data can produce that journey, or whether the deal example requires HubSpot. Explain the difference near the trial CTA and let interested buyers jump directly to the existing interactive walkthrough rather than expecting them to commit before exploring it.",
         "barrier": "Visitors might understand the value but remain unsure whether their data can produce a similar report.",
         "changes": [
           "Identify the GA4 conversion use case and eligibility for CRM-connected revenue journeys.",
@@ -838,7 +791,7 @@ export const pages: ReviewPage[] = [
           "The CEO conversation translates technical journey data into a content investment decision.",
           "The before-and-after comparison explains the weakness of aggregated reports."
         ],
-        "observation": "The hypothetical conversation suggests that journey matches justify doubling a case-study budget. It does not establish how many eligible opportunities were evaluated or whether the content caused additional revenue.",
+        "observation": "The CEO conversation is a useful way to explain why journey-level evidence matters for content planning. The hypothetical decision to double case-study expenditure, however, goes beyond what the observed touches establish. Make the distinction between content appearing in successful deals and content causing additional revenue, and connect the example to a practical trial task or documented customer evidence.",
         "barrier": "CMOs need evidence they can defend in a budget conversation, not a polished hypothetical presented as proof.",
         "changes": [
           "Label the conversation and figures as a sample scenario.",
@@ -864,7 +817,7 @@ export const pages: ReviewPage[] = [
           "The preview includes several contacts, including an anonymous identifier.",
           "Journey counts, average touches and individual timelines let visitors explore both aggregate and deal-level views."
         ],
-        "observation": "The 47 conversions, 31 of 47 journeys and 24-day figure are shown without a guided task. The export option and contact selection have no obvious contextual trial action.",
+        "observation": "The contact selector and anonymous example are valuable because visitors can see distinct journeys rather than a static dashboard. The 47 conversions and other aggregate figures need context, and the preview could guide buyers towards a useful comparison. After someone has explored a known and anonymous journey, offer a direct route to evaluate their own data, with export and matching conditions clearly explained.",
         "barrier": "A visitor may understand the demo but leave without discovering how to reproduce it with their own data.",
         "changes": [
           "Guide visitors to compare a known contact with the anonymous journey, explaining what can and cannot be matched.",
@@ -891,7 +844,7 @@ export const pages: ReviewPage[] = [
           "The four patterns show how individual journeys can be grouped.",
           "The section gives marketing leaders a reason to examine more than one conversion."
         ],
-        "observation": "The displayed journey counts and associated revenue do not establish the total cohort, date range or whether patterns overlap. Describing a pattern as strongest without a defined outcome may mislead.",
+        "observation": "Group-level patterns give marketing leaders a reason to look beyond individual deals. The displayed counts and revenue values are harder to interpret without a defined reporting period, eligible population and explanation of any overlap between patterns. Before encouraging buyers to use this report for planning, clarify what the numbers represent and invite them to examine recurring patterns in their own journeys.",
         "barrier": "A prospect needs to know the analysis is credible before using the product to inform investment decisions.",
         "changes": [
           "Define sample period, eligible journey population and whether categories overlap.",
@@ -917,7 +870,7 @@ export const pages: ReviewPage[] = [
           "The benefits connect content, sales conversations and expansion opportunities.",
           "The existing free trial CTA is in a relevant decision-making section."
         ],
-        "observation": "Illustrations suggest future revenue opportunities of £180K or £94K. The page does not provide enough evidence that these sums could actually be unlocked by observing journeys.",
+        "observation": "The use cases connect journeys to relevant decisions around content, sales and expansion. Some of the illustrated future revenue figures, including £180K and £94K, risk creating expectations that the underlying observations cannot substantiate. Make those scenarios unmistakably illustrative, or remove unsupported projections, and use the existing trial invitation to encourage a concrete journey review.",
         "barrier": "Unsupported estimates can weaken credibility and create inflated product expectations.",
         "changes": [
           "Label forecasts as illustrative scenarios or remove them where no documented methodology exists.",
@@ -943,7 +896,7 @@ export const pages: ReviewPage[] = [
           "The four-step workflow covers GA4 capture, HubSpot matching, assembly and aggregation.",
           "Technical depth helps marketing operations evaluate data provenance."
         ],
-        "observation": "The process implies broad session continuity without highlighting missing identifiers, historical export readiness or how long data collection takes.",
+        "observation": "The workflow provides useful technical context about GA4 capture, HubSpot matching and journey assembly. For a buyer contemplating a trial, it needs a clearer distinction between connecting an account and obtaining a meaningful historical journey. Explain which events were collected, how identifiers are matched and what cannot be reconstructed, so buyers can judge whether their own tracking is ready.",
         "barrier": "Unclear requirements can delay the trial or lead buyers to expect history the product cannot retrieve.",
         "changes": [
           "Summarise customer actions before the four steps: check GA4 export, authorise access and connect HubSpot if needed.",
@@ -969,7 +922,7 @@ export const pages: ReviewPage[] = [
           "The FAQ describes GA4-only use, CRM support and buying-cycle considerations.",
           "The implementation questions address common self-service objections."
         ],
-        "observation": "Setup time and example lookback windows can be interpreted as guaranteed availability. HubSpot-only support and plan eligibility are not prominent until late on the page.",
+        "observation": "The FAQ covers GA4-only use, CRM integration and attribution windows, which are important when comparing products. A visitor could still reach signup without seeing those qualifications. Bring the essential information forward, distinguish the time to connect accounts from time to useful data, and explain historical coverage without implying that any example lookback period is guaranteed.",
         "barrier": "Visitors may delay signup because they do not know whether their tracking history and CRM are suitable.",
         "changes": [
           "Surface GA4-only and HubSpot-connected capabilities beside the hero CTA.",
@@ -995,7 +948,7 @@ export const pages: ReviewPage[] = [
           "The closing section repeats a clear trial offer with no card required.",
           "Pricing remains available for buyers comparing plans."
         ],
-        "observation": "The headline repeats the product promise but does not give the visitor one achievable next step.",
+        "observation": "The closing CTA offers a free trial with clear pricing access and no card requirement. What would make it more compelling is a practical outcome that follows naturally from the page: opening a conversion journey and inspecting the pages that preceded it. Explain what data is needed for that first task, particularly when someone wants to trace a closed deal rather than a website conversion.",
         "barrier": "A concrete first task can help transform the final scroll into a trial and meaningful activation.",
         "changes": [
           "Keep the existing primary and secondary actions.",
@@ -1006,54 +959,6 @@ export const pages: ReviewPage[] = [
         "metric": "Final CTA → completed signup; first journey viewed",
         "test": "Attribute signup source to the final CTA; monitor time to first viewed journey.",
         "example": "Find the pages that preceded your next conversion. Start your 14-day free trial."
-      },
-      {
-        "id": "journey-section-9",
-        "title": "Overall recommendations & experiments",
-        "priority": "High",
-        "phase": 3,
-        "evidence": {
-          "image": "cro-journey-1",
-          "label": "Journey Explorer · existing page evidence for cross-section review",
-          "alt": "Actual AttributeIQ Journey Explorer page preview",
-          "date": "21 December 2026"
-        },
-        "strengths": [
-          "The interactive preview and detailed workflow already support evaluation.",
-          "Both GA4 and CRM-connected use cases are meaningful."
-        ],
-        "observation": "The strongest route to more useful signups is to make the first journey easy to reproduce, show limitations honestly, and remove claims that attribute causal impact to observed touchpoints.",
-        "barrier": "Buyers should be able to move from understanding the feature to seeing its value on their own data, without unexpected setup or pricing requirements.",
-        "changes": [
-          "Prioritise data-readiness copy and a contextual trial CTA before adding further content.",
-          "Consider a guided task across known and anonymous contacts and a concise first-journey onboarding checklist.",
-          "Add one permissioned example showing how a real customer used journey evidence to make a decision."
-        ],
-        "owner": "Growth, product marketing & product",
-        "metric": "Completed signups per landing-page visitor; activated trials; paid conversion",
-        "test": "Instrument the current funnel first. Run changes sequentially or use comparable source cohorts when volumes are too low for an A/B test. Review activation and paid conversion as guardrails; do not infer incremental uplift from CTA clicks alone.",
-        "experiments": [
-          {
-            "name": "GA4-versus-CRM readiness",
-            "hypothesis": "Clear setup expectations reduce uncertainty for marketers using different data stacks.",
-            "metric": "Completed signup and connection rate"
-          },
-          {
-            "name": "Guided contact comparison",
-            "hypothesis": "A short task helps prospects discover why journey reconstruction matters.",
-            "metric": "Demo-to-signup rate"
-          },
-          {
-            "name": "Trial prompt after pattern review",
-            "hypothesis": "Visitors who inspect patterns are ready to evaluate their own data.",
-            "metric": "Completed signup after pattern exposure"
-          },
-          {
-            "name": "First-journey onboarding",
-            "hypothesis": "A clear first-use outcome helps trials reach meaningful product value.",
-            "metric": "First journey viewed and paid conversion"
-          }
-        ]
       }
     ]
   },
@@ -1077,7 +982,7 @@ export const pages: ReviewPage[] = [
           "The sample deck displays qualified pipeline, closed revenue and average deal size.",
           "The trial and pricing actions are visible with no card needed."
         ],
-        "observation": "The hero does not state that the showcased deck depends on GA4 and HubSpot data on an eligible plan. It promises verification in minutes without separating generation from finance review.",
+        "observation": "The board-deck preview immediately gives marketing leaders something concrete to evaluate, and the trial offer is visible. The hero does not establish which data sources make the showcased report possible or distinguish quick deck generation from a proper finance review. Explain the GA4 and HubSpot requirements and editable PPTX output, then let buyers explore the existing sample before deciding to connect their own data.",
         "barrier": "A buyer with a different CRM, or without reporting-ready data, can start a trial expecting an immediately usable board deck.",
         "changes": [
           "Label the sample deck and show the required sources and supported plan beside the trial CTA.",
@@ -1104,7 +1009,7 @@ export const pages: ReviewPage[] = [
           "The four-tab manual example is relatable to teams assembling reports.",
           "The automated example shows a useful contrast with fragmented reporting."
         ],
-        "observation": "The generated deck is marked “Approved” and reports an exact CRM match. Automation cannot guarantee finance approval, clean input data or correct fiscal period definitions.",
+        "observation": "The manual-versus-automated comparison reflects a familiar reporting problem: pulling figures from several systems and reconciling them before a board meeting. Marking the generated report as approved or an exact CRM match implies that automation has resolved issues that may still need human review. A review-ready report, with clear handling of discrepancies and incomplete data, is a more credible reason to try the product.",
         "barrier": "A CMO may question whether the tool respects their reporting controls or overstates reconciliation.",
         "changes": [
           "Label both views as illustrative. Replace automatic approval with a review-ready status unless an actual approval workflow exists.",
@@ -1130,7 +1035,7 @@ export const pages: ReviewPage[] = [
           "Four navigable slides show the report format and an export action.",
           "The preview lets buyers see the deliverable rather than merely read about it."
         ],
-        "observation": "The initial cover slide is less commercially useful than the KPI, channel mix and top-content slides. The demo lacks a visible contextual trial invitation after exploration.",
+        "observation": "The interactive deck is one of the strongest evaluation tools on this page because it shows the actual reporting format. Starting on the cover slide delays the more useful commercial information, and there is no obvious trial invitation after exploring the deck. Direct attention to the KPI or channel slide first, explain the sample export and make generating a report with connected data the natural next step.",
         "barrier": "Visitors can leave with a sample deck without seeing why they should connect their own data.",
         "changes": [
           "Test defaulting to the KPI slide or give an explicit task to select it and inspect channel contribution.",
@@ -1157,7 +1062,7 @@ export const pages: ReviewPage[] = [
           "The £142K sample timeline gives the board summary supporting context.",
           "The section demonstrates why deal-level drill-down matters for executive questions."
         ],
-        "observation": "The claim that every opportunity has a complete attribution trail depends on available matched data. The sample uses an observed journey but does not distinguish deal value from the amount allocated to marketing.",
+        "observation": "The £142K example helps explain how a board figure can be traced to a deal journey. The difficulty is that the same complete trail cannot be assumed for every opportunity, and the deal value is not necessarily the amount attributable to marketing. Clarify the data coverage and revenue definitions so a prospective user can judge whether the output will hold up in a finance conversation.",
         "barrier": "If these distinctions are missing, the buyer may expect a report that finance cannot reconcile or defend.",
         "changes": [
           "Label the sample scenario and explain what the £142K represents.",
@@ -1183,7 +1088,7 @@ export const pages: ReviewPage[] = [
           "The four benefits address reconciliation, team alignment, preparation time and spend justification.",
           "The existing trial CTA is positioned before the use cases."
         ],
-        "observation": "Examples of exact reconciliation, a two-minute export and 59x, 38x and 27x returns can be mistaken for typical results. Influenced revenue divided by content spend is not necessarily incremental ROI.",
+        "observation": "The four benefits address real concerns around reporting time, team alignment and budget defence. The sample ratios of 59x, 38x and 27x, alongside an exact reconciliation and rapid export, need clearer context. Influenced revenue relative to spend is not necessarily incremental ROI. Distinguish illustrative outputs from verified results so buyers can evaluate the reporting tool without being asked to accept unsupported performance claims.",
         "barrier": "Marketing leaders need defensible definitions, not attractive sample ratios that cannot support a board decision.",
         "changes": [
           "Label illustrative values and clarify the numerator, spend source and time period.",
@@ -1209,7 +1114,7 @@ export const pages: ReviewPage[] = [
           "The four steps explain sync, quarter aggregation, attribution and PPTX export.",
           "The workflow acknowledges review and editing before presenting."
         ],
-        "observation": "The copy does not make the customer’s configuration work clear, including fiscal period, deal stages and currency. GA4 and CRM refresh intervals differ.",
+        "observation": "The reporting workflow explains how connected data becomes a deck and acknowledges that the report can be reviewed and edited. The customer still needs to understand reporting period, source refresh timing, currency, deal stages and missing-data treatment. Those details determine whether the output fits their existing reporting process, so make them part of the initial setup expectations rather than leaving them to discovery during the trial.",
         "barrier": "A buyer must understand whether they can produce a report that matches their executive reporting conventions.",
         "changes": [
           "Summarise required connections, reporting-period configuration and eligible plan before the steps.",
@@ -1235,7 +1140,7 @@ export const pages: ReviewPage[] = [
           "The FAQ addresses board-level KPIs, CRM compatibility and data freshness.",
           "Setup timing and the distinction from dashboards are covered."
         ],
-        "observation": "The FAQ claims “cause-and-effect” from journey evidence and suggests setup takes less than 15 minutes. HubSpot-only support and six-hour sync are important buyer qualifications that appear late.",
+        "observation": "The FAQ answers practical questions about reporting KPIs, supported CRMs and data freshness. Its most commercially important answers are buried late in the page, while references to cause-and-effect and rapid setup need qualification. Bring the HubSpot and reporting eligibility requirements forward and explain that journey evidence supports attribution analysis, while the resulting board report still requires appropriate review.",
         "barrier": "A finance-conscious CMO may not trust a tool that overstates proof or hides the practical prerequisites.",
         "changes": [
           "Replace causal language with observed journeys and clearly defined attribution.",
@@ -1261,7 +1166,7 @@ export const pages: ReviewPage[] = [
           "The closing section returns to the core board-level outcome.",
           "The free trial and pricing options remain clear."
         ],
-        "observation": "The headline is a broad positioning statement rather than a specific first report that the prospect can try to generate.",
+        "observation": "The final section gives the CMO another straightforward route into the trial, with pricing still accessible. Rather than repeating the general promise of defensible marketing impact, it could give visitors a tangible first deliverable: the draft of their next board report. Set expectations around the connected data needed to generate it and make clear that the report remains subject to review.",
         "barrier": "At the end of a long product page, a concrete outcome can make the trial worth the effort.",
         "changes": [
           "Keep the trial and pricing actions.",
@@ -1272,54 +1177,6 @@ export const pages: ReviewPage[] = [
         "metric": "Final CTA → completed signup; first board report generated",
         "test": "Track CTA location through signup and report generation.",
         "example": "Create the first draft of your next marketing board report."
-      },
-      {
-        "id": "board-section-9",
-        "title": "Overall recommendations & experiments",
-        "priority": "High",
-        "phase": 3,
-        "evidence": {
-          "image": "cro-board-1",
-          "label": "Board Reporting · existing page evidence for cross-section review",
-          "alt": "Actual AttributeIQ Board Reporting page preview",
-          "date": "21 December 2026"
-        },
-        "strengths": [
-          "The deck preview and deal-level evidence distinguish the offer from a conventional dashboard.",
-          "The page speaks directly to an executive reporting problem."
-        ],
-        "observation": "The biggest conversion opportunity is to let prospects evaluate the deliverable quickly, with clear source and reconciliation requirements and no unsupported guarantees of approval or ROI.",
-        "barrier": "Buyers should be able to move from understanding the feature to seeing its value on their own data, without unexpected setup or pricing requirements.",
-        "changes": [
-          "Prioritise CRM eligibility and reporting definitions before testing new messaging.",
-          "Consider a clearly labelled sample report download and guided first-deck workflow using existing functionality.",
-          "Add a verified customer example of report preparation or reconciliation where available."
-        ],
-        "owner": "Growth, product marketing & product",
-        "metric": "Completed signups per landing-page visitor; activated trials; paid conversion",
-        "test": "Instrument the current funnel first. Run changes sequentially or use comparable source cohorts when volumes are too low for an A/B test. Review activation and paid conversion as guardrails; do not infer incremental uplift from CTA clicks alone.",
-        "experiments": [
-          {
-            "name": "Report prerequisites beside trial",
-            "hypothesis": "Clear CRM, data and plan requirements should reduce wrong-fit trials.",
-            "metric": "Completed signup and connected sources"
-          },
-          {
-            "name": "KPI-first deck preview",
-            "hypothesis": "Opening a commercially useful slide makes the deliverable easier to evaluate.",
-            "metric": "Preview-to-signup rate"
-          },
-          {
-            "name": "Contextual trial after deck",
-            "hypothesis": "A buyer who has explored the report has a clearer reason to try it with their own data.",
-            "metric": "Deck-engaged signups"
-          },
-          {
-            "name": "First-report onboarding",
-            "hypothesis": "A guided draft report reduces uncertainty about what to do after connecting sources.",
-            "metric": "First report generated and exported"
-          }
-        ]
       }
     ]
   },
@@ -1342,7 +1199,7 @@ export const pages: ReviewPage[] = [
           "The headline differentiates from expensive enterprise attribution products.",
           "Pricing is public and no sales conversation is required to view plans."
         ],
-        "observation": "“Cancel anytime” does not explain the treatment of an annual subscription versus monthly billing. The hero also misses the chance to distinguish conversion attribution from CRM-connected revenue attribution.",
+        "observation": "Publishing prices without a sales conversation makes the product easier to evaluate. The billing promise could be clearer, particularly the meaning of “Cancel anytime” for annual versus monthly subscriptions. Give buyers a short indication of which plan fits their reporting needs and bring the confirmed no-card trial terms into view before they start comparing prices.",
         "barrier": "A buyer needs confidence about commercial commitment and product fit before starting a trial.",
         "changes": [
           "Clarify cancellation, renewal and any annual prepayment terms using confirmed billing policy.",
@@ -1370,7 +1227,7 @@ export const pages: ReviewPage[] = [
           "All three plans offer the same trial; the Pro plan visually stands out.",
           "Property limits and major feature differences are visible."
         ],
-        "observation": "Descriptions emphasise team size, but a small B2B team that needs HubSpot revenue reporting may require Pro. The trial-to-paid transition is not explained beside the buttons.",
+        "observation": "The £89, £149 and £299 monthly plans are easy to compare at first glance. The more important decision, however, is which reporting capabilities a buyer needs, not simply how large their team is. Make GA4-only and HubSpot-connected revenue reporting more explicit, and explain beside each trial button that no immediate payment is required, consistent with the existing FAQ.",
         "barrier": "Prospects may choose a plan that cannot meet their reporting needs or postpone signup to investigate restrictions.",
         "changes": [
           "Position plans around outcomes and make HubSpot-dependent features and property limits explicit.",
@@ -1396,7 +1253,7 @@ export const pages: ReviewPage[] = [
           "The toggle enables self-service comparison of pricing cadence.",
           "Annual pricing is displayed with a savings message."
         ],
-        "observation": "The annual view displays monthly-equivalent prices (£71, £119 and £239 in GBP). Buyers need the actual annual amount charged, billing terms and renewal conditions, not only an equivalent rate.",
+        "observation": "The annual toggle makes it easy to see monthly-equivalent prices and potential savings. A buyer evaluating an annual commitment also needs to know the full amount that would be charged, when payment is due and how renewal and cancellation work. Display verified annual totals alongside the equivalents while making clear that starting a free trial is not the same as selecting a paid subscription.",
         "barrier": "Uncertainty around affordability and cancellation can cause a buyer to defer trial even though no payment is required at signup.",
         "changes": [
           "Display the verified annual total payable alongside the monthly equivalent, using actual checkout prices and rounding.",
@@ -1422,7 +1279,7 @@ export const pages: ReviewPage[] = [
           "The comparison table helps technical buyers check features before choosing a plan.",
           "It makes differences in property limits and reporting capabilities visible."
         ],
-        "observation": "A long feature checklist requires buyers to translate a product term into a purchase decision. The page has no clearly visible trial action at the end of the comparison.",
+        "observation": "The detailed table is helpful once buyers are narrowing down a plan, but a long list of features makes it harder to understand the practical differences. Organise the comparison around reporting outcomes and prerequisites. Once someone has worked through the table, give them an immediate opportunity to start a trial instead of requiring them to return to the pricing cards.",
         "barrier": "Buyers who finish evaluating the table may have to scroll back to the cards to start a trial.",
         "changes": [
           "Group features around conversion reporting, CRM revenue, buyer intent, board reporting and agency use.",
@@ -1448,7 +1305,7 @@ export const pages: ReviewPage[] = [
           "The expanded FAQ explicitly explains no card, access to all features for 14 days and opt-in payment after the trial.",
           "Questions cover Starter versus Pro, annual commitment and HubSpot deal matching."
         ],
-        "observation": "The most reassuring trial language is buried near the bottom; no clear final trial action follows the FAQs. Data retention after expiry is not explained in the captured answer.",
+        "observation": "The FAQ contains some of the strongest reassurance on the page: all features are available for 14 days, no card is required and a paid subscription is opt-in. That information should appear beside the pricing cards, not only in a late-stage answer. A final trial action after the FAQs would also let buyers act immediately once their remaining questions have been resolved.",
         "barrier": "A buyer who finally resolves payment and plan questions should be able to sign up without returning to the top.",
         "changes": [
           "Repeat the confirmed trial expiry and opt-in payment explanation next to the plan cards.",
@@ -1459,54 +1316,6 @@ export const pages: ReviewPage[] = [
         "metric": "FAQ viewers → completed signup; paid conversion",
         "test": "Track FAQ opens and final CTA through signup; measure changes in billing and trial-expiry questions.",
         "example": "Start your free trial. No card required, and no automatic paid subscription."
-      },
-      {
-        "id": "pricing-section-6",
-        "title": "Overall recommendations & experiments",
-        "priority": "High",
-        "phase": 3,
-        "evidence": {
-          "image": "cro-pricing-2",
-          "label": "Pricing · existing page evidence for cross-section review",
-          "alt": "Actual AttributeIQ Pricing page preview",
-          "date": "21 December 2026"
-        },
-        "strengths": [
-          "Prices are public; all plans offer a self-service trial.",
-          "The FAQ contains strong payment reassurance."
-        ],
-        "observation": "The pricing page should make the correct plan obvious, explain billing without ambiguity and provide a clear route into signup after each evaluation step.",
-        "barrier": "Buyers should be able to move from understanding the feature to seeing its value on their own data, without unexpected setup or pricing requirements.",
-        "changes": [
-          "Prioritise plan differentiation by reporting needs and transparent annual billing before changing visual styling.",
-          "Consider a lightweight plan recommendation based on GA4, HubSpot and number of properties—not a mandatory questionnaire.",
-          "Repeat confirmed no-card terms near trial buttons and add a final action after the FAQs."
-        ],
-        "owner": "Growth, product marketing & product",
-        "metric": "Completed signups per landing-page visitor; activated trials; paid conversion",
-        "test": "Instrument the current funnel first. Run changes sequentially or use comparable source cohorts when volumes are too low for an A/B test. Review activation and paid conversion as guardrails; do not infer incremental uplift from CTA clicks alone.",
-        "experiments": [
-          {
-            "name": "Outcome-led plan descriptions",
-            "hypothesis": "Buyers can identify the correct reporting tier without translating feature names.",
-            "metric": "Completed signup and plan-fit activation"
-          },
-          {
-            "name": "Trial terms beside cards",
-            "hypothesis": "No-card and opt-in payment reassurance reduces commitment concerns.",
-            "metric": "Plan-card-to-signup rate"
-          },
-          {
-            "name": "Annual total and renewal clarity",
-            "hypothesis": "Showing the actual payable amount reduces uncertainty around annual subscriptions.",
-            "metric": "Annual-toggle-to-signup and checkout completion"
-          },
-          {
-            "name": "Trial CTA after comparison and FAQs",
-            "hypothesis": "Buyers who have completed evaluation can act immediately.",
-            "metric": "Comparison/FAQ-engaged signups"
-          }
-        ]
       }
     ]
   }
