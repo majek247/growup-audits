@@ -72,10 +72,7 @@ export default function ConversionAudit() {
                   </button>
                 ))}
               </div>
-              <div className="gca-sidebar-foot">
-                <strong>Review scope</strong>
-                <p>Desktop page observations and the public signup entry. No account was created; conversion impact requires first-party analytics.</p>
-              </div>
+              
             </aside>
             <div className="gca-detail" ref={detail}>
               <header className="gca-page-header">
@@ -155,13 +152,66 @@ export default function ConversionAudit() {
                 <div className="gca-recommendations">
                   <h5>Recommended changes</h5>
                   <ul>{finding.changes.map(change => <li key={change}>{change}</li>)}</ul>
-                  {finding.example && (
+                  
+                  {finding.id === "pricing-section-3" && (
+                    <div className="gca-annual-preview">
+                      <h5>Suggested pricing presentation</h5>
+
+                      <div className="gca-annual-grid">
+                        {[
+                          {
+                            name: "Starter",
+                            monthly: 89,
+                            discounted: 71
+                          },
+                          {
+                            name: "Pro",
+                            monthly: 149,
+                            discounted: 119
+                          },
+                          {
+                            name: "Agency",
+                            monthly: 299,
+                            discounted: 239
+                          }
+                        ].map(plan => (
+                          <div
+                            className="gca-annual-card"
+                            key={plan.name}
+                          >
+                            <h6>{plan.name}</h6>
+
+                            <div className="gca-annual-price">
+                              <del>£{plan.monthly}</del>
+                              <strong>£{plan.discounted}</strong>
+                              <span>/mo</span>
+                            </div>
+
+                            <p className="gca-annual-total">
+                              £{(plan.discounted * 12).toLocaleString("en-GB")} billed annually
+                            </p>
+
+                            <span className="gca-annual-saving">
+                              Save £{((plan.monthly - plan.discounted) * 12).toLocaleString("en-GB")}/year
+                            </span>
+                          </div>
+                        ))}
+                      </div>
+
+                      <p className="gca-annual-note">
+                        Illustrative pricing presentation. Confirm annual
+                        totals against checkout prices before implementation.
+                      </p>
+                    </div>
+                  )}
+
+{finding.id !== "pricing-section-3" && finding.example && (
   <div className="gca-example">
     <span>
-      {["home-faq", "mta-section-7"].includes(finding.id) ? "Suggested questions" : "Suggested copy"}
+      {["home-faq", "mta-section-7", "intent-section-7", "journey-section-7", "board-section-7", "pricing-section-5"].includes(finding.id) ? (finding.id === "pricing-section-5" ? "Suggested additional questions" : "Suggested questions") : finding.id === "pricing-section-2" ? "Suggested plan descriptions" : "Suggested copy"}
     </span>
 
-    {["home-faq", "mta-section-7"].includes(finding.id) ? (
+    {["home-faq", "mta-section-7", "intent-section-7", "journey-section-7", "board-section-7", "pricing-section-5"].includes(finding.id) ? (
       <ul className="gca-suggested-questions">
         {finding.example.split(/\n+/).filter(Boolean).map(question => (
           <li key={question}>{question}</li>
@@ -207,7 +257,8 @@ export default function ConversionAudit() {
             </div>
           </div>
         
-        <p className="gca-footnote">Recommendations are based on website observations. Conversion impact requires validation against actual signup data.</p>
+  
+ 
       </div>
     </section>
   );
