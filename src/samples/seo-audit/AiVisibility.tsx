@@ -1,9 +1,7 @@
-import { useMemo, useRef, useState, type KeyboardEvent } from 'react';
+import { useMemo, useRef, useState, type KeyboardEvent, type ReactNode } from 'react';
 import ExcelJS from 'exceljs';
-import { PREVIOUS_PRIORITY_RESEARCH } from './KeywordAuditData';
-import './AiVisibility.css';
 import './KeywordPriorities.css';
-import './AiVisibilityAudit.css';
+import './AiVisibilityThreeTabs.css';
 
 /* ------------------------------------------------------------------ */
 /* Types                                                               */
@@ -13,10 +11,12 @@ type PlatformKey = 'chatgpt' | 'gemini' | 'perplexity' | 'aio';
 type Status = 'recommended' | 'listed' | 'passing' | 'absent';
 type Priority = 'High' | 'Medium' | 'Low';
 type Stage =
-  | 'Vendor shortlist'
-  | 'Switching'
-  | 'Pricing'
-  | 'Feature fit';
+  | 'Software discovery'
+  | 'Pricing & affordability'
+  | 'Competitor alternatives'
+  | 'Integrations'
+  | 'Feature fit'
+  | 'Brand validation';
 type MoveType =
   | 'Backlinks'
   | 'Digital PR'
@@ -52,7 +52,7 @@ type Prompt = {
   keywords: string[];
   prompt: string;
   // Order matches PLATFORMS: ChatGPT, Gemini, Perplexity, AI Overviews
-  results: [Result, Result, Result, Result];
+  results: Result[];
   priority: Priority;
   why: string;
   fix: Fix[];
@@ -118,10 +118,12 @@ function PlatformLogo({
 
 
 const STAGES: Stage[] = [
-  'Vendor shortlist',
-  'Switching',
-  'Pricing',
-  'Feature fit',
+  "Software discovery",
+  "Pricing & affordability",
+  "Competitor alternatives",
+  "Integrations",
+  "Feature fit",
+  "Brand validation"
 ];
 
 const STATUS_LABEL: Record<Status, string> = {
@@ -140,1850 +142,649 @@ const STATUS_LABEL: Record<Status, string> = {
 /* drawing any conclusion.                                              */
 /* ------------------------------------------------------------------ */
 
-const RAW: (Omit<Prompt, "id" | "keywords"> & { keyword: string })[] = [
+/* Buyer prompt library — awaiting live research */
+
+const BASE = 'https://attribute-iq.com';
+
+const PROMPTS: Prompt[] = [
   {
-    "keyword": "cometly alternatives",
-    "stage": "Switching",
+    "id": "P01",
+    "stage": "Software discovery",
+    "buyer": "CMO / VP Marketing",
+    "keywords": [
+      "marketing attribution software for B2B SaaS"
+    ],
+    "prompt": "I’m looking for marketing attribution software for a B2B SaaS company. Which platforms would you recommend and why?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Strengthen product positioning, supported attribution models, reporting capabilities, implementation requirements and verified customer evidence. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "Multi-touch attribution software page",
+        "text": "Strengthen product positioning, supported attribution models, reporting capabilities, implementation requirements and verified customer evidence.",
+        "ref": "https://attribute-iq.com/features/multi-touch-attribution-software"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P02",
+    "stage": "Software discovery",
     "buyer": "Head of Demand Generation",
-    "prompt": "What are the best Cometly alternatives for B2B SaaS teams that need to connect paid and organic marketing to qualified pipeline, not just conversions?",
-    "why": "This is the first priority because it has 13,515 measured search impressions and zero clicks in the supplied Search Console period. A buyer asking an AI tool wants a credible shortlist and evidence of pipeline attribution, so an undifferentiated alternatives list is unlikely to help them decide.",
-    "priority": "High",
-    "results": [
-      {
-        "s": "listed",
-        "gap": "Demonstrate how marketing interactions are joined to opportunities and revenue.",
-        "also": [
-          "HockeyStack",
-          "Dreamdata",
-          "Ruler Analytics"
-        ],
-        "pos": [
-          3,
-          6
-        ],
-        "said": "AttributeIQ is another option to evaluate if your focus is B2B marketing attribution rather than ecommerce ad performance. Check how it connects marketing touchpoints with qualified opportunities in your CRM."
-      },
-      {
-        "s": "absent",
-        "gap": "Differentiate B2B pipeline measurement from ecommerce conversion tracking.",
-        "also": [
-          "HockeyStack",
-          "Triple Whale",
-          "Ruler Analytics"
-        ]
-      },
-      {
-        "s": "recommended",
-        "gap": "Substantiate the product fit with a dated comparison and documented workflow.",
-        "also": [
-          "Dreamdata",
-          "HockeyStack",
-          "Ruler Analytics"
-        ],
-        "pos": [
-          2,
-          5
-        ],
-        "said": "For a B2B SaaS team looking to connect paid and organic marketing to pipeline, I’d shortlist AttributeIQ alongside Dreamdata and HockeyStack. Confirm that it supports your CRM and the attribution models you need before making a decision.",
-        "cited": "__TARGET__"
-      },
-      {
-        "s": "absent",
-        "gap": "Check whether the comparison page is discoverable and answers the criteria independently.",
-        "also": [
-          "HockeyStack",
-          "Ruler Analytics"
-        ]
-      }
+    "keywords": [
+      "multi-touch attribution tools"
     ],
+    "prompt": "What are the best multi-touch attribution tools for understanding how marketing contributes to pipeline and revenue?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Strengthen product positioning, supported attribution models, reporting capabilities, implementation requirements and verified customer evidence. Validate against captured AI responses before implementation.",
     "fix": [
       {
         "action": "Improve",
-        "title": "Cometly alternatives comparison",
-        "text": "Place a concise buyer-fit answer above the fold. Compare CRM connectivity, touchpoint capture, reporting scope, setup requirements and pricing transparency using dated primary sources.",
-        "ref": "__TARGET__"
-      },
-      {
-        "action": "Create",
-        "title": "A verified CRM-to-pipeline walkthrough",
-        "text": "Show one end-to-end example linking an ad click and organic visit to a qualified opportunity, with anonymised data and limitations."
+        "title": "Multi-touch attribution software page",
+        "text": "Strengthen product positioning, supported attribution models, reporting capabilities, implementation requirements and verified customer evidence.",
+        "ref": "https://attribute-iq.com/features/multi-touch-attribution-software"
       }
     ],
-    "moves": [
-      {
-        "type": "Reviews",
-        "title": "Independent vendor evaluation",
-        "text": "Ask relevant software reviewers to assess AttributeIQ using the same evaluation criteria as other tools. Invite authentic customer feedback; never condition it on positive reviews."
-      },
-      {
-        "type": "Expert content",
-        "title": "Comparison methodology",
-        "text": "Offer a reusable B2B attribution evaluation checklist to demand generation communities and editors."
-      }
-    ]
+    "moves": []
   },
   {
-    "keyword": "ruler analytics alternatives",
-    "stage": "Switching",
-    "buyer": "Marketing Operations Lead",
-    "prompt": "Which Ruler Analytics alternatives work well for B2B teams using a CRM to track individual leads, touchpoints and closed-won revenue?",
-    "why": "The search already averaged position 3.58 with 908 impressions and no clicks. The priority is to answer the lead-to-revenue workflow clearly and distinguish which buyer requirements AttributeIQ can genuinely meet.",
+    "id": "P03",
+    "stage": "Software discovery",
+    "buyer": "Head of Content",
+    "keywords": [
+      "content attribution software"
+    ],
+    "prompt": "What content attribution software would you recommend for a B2B marketing team looking to measure the revenue contribution of its content?",
+    "results": [],
     "priority": "High",
-    "results": [
-      {
-        "s": "absent",
-        "gap": "Show how attributed leads become qualified opportunities rather than stopping at form fills.",
-        "also": [
-          "Dreamdata",
-          "HockeyStack",
-          "WhatConverts"
-        ]
-      },
-      {
-        "s": "listed",
-        "gap": "State supported integrations and any limitations.",
-        "also": [
-          "HockeyStack",
-          "Dreamdata",
-          "WhatConverts"
-        ],
-        "pos": [
-          4,
-          5
-        ],
-        "said": "AttributeIQ is worth exploring if your main objective is to understand which marketing channels contribute to B2B pipeline and revenue. Before switching from Ruler Analytics, confirm its CRM integrations and how it handles offline conversions."
-      },
-      {
-        "s": "passing",
-        "gap": "Explain how the product differs for CRM-based revenue tracking.",
-        "also": [
-          "Dreamdata",
-          "HockeyStack"
-        ],
-        "said": "AttributeIQ also publishes a comparison of Ruler Analytics alternatives, which may be useful when building your initial shortlist.",
-        "cited": "__TARGET__"
-      },
-      {
-        "s": "absent",
-        "gap": "Make selection criteria explicit and verify product claims.",
-        "also": [
-          "WhatConverts",
-          "Dreamdata"
-        ]
-      }
-    ],
-    "fix": [
-      {
-        "action": "Improve",
-        "title": "Ruler Analytics alternatives guide",
-        "text": "Add an evidence-based table covering lead identity, CRM matching, attribution models, offline conversion support, implementation effort and buyer fit. Mark unknown capabilities as such.",
-        "ref": "__TARGET__"
-      },
-      {
-        "action": "Create",
-        "title": "Lead-to-closed-won reporting example",
-        "text": "Document a sample lead becoming an opportunity and closed-won deal; clarify what happens when identifiers or tracking consent are missing."
-      }
-    ],
-    "moves": [
-      {
-        "type": "Partners",
-        "title": "CRM implementation partners",
-        "text": "Explore a co-authored integration walkthrough with an eligible CRM specialist, using tested configuration steps."
-      },
-      {
-        "type": "Community",
-        "title": "Marketing operations troubleshooting",
-        "text": "Share a useful checklist for attribution gaps in CRM handoffs through approved practitioner discussions."
-      }
-    ]
-  },
-  {
-    "keyword": "buyer intent software",
-    "stage": "Feature fit",
-    "buyer": "Head of Growth",
-    "prompt": "What buyer intent software should a B2B SaaS team use to identify accounts showing purchase intent and connect those signals to marketing and sales activity?",
-    "why": "The commercial objective is to earn a shortlist position for account-level intent, not simply to be named as an analytics tool. The product page must distinguish observed first-party behaviour from inferred or third-party intent signals.",
-    "priority": "High",
-    "results": [
-      {
-        "s": "absent",
-        "gap": "Show whether the product identifies accounts, individuals or both, and how signals are collected.",
-        "also": [
-          "6sense",
-          "Demandbase",
-          "Factors.ai"
-        ]
-      },
-      {
-        "s": "absent",
-        "gap": "Avoid implying access to third-party signals unless documented.",
-        "also": [
-          "6sense",
-          "Demandbase",
-          "Leadfeeder"
-        ]
-      },
-      {
-        "s": "absent",
-        "gap": "Demonstrate signal freshness, account matching and onward workflow.",
-        "also": [
-          "Factors.ai",
-          "Demandbase"
-        ]
-      },
-      {
-        "s": "absent",
-        "gap": "Explain buyer fit relative to dedicated intent-data platforms.",
-        "also": [
-          "6sense",
-          "Demandbase"
-        ]
-      }
-    ],
-    "fix": [
-      {
-        "action": "Improve",
-        "title": "Buyer intent software product page",
-        "text": "Include an annotated product view, supported signal types, account identification method, CRM actions, privacy considerations and known limitations.",
-        "ref": "__TARGET__"
-      },
-      {
-        "action": "Create",
-        "title": "From intent signal to qualified account",
-        "text": "Show a realistic account prioritisation workflow with examples of both high-intent and low-intent activity; avoid implying intent guarantees a purchase."
-      }
-    ],
-    "moves": [
-      {
-        "type": "Expert content",
-        "title": "Intent signal evaluation framework",
-        "text": "Publish a comparison of first-party and third-party intent signals with a practical evaluation checklist."
-      },
-      {
-        "type": "Community",
-        "title": "Demand generation practitioner workshop",
-        "text": "Offer a workshop on validating intent signals against sales outcomes rather than treating them as qualified leads."
-      }
-    ]
-  },
-  {
-    "keyword": "dreamdata alternatives",
-    "stage": "Switching",
-    "buyer": "VP Marketing",
-    "prompt": "What Dreamdata alternatives should a B2B SaaS marketing team evaluate if it wants reliable revenue attribution, manageable setup and transparent total cost?",
-    "why": "Buyers switching from an established platform need a migration decision, not a cheaper-is-better claim. Demonstrating setup effort, data reconciliation and evidence of reports is more valuable than adding more vendor names.",
-    "priority": "High",
-    "results": [
-      {
-        "s": "listed",
-        "gap": "Add documented onboarding and data-mapping requirements.",
-        "also": [
-          "HockeyStack",
-          "CaliberMind",
-          "Ruler Analytics"
-        ],
-        "pos": [
-          5,
-          6
-        ],
-        "said": "AttributeIQ is another B2B attribution platform to consider, particularly if you are evaluating how marketing contributes to pipeline and revenue. Request a demo to understand its implementation process and reporting capabilities."
-      },
-      {
-        "s": "absent",
-        "gap": "Clarify product scope with verifiable proof.",
-        "also": [
-          "HockeyStack",
-          "CaliberMind"
-        ]
-      },
-      {
-        "s": "listed",
-        "gap": "Distinguish published pricing from quote-based costs.",
-        "also": [
-          "HockeyStack",
-          "Ruler Analytics",
-          "CaliberMind"
-        ],
-        "pos": [
-          3,
-          5
-        ],
-        "said": "For a team comparing Dreamdata with other attribution platforms, AttributeIQ is worth including in the evaluation. Ask for a detailed breakdown of onboarding, integrations and ongoing costs, rather than comparing subscription prices alone.",
-        "cited": "__TARGET__"
-      },
-      {
-        "s": "absent",
-        "gap": "Add transparent comparison methodology and last-updated dates.",
-        "also": [
-          "HockeyStack",
-          "Ruler Analytics"
-        ]
-      }
-    ],
-    "fix": [
-      {
-        "action": "Improve",
-        "title": "Dreamdata alternatives guide",
-        "text": "Compare data sources, attribution models, integrations, implementation assumptions and quote-based pricing where public prices are unavailable.",
-        "ref": "__TARGET__"
-      },
-      {
-        "action": "Create",
-        "title": "Migration readiness checklist",
-        "text": "Cover historical data retention, event naming, CRM field mapping, tracking continuity and reconciliation of reports before cutover."
-      }
-    ],
-    "moves": [
-      {
-        "type": "Digital PR",
-        "title": "Migration case study",
-        "text": "With customer consent, document a real attribution implementation or migration and its verified outcomes, including what did not transfer."
-      },
-      {
-        "type": "Reviews",
-        "title": "Authentic onboarding feedback",
-        "text": "Invite existing customers to describe actual setup requirements and reporting workflows in independent reviews."
-      }
-    ]
-  },
-  {
-    "keyword": "hockeystack alternatives",
-    "stage": "Switching",
-    "buyer": "VP Growth",
-    "prompt": "Which HockeyStack alternatives are worth evaluating for B2B SaaS revenue attribution and marketing reporting, especially if a team wants to understand its implementation effort?",
-    "why": "A buyer assessing HockeyStack alternatives often compares reporting scope, integrations and implementation effort. AttributeIQ needs to prove the use cases it supports instead of relying on broad assertions of feature parity.",
-    "priority": "High",
-    "results": [
-      {
-        "s": "absent",
-        "gap": "Document which marketing and revenue reporting use cases the product supports.",
-        "also": [
-          "Dreamdata",
-          "CaliberMind",
-          "Factors.ai"
-        ]
-      },
-      {
-        "s": "passing",
-        "gap": "Separate native features from integrations or planned capabilities.",
-        "also": [
-          "Dreamdata",
-          "CaliberMind"
-        ],
-        "said": "You could also explore AttributeIQ if your primary requirement is B2B marketing attribution, although I’d check its reporting features against your specific requirements."
-      },
-      {
-        "s": "listed",
-        "gap": "Show actual prerequisites and steps rather than an unsupported implementation time.",
-        "also": [
-          "Dreamdata",
-          "Factors.ai",
-          "Ruler Analytics"
-        ],
-        "pos": [
-          4,
-          6
-        ],
-        "said": "AttributeIQ is a potential alternative to HockeyStack for B2B marketing teams focused on revenue attribution. Compare the available data sources, CRM integrations and reporting workflows, and ask to see an actual implementation before deciding.",
-        "cited": "__TARGET__"
-      },
-      {
-        "s": "absent",
-        "gap": "Clarify product differentiation in concise, independently checkable text.",
-        "also": [
-          "Dreamdata",
-          "CaliberMind"
-        ]
-      }
-    ],
-    "fix": [
-      {
-        "action": "Improve",
-        "title": "HockeyStack alternatives guide",
-        "text": "Use one primary guide for plural and singular variants. Compare supported workflows, event capture, data sources and reporting capabilities with primary evidence.",
-        "ref": "__TARGET__"
-      },
-      {
-        "action": "Create",
-        "title": "Implementation scope and readiness guide",
-        "text": "Show the steps, role ownership and prerequisites for a representative integration; publish timing only when backed by a real implementation."
-      }
-    ],
-    "moves": [
-      {
-        "type": "Expert content",
-        "title": "Revenue reporting evaluation checklist",
-        "text": "Contribute the practical checklist to RevOps or marketing operations publications."
-      },
-      {
-        "type": "Reviews",
-        "title": "Workflow-specific buyer evidence",
-        "text": "Request authentic reviews discussing data integrations, deployment and reporting usability."
-      }
-    ]
-  },
-  {
-    "keyword": "marketing attribution platform",
-    "stage": "Vendor shortlist",
-    "buyer": "CMO",
-    "prompt": "Which marketing attribution platforms help B2B marketing leaders understand which channels contribute to pipeline and revenue, rather than relying on last-click reports?",
-    "why": "This is a core category opportunity. AI answers should be able to explain what AttributeIQ does, which teams it fits, how it calculates attribution and what its outputs mean. Category clarity matters more than publishing another glossary article.",
-    "priority": "High",
-    "results": [
-      {
-        "s": "listed",
-        "gap": "Define supported models and reporting outputs.",
-        "also": [
-          "Dreamdata",
-          "HockeyStack",
-          "CaliberMind"
-        ],
-        "pos": [
-          5,
-          7
-        ],
-        "said": "AttributeIQ is another platform to evaluate if your team wants to understand marketing’s contribution to B2B pipeline and revenue. Look closely at its supported attribution models and how it connects to your CRM."
-      },
-      {
-        "s": "absent",
-        "gap": "Clarify product category and applicable buyer requirements.",
-        "also": [
-          "Dreamdata",
-          "HockeyStack",
-          "Adobe Marketo Measure"
-        ]
-      },
-      {
-        "s": "passing",
-        "gap": "Add a worked example connecting channel touches to pipeline.",
-        "also": [
-          "Dreamdata",
-          "Ruler Analytics"
-        ],
-        "said": "AttributeIQ describes a multi-touch attribution offering for marketing teams. Check the product documentation to determine whether it supports the channel and revenue reporting you need.",
-        "cited": "__TARGET__"
-      },
-      {
-        "s": "absent",
-        "gap": "Improve discoverability and independent category coverage.",
-        "also": [
-          "HockeyStack",
-          "Dreamdata"
-        ]
-      }
-    ],
-    "fix": [
-      {
-        "action": "Improve",
-        "title": "Multi-touch attribution product page",
-        "text": "Give a direct description of product fit, supported models, data sources, integration requirements and what reports can and cannot establish.",
-        "ref": "__TARGET__"
-      },
-      {
-        "action": "Create",
-        "title": "Sample pipeline attribution report",
-        "text": "Provide a reproducible example showing touchpoints, credit allocation and CRM outcomes, including assumptions and non-causal interpretation."
-      }
-    ],
-    "moves": [
-      {
-        "type": "Reviews",
-        "title": "Consistent software profiles",
-        "text": "Audit existing legitimate category profiles and make product descriptions consistent with verified capabilities."
-      },
-      {
-        "type": "Digital PR",
-        "title": "Original attribution model comparison",
-        "text": "Publish an anonymised analysis of how model choice changes reported channel contribution, with methodology and caveats."
-      }
-    ]
-  },
-  {
-    "keyword": "hockeystack pricing",
-    "stage": "Pricing",
-    "buyer": "CMO / Finance",
-    "prompt": "How much does HockeyStack cost, what affects its total cost, and what alternatives should a B2B SaaS team evaluate if pricing transparency matters?",
-    "why": "Pricing questions need a dated answer, not invented competitor costs. The priority is to explain verified public information, quote requirements, total cost drivers and how AttributeIQ’s own price can be confirmed.",
-    "priority": "High",
-    "results": [
-      {
-        "s": "absent",
-        "gap": "Add a pricing evidence table and mark unverifiable information clearly.",
-        "also": [
-          "HockeyStack",
-          "Dreamdata"
-        ]
-      },
-      {
-        "s": "absent",
-        "gap": "Make distinction between public prices and customised quotes.",
-        "also": [
-          "HockeyStack"
-        ]
-      },
-      {
-        "s": "passing",
-        "gap": "Reference current vendor evidence and explain uncertainty.",
-        "also": [
-          "HockeyStack",
-          "Dreamdata"
-        ],
-        "said": "AttributeIQ has published a breakdown of HockeyStack pricing that may help with your initial research. Confirm any quoted figures directly with HockeyStack, as your final cost may depend on the agreed scope.",
-        "cited": "__TARGET__"
-      },
-      {
-        "s": "absent",
-        "gap": "Provide a concise source-backed answer rather than unsupported price ranges.",
-        "also": [
-          "HockeyStack"
-        ]
-      }
-    ],
-    "fix": [
-      {
-        "action": "Improve",
-        "title": "HockeyStack pricing breakdown",
-        "text": "Date every price claim, link to primary evidence and label quote-only or unconfirmed information. Explain contract scope, onboarding and data-volume assumptions without assigning invented charges.",
-        "ref": "__TARGET__"
-      },
-      {
-        "action": "Create",
-        "title": "Attribution software cost checklist",
-        "text": "Show procurement questions covering setup, integrations, seats, data limits, support and renewal. Link to AttributeIQ’s verified pricing or contact route."
-      }
-    ],
-    "moves": [
-      {
-        "type": "Expert content",
-        "title": "Procurement resource",
-        "text": "Share the neutral cost checklist with finance and marketing operations practitioners."
-      },
-      {
-        "type": "Reviews",
-        "title": "Accurate pricing profiles",
-        "text": "Ensure any independent product listing states current public pricing accurately, or explains how to request a quote."
-      }
-    ]
-  },
-  {
-    "keyword": "bizible pricing",
-    "stage": "Pricing",
-    "buyer": "Marketing Operations / Finance",
-    "prompt": "What does Adobe Marketo Measure (formerly Bizible) cost, what should a B2B buyer budget for implementation, and which alternatives are worth considering?",
-    "why": "This keyword averaged position 9.54 with 287 impressions and no clicks. Distinguish the former Bizible name from current Adobe Marketo Measure and never equate an app marketplace listing label with the total price of a subscription.",
-    "priority": "High",
-    "results": [
-      {
-        "s": "absent",
-        "gap": "Explain current branding and verified pricing sources.",
-        "also": [
-          "Adobe Marketo Measure",
-          "Dreamdata"
-        ]
-      },
-      {
-        "s": "passing",
-        "gap": "Provide documented product costs and integration assumptions.",
-        "also": [
-          "Adobe Marketo Measure",
-          "HockeyStack"
-        ],
-        "said": "If you’re considering alternatives to Adobe Marketo Measure, you could also look at AttributeIQ, Dreamdata and HockeyStack. Ask each vendor for a comparable quote based on the same requirements."
-      },
-      {
-        "s": "passing",
-        "gap": "Clearly label unavailable quote information and cite Adobe materials.",
-        "also": [
-          "Adobe Marketo Measure",
-          "Dreamdata"
-        ],
-        "said": "AttributeIQ has a guide to Bizible pricing that can be used as a starting point, but verify current Marketo Measure pricing directly with Adobe before budgeting.",
-        "cited": "__TARGET__"
-      },
-      {
-        "s": "absent",
-        "gap": "Make legacy and current brand terminology consistent.",
-        "also": [
-          "Adobe Marketo Measure"
-        ]
-      }
-    ],
-    "fix": [
-      {
-        "action": "Improve",
-        "title": "Bizible / Marketo Measure pricing guide",
-        "text": "Open with the current product name and dated pricing availability. Link to Adobe sources, distinguish licence costs from implementation and identify which information needs a quote.",
-        "ref": "__TARGET__"
-      },
-      {
-        "action": "Create",
-        "title": "Enterprise attribution evaluation checklist",
-        "text": "Provide a neutral framework for CRM compatibility, required expertise, onboarding, reporting scope and data governance."
-      }
-    ],
-    "moves": [
-      {
-        "type": "Expert content",
-        "title": "Enterprise procurement guidance",
-        "text": "Pitch a practical attribution buying checklist to marketing operations communities, without unverified price comparisons."
-      },
-      {
-        "type": "Partners",
-        "title": "CRM ecosystem documentation",
-        "text": "Explore a joint implementation guide only for supported CRM workflows."
-      }
-    ]
-  },
-  {
-    "keyword": "content marketing roi attribution software",
-    "stage": "Feature fit",
-    "buyer": "Head of Content / Demand Gen",
-    "prompt": "What software helps a B2B content marketing team measure how individual articles and commercial pages contribute to qualified leads, opportunities and revenue?",
-    "why": "The existing query has an average position of 2.90 with no clicks. This question tests whether the product can be connected to content performance and meaningful revenue outcomes, rather than just visits or assisted conversions.",
-    "priority": "High",
-    "results": [
-      {
-        "s": "listed",
-        "gap": "Show page-level measurement and the handling of repeat visits.",
-        "also": [
-          "Dreamdata",
-          "HockeyStack",
-          "Ruler Analytics"
-        ],
-        "pos": [
-          3,
-          5
-        ],
-        "said": "AttributeIQ is worth evaluating if you want to connect content performance to marketing pipeline rather than relying only on traffic or engagement metrics. Ask to see how it attributes opportunities to individual content pages."
-      },
-      {
-        "s": "passing",
-        "gap": "Clarify what content influence means and how to interpret it.",
-        "also": [
-          "Dreamdata",
-          "HockeyStack"
-        ],
-        "said": "AttributeIQ may also be relevant for B2B teams exploring content attribution and revenue reporting."
-      },
-      {
-        "s": "recommended",
-        "gap": "Back up the recommendation with a real reporting example and limitations.",
-        "also": [
-          "Dreamdata",
-          "Ruler Analytics"
-        ],
-        "pos": [
-          2,
-          5
-        ],
-        "said": "For a B2B content team, I’d include AttributeIQ in the shortlist if measuring how articles and commercial pages contribute to pipeline is a priority. Request a demonstration of page-level reporting and how the platform handles multiple touchpoints.",
-        "cited": "__TARGET__"
-      },
-      {
-        "s": "listed",
-        "gap": "Strengthen public documentation and independent coverage.",
-        "also": [
-          "Dreamdata",
-          "HockeyStack"
-        ],
-        "pos": [
-          4,
-          5
-        ],
-        "said": "Options for B2B content attribution include Dreamdata, HockeyStack and AttributeIQ. Compare how each platform measures content interactions and connects them with CRM outcomes."
-      }
-    ],
+    "why": "Research priority: Demonstrate page-level content attribution, content ROI reporting and CRM-connected revenue using actual product examples and customer evidence. Validate against captured AI responses before implementation.",
     "fix": [
       {
         "action": "Improve",
         "title": "Content attribution software page",
-        "text": "Add verified screenshots showing individual landing pages, touchpoints, qualified opportunities and influenced revenue; describe attribution windows and double-counting risk.",
-        "ref": "__TARGET__"
-      },
-      {
-        "action": "Create",
-        "title": "Content investment reporting template",
-        "text": "Provide a worked example contrasting high traffic with qualified pipeline contribution, using clearly labelled sample data and measurement assumptions."
+        "text": "Demonstrate page-level content attribution, content ROI reporting and CRM-connected revenue using actual product examples and customer evidence.",
+        "ref": "https://attribute-iq.com/features/content-attribution-software"
       }
     ],
-    "moves": [
-      {
-        "type": "Digital PR",
-        "title": "Content-to-pipeline benchmark",
-        "text": "Publish anonymised findings with permissions, sample size and methodology, separating attribution from causal proof."
-      },
-      {
-        "type": "Expert content",
-        "title": "SEO revenue reporting resource",
-        "text": "Pitch a data-led measurement guide to SEO or content marketing publications."
-      }
-    ]
+    "moves": []
   },
   {
-    "keyword": "b2b marketing attribution software",
-    "stage": "Vendor shortlist",
-    "buyer": "CMO / VP Marketing",
-    "prompt": "What are the best B2B marketing attribution software platforms for a SaaS company that wants to connect organic search, paid campaigns and CRM pipeline to revenue?",
-    "why": "This broad category should establish AttributeIQ’s fit beside established vendors. A useful answer needs specific selection criteria, independent evidence, a clear product definition and honest limits, not an unsubstantiated claim to be the best.",
+    "id": "P04",
+    "stage": "Software discovery",
+    "buyer": "Head of SEO",
+    "keywords": [
+      "SEO attribution tools"
+    ],
+    "prompt": "What are the best SEO attribution tools for connecting organic search performance to qualified pipeline and revenue?",
+    "results": [],
     "priority": "High",
-    "results": [
+    "why": "Research priority: Verify that no dedicated page already exists. Explain how organic search traffic, individual landing pages and customer journeys can be connected to pipeline and revenue. Validate against captured AI responses before implementation.",
+    "fix": [
       {
-        "s": "absent",
-        "gap": "Establish relevant third-party category coverage and clear product positioning.",
-        "also": [
-          "Dreamdata",
-          "HockeyStack",
-          "CaliberMind"
-        ]
-      },
-      {
-        "s": "absent",
-        "gap": "Make supported CRM and channel workflows explicit.",
-        "also": [
-          "Dreamdata",
-          "Adobe Marketo Measure",
-          "HockeyStack"
-        ]
-      },
-      {
-        "s": "absent",
-        "gap": "Earn independent assessments and provide primary product evidence.",
-        "also": [
-          "Dreamdata",
-          "HockeyStack",
-          "Ruler Analytics"
-        ]
-      },
-      {
-        "s": "absent",
-        "gap": "Improve the category guide’s buyer-fit criteria and supporting sources.",
-        "also": [
-          "Dreamdata",
-          "HockeyStack",
-          "CaliberMind"
-        ]
+        "action": "Create",
+        "title": "SEO attribution software landing page",
+        "text": "Verify that no dedicated page already exists. Explain how organic search traffic, individual landing pages and customer journeys can be connected to pipeline and revenue.",
+        "ref": "https://attribute-iq.com/features/seo-attribution-software"
       }
     ],
+    "moves": []
+  },
+  {
+    "id": "P05",
+    "stage": "Software discovery",
+    "buyer": "Head of Content",
+    "keywords": [
+      "content marketing ROI tools"
+    ],
+    "prompt": "What tools would you recommend for measuring content marketing ROI beyond traffic and engagement metrics?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Demonstrate page-level content attribution, content ROI reporting and CRM-connected revenue using actual product examples and customer evidence. Validate against captured AI responses before implementation.",
     "fix": [
       {
         "action": "Improve",
-        "title": "Best B2B marketing attribution software guide",
-        "text": "Use consistent vendor selection criteria: supported data sources, attribution model, CRM reporting, deployment, buyer fit and pricing availability. Disclose AttributeIQ’s authorship and avoid unverifiable rankings.",
-        "ref": "__TARGET__"
-      },
-      {
-        "action": "Create",
-        "title": "B2B attribution evaluation kit",
-        "text": "Provide a downloadable shortlist scorecard and an example data-validation exercise for buyers conducting demos."
+        "title": "Content attribution software page",
+        "text": "Demonstrate page-level content attribution, content ROI reporting and CRM-connected revenue using actual product examples and customer evidence.",
+        "ref": "https://attribute-iq.com/features/content-attribution-software"
       }
     ],
-    "moves": [
+    "moves": []
+  },
+  {
+    "id": "P06",
+    "stage": "Pricing & affordability",
+    "buyer": "CMO / Finance",
+    "keywords": [
+      "affordable B2B attribution software"
+    ],
+    "prompt": "What are the most affordable marketing attribution platforms for B2B companies? Compare their current pricing and features.",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Clarify monthly and annual pricing, plan-level features, HubSpot requirements, free trial access and subscription commitments. Validate against captured AI responses before implementation.",
+    "fix": [
       {
-        "type": "Reviews",
-        "title": "Independent category assessments",
-        "text": "Prioritise suitable G2 or TrustRadius category coverage, with authentic customer reviews and factual product information."
-      },
-      {
-        "type": "Digital PR",
-        "title": "Practitioner-backed category research",
-        "text": "Partner with a credible marketing or RevOps practitioner to develop a methodologically transparent buyer guide."
+        "action": "Improve",
+        "title": "Pricing page",
+        "text": "Clarify monthly and annual pricing, plan-level features, HubSpot requirements, free trial access and subscription commitments.",
+        "ref": "https://attribute-iq.com/pricing"
       }
-    ]
+    ],
+    "moves": []
+  },
+  {
+    "id": "P07",
+    "stage": "Pricing & affordability",
+    "buyer": "Head of Marketing",
+    "keywords": [
+      "attribution software for small B2B teams"
+    ],
+    "prompt": "We’re a small B2B marketing team without a large software budget. Which marketing attribution platforms would you recommend?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Clarify monthly and annual pricing, plan-level features, HubSpot requirements, free trial access and subscription commitments. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "Pricing page",
+        "text": "Clarify monthly and annual pricing, plan-level features, HubSpot requirements, free trial access and subscription commitments.",
+        "ref": "https://attribute-iq.com/pricing"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P08",
+    "stage": "Pricing & affordability",
+    "buyer": "Marketing Manager",
+    "keywords": [
+      "multi-touch attribution free trial"
+    ],
+    "prompt": "Which multi-touch attribution tools currently offer a free trial without requiring a credit card?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Clarify monthly and annual pricing, plan-level features, HubSpot requirements, free trial access and subscription commitments. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "Pricing page",
+        "text": "Clarify monthly and annual pricing, plan-level features, HubSpot requirements, free trial access and subscription commitments.",
+        "ref": "https://attribute-iq.com/pricing"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P09",
+    "stage": "Competitor alternatives",
+    "buyer": "VP Marketing",
+    "keywords": [
+      "affordable Dreamdata alternatives"
+    ],
+    "prompt": "We’re considering Dreamdata but want to explore more affordable options. What alternatives should we evaluate?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Compare verified pricing, implementation requirements, supported integrations and relevant attribution capabilities. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "Dreamdata alternatives article",
+        "text": "Compare verified pricing, implementation requirements, supported integrations and relevant attribution capabilities.",
+        "ref": "https://attribute-iq.com/blog/affordable-dreamdata-alternatives"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P10",
+    "stage": "Competitor alternatives",
+    "buyer": "Head of Growth",
+    "keywords": [
+      "HockeyStack alternatives"
+    ],
+    "prompt": "What are the best alternatives to HockeyStack for a B2B SaaS company looking for marketing and revenue attribution?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Provide a current comparison covering attribution functionality, content performance, integration requirements and subscription costs. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "HockeyStack alternatives article",
+        "text": "Provide a current comparison covering attribution functionality, content performance, integration requirements and subscription costs.",
+        "ref": "https://attribute-iq.com/blog/affordable-hockeystack-alternatives"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P11",
+    "stage": "Competitor alternatives",
+    "buyer": "Head of SEO / Content",
+    "keywords": [
+      "Factors.ai alternatives"
+    ],
+    "prompt": "What are the best alternatives to Factors.ai for a B2B marketing team focused on content performance and SEO attribution?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Check whether a dedicated comparison already exists. Compare relevant content attribution, SEO measurement and buyer intent capabilities using current verified information. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Create",
+        "title": "Factors.ai alternatives article",
+        "text": "Check whether a dedicated comparison already exists. Compare relevant content attribution, SEO measurement and buyer intent capabilities using current verified information.",
+        "ref": "https://attribute-iq.com/blog/factors-ai-alternatives"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P12",
+    "stage": "Integrations",
+    "buyer": "Marketing Operations Lead",
+    "keywords": [
+      "HubSpot attribution software"
+    ],
+    "prompt": "We use HubSpot as our CRM. Which marketing attribution platforms integrate with it and help us understand marketing’s contribution to revenue?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Explain how website activity is matched to HubSpot contacts, opportunities and revenue. Document supported functionality, limitations, setup requirements and eligible plans. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "HubSpot integration page",
+        "text": "Explain how website activity is matched to HubSpot contacts, opportunities and revenue. Document supported functionality, limitations, setup requirements and eligible plans.",
+        "ref": "https://attribute-iq.com/integrations/hubspot"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P13",
+    "stage": "Integrations",
+    "buyer": "Marketing Operations Lead",
+    "keywords": [
+      "GA4 and HubSpot attribution"
+    ],
+    "prompt": "Our marketing team uses GA4 and HubSpot. Which attribution tools can connect both platforms to provide a view of customer journeys and revenue?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Explain how website activity is matched to HubSpot contacts, opportunities and revenue. Document supported functionality, limitations, setup requirements and eligible plans. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "HubSpot integration page",
+        "text": "Explain how website activity is matched to HubSpot contacts, opportunities and revenue. Document supported functionality, limitations, setup requirements and eligible plans.",
+        "ref": "https://attribute-iq.com/integrations/hubspot"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P14",
+    "stage": "Feature fit",
+    "buyer": "CMO",
+    "keywords": [
+      "marketing reporting tools for CMOs"
+    ],
+    "prompt": "What are the best marketing reporting tools for CMOs who need to present marketing performance to their leadership team?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Provide a sample PowerPoint report, explain available metrics and show how customers connect their accounts and generate presentations. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "Board Reporting product page",
+        "text": "Provide a sample PowerPoint report, explain available metrics and show how customers connect their accounts and generate presentations.",
+        "ref": "https://attribute-iq.com/features/board-ready-reporting"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P15",
+    "stage": "Feature fit",
+    "buyer": "VP Marketing",
+    "keywords": [
+      "marketing pipeline and revenue reporting"
+    ],
+    "prompt": "Which software would you recommend for reporting marketing-generated pipeline and closed-won revenue?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Provide a sample PowerPoint report, explain available metrics and show how customers connect their accounts and generate presentations. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "Board Reporting product page",
+        "text": "Provide a sample PowerPoint report, explain available metrics and show how customers connect their accounts and generate presentations.",
+        "ref": "https://attribute-iq.com/features/board-ready-reporting"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P16",
+    "stage": "Feature fit",
+    "buyer": "Head of Demand Generation",
+    "keywords": [
+      "customer journey attribution tools"
+    ],
+    "prompt": "What are the best customer journey attribution tools for understanding the interactions buyers have before converting?",
+    "results": [],
+    "priority": "Medium",
+    "why": "Research priority: Demonstrate individual customer journeys, recurring conversion patterns, historical data availability and CRM matching requirements. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "Journey Explorer product page",
+        "text": "Demonstrate individual customer journeys, recurring conversion patterns, historical data availability and CRM matching requirements.",
+        "ref": "https://attribute-iq.com/features/journey-explorer"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P17",
+    "stage": "Feature fit",
+    "buyer": "Head of Growth / Sales Operations",
+    "keywords": [
+      "buyer intent tools for HubSpot"
+    ],
+    "prompt": "We use HubSpot and want to know when existing prospects return to our website. Which buyer intent tools should we consider?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Explain first-party website tracking, HubSpot contact identification, supported alert rules and Slack notifications. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "Buyer Intent Tracking product page",
+        "text": "Explain first-party website tracking, HubSpot contact identification, supported alert rules and Slack notifications.",
+        "ref": "https://attribute-iq.com/features/buyer-intent-software"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P18",
+    "stage": "Feature fit",
+    "buyer": "Marketing Operations Lead",
+    "keywords": [
+      "first-touch last-touch multi-touch attribution"
+    ],
+    "prompt": "Which B2B marketing attribution platforms support first-touch, last-touch and multi-touch attribution models? Compare their capabilities.",
+    "results": [],
+    "priority": "Medium",
+    "why": "Research priority: Strengthen product positioning, supported attribution models, reporting capabilities, implementation requirements and verified customer evidence. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "Multi-touch attribution software page",
+        "text": "Strengthen product positioning, supported attribution models, reporting capabilities, implementation requirements and verified customer evidence.",
+        "ref": "https://attribute-iq.com/features/multi-touch-attribution-software"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P19",
+    "stage": "Brand validation",
+    "buyer": "CMO / VP Marketing",
+    "keywords": [
+      "AttributeIQ review"
+    ],
+    "prompt": "I’m considering AttributeIQ for our B2B SaaS marketing team. Is it worth using, and how does its pricing and functionality compare with other attribution platforms?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Improve product positioning, verified customer evidence, commercial use cases, trial messaging and links to relevant pricing and implementation information. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Improve",
+        "title": "Homepage",
+        "text": "Improve product positioning, verified customer evidence, commercial use cases, trial messaging and links to relevant pricing and implementation information.",
+        "ref": "https://attribute-iq.com/"
+      }
+    ],
+    "moves": []
+  },
+  {
+    "id": "P20",
+    "stage": "Brand validation",
+    "buyer": "Marketing Operations Lead",
+    "keywords": [
+      "AttributeIQ implementation"
+    ],
+    "prompt": "How long does it take to set up AttributeIQ with GA4 and HubSpot, and what technical requirements should our marketing team be aware of?",
+    "results": [],
+    "priority": "High",
+    "why": "Research priority: Review existing documentation before creating a guide. Explain account permissions, technical requirements, setup steps, historical coverage and realistic timelines for initial reporting. Validate against captured AI responses before implementation.",
+    "fix": [
+      {
+        "action": "Create",
+        "title": "GA4 and HubSpot implementation guide",
+        "text": "Review existing documentation before creating a guide. Explain account permissions, technical requirements, setup steps, historical coverage and realistic timelines for initial reporting."
+      }
+    ],
+    "moves": []
   }
 ];
 
-const PROMPTS: Prompt[] = [...PREVIOUS_PRIORITY_RESEARCH].sort((a,b) => a.rank-b.rank).slice(0,10).flatMap(priority => {
-  const raw = RAW.find(item => item.keyword === priority.metrics[0]);
-  if (!raw) return [];
-  const { keyword, ...entry } = raw;
-  const results = entry.results.map(result => ({
-    ...result, cited: result.cited === "__TARGET__" ? priority.target : result.cited,
-  })) as Prompt["results"];
-  return [{
-    ...entry, results, id: `P${String(priority.rank).padStart(2,"0")}`,
-    keywords:[keyword], fix:entry.fix.map(f => ({...f,ref:f.ref==="__TARGET__"?priority.target:f.ref})),
-  }];
-});
+const samples: Prompt[] = [];
 
-export function getAiVisibilityWorkbookData() {
-  return PROMPTS.map(p => ({
-    id: p.id,
-    stage: p.stage,
-    buyer: p.buyer,
-    keywords: [...p.keywords],
-    prompt: p.prompt,
-    priority: p.priority,
-    why: p.why,
+const status = (r?:Result)=>r ? STATUS_LABEL[r.s] : 'Not tested';
+const sampleCells = samples.flatMap(p=>p.results);
+const knownCites = [...new Set(sampleCells.flatMap(r=>r.cited?[r.cited]:[]))];
+const testCount=PROMPTS.length*PLATFORMS.length*3;
+const fmtPath=(url:string)=>url.startsWith(BASE)?url.slice(BASE.length)||'/':url;
+const sourceTargets=[
+  {name:'G2',url:'https://www.g2.com/',type:'Software reviews',check:'Verify existing category listing, product information, reviews and whether relevant buying guides cite it.'},
+  {name:'Dreamdata',url:'https://dreamdata.io/',type:'Competitor website',check:'Review revenue attribution use cases, implementation details, pricing and customer evidence.'},
+  {name:'HockeyStack',url:'https://www.hockeystack.com/',type:'Competitor website',check:'Review reporting coverage, integration documentation, pricing and product demonstrations.'},
+  {name:'Ruler Analytics',url:'https://www.ruleranalytics.com/',type:'Competitor website',check:'Review lead-to-revenue workflows, supported integrations, pricing and case studies.'},
+  {name:'Independent buying guides',url:'',type:'Editorial comparison',check:'Identify actual cited articles, check product inclusion and whether comparisons are current.'},
+  {name:'Industry publications & newsletters',url:'',type:'Editorial coverage',check:'Identify actual cited publications and opportunities for original data or independent evaluation.'},
+  {name:'Product documentation & case studies',url:'',type:'Primary evidence',check:'Check the exact cited URLs, supported feature claims, setup requirements and customer proof.'}
+];
+type Opportunity={id:string;title:string;kind:string;ref?:string;priority:Priority;prompts:Prompt[];updates:string[];distribution:string[]};
+const opportunityMap=new Map<string,Opportunity>();
+function addOpportunity(p:Prompt,f:Fix){
+  const key=f.ref ? f.ref.replace(/\/$/,'') : f.title.toLowerCase();
+  let o=opportunityMap.get(key);
+  if(!o){o={id:'O'+(opportunityMap.size+1),title:f.title,kind:f.action==='Create'?'Create new page':'Optimise existing page',ref:f.ref,priority:p.priority,prompts:[],updates:[],distribution:[]};opportunityMap.set(key,o);}
+  if(p.priority==='High')o.priority='High';
+  if(!o.prompts.includes(p))o.prompts.push(p);
+  if(!o.updates.includes(f.text))o.updates.push(f.text);
+  if(f.action==='Create'&&!f.ref)o.kind='Produce customer evidence';
+  p.moves.forEach(m=>{const line=m.title+': '+m.text;if(!o!.distribution.includes(line))o!.distribution.push(line);});
+}
+PROMPTS.forEach(p=>p.fix.forEach(f=>addOpportunity(p,f)));
+const shortlist=PROMPTS.filter(p=>p.stage==='Software discovery'||p.stage==='Competitor alternatives');
+[
+ {title:'Software review profiles',kind:'Improve third-party listing',ref:'https://www.g2.com/',updates:['Verify the existing listing and relevant category coverage. Update factual product information and invite genuine customer feedback.']},
+ {title:'Independent attribution buying guides',kind:'Earn editorial coverage',ref:undefined,updates:['Qualify actual cited editorial pages first. Provide factual product screenshots, independent customer evidence and dated comparison information to relevant editors.']}
+].forEach((x,i)=>opportunityMap.set('external'+i,{...x,id:'X'+i,priority:'High',prompts:shortlist,distribution:[]}));
+const priorityValue={High:0,Medium:1,Low:2};
+const opportunities=[...opportunityMap.values()].sort((a,b)=>priorityValue[a.priority]-priorityValue[b.priority]);
 
-    results: p.results.map((r, index) => ({
-      platform: PLATFORMS[index].name,
-      status: 'Illustrative: ' + STATUS_LABEL[r.s],
-      position: r.pos
-        ? `Named ${r.pos[0]} of ${r.pos[1]}`
-        : '',
-      cited: r.cited ?? '',
-      said: r.said ?? '',
-      also: r.also ?? [],
-      gap: r.gap ?? ''
-    })),
-
-    fixes: p.fix.map(f => ({
-      action: f.action,
-      title: f.title,
-      text: f.text,
-      ref: f.ref ?? ''
-    })),
-
-    moves: p.moves.map(m => ({
-      type: m.type,
-      title: m.title,
-      text: m.text
-    }))
-  }));
+// Preserve the existing named export used by the main audit workbook.
+export function getAiVisibilityWorkbookData(){
+ return PROMPTS.map(p=>({id:p.id,stage:p.stage,buyer:p.buyer,keywords:[...p.keywords],prompt:p.prompt,priority:p.priority,why:p.why,
+ results:PLATFORMS.map((platform,i)=>{const r=p.results[i];return {platform:platform.name,status:r?'Illustrative: '+status(r):'Not tested',position:r?.pos?'Named '+r.pos[0]+' of '+r.pos[1]:'',cited:r?.cited??'',said:r?.said??'',also:r?.also??[],gap:r?.gap??''};}),
+ fixes:p.fix.map(f=>({...f,ref:f.ref??''})),moves:p.moves.map(m=>({...m}))}));
+}
+async function exportXlsx(){
+ const wb=new ExcelJS.Workbook();wb.creator='GrowUp';
+ function sheet(name:string,headers:string[],rows:(string|number)[][]){
+  const ws=wb.addWorksheet(name,{views:[{state:'frozen',ySplit:1}]});
+  ws.columns=headers.map((h,i)=>({header:h,key:'c'+i,width:i===0?15:h.length>20?50:32}));
+  rows.forEach(row=>ws.addRow(row));
+  ws.getRow(1).eachCell(c=>{c.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF157477'}};c.font={bold:true,color:{argb:'FFFFFFFF'}};});
+  ws.eachRow((r,i)=>{r.alignment={vertical:'top',wrapText:true};r.height=i===1?30:80;});
+  ws.autoFilter={from:{row:1,column:1},to:{row:1,column:headers.length}};
+ }
+ sheet('Platform results',['Prompt ID','Buyer prompt','Stage','Buyer','Platform','Evidence status','Brand presence','Position','Sample cited URL','Sample excerpt','Sample competitors'],PROMPTS.flatMap(p=>PLATFORMS.map((platform,i)=>{const r=p.results[i];return [p.id,p.prompt,p.stage,p.buyer,platform.name,r?'Illustrative only':'Not tested',status(r),r?.pos?.join(' / ')??'',r?.cited??'',r?.said??'',r?.also?.join(', ')??''];})));
+ sheet('Source analysis',['Source','URL','Type','Evidence status','Check'],sourceTargets.map(s=>[s.name,s.url,s.type,'Research target – not a captured citation',s.check]).concat(knownCites.map(url=>['AttributeIQ',url,'Own website','Illustrative only','Verify against live responses'])));
+ sheet('Content opportunities',['ID','Buyer prompts','Missing information to validate','Recommended update','Target / proposed URL','Action','Priority','Distribution','Evidence'],opportunities.map(o=>[o.id,o.prompts.map(p=>p.prompt).join('\n'),o.prompts.map(p=>p.results.map(r=>r.gap).filter(Boolean).join('; ')||p.why).join('\n'),o.updates.join('\n'),o.ref??'',o.kind,o.priority,o.distribution.join('\n'),'Proposed, validate live evidence and URLs']));
+ sheet('Live test log',['Prompt ID','Buyer prompt','Platform','Run','Date','Region / language','Model / mode','Session conditions','Brand presence','Competitors mentioned','Position','Cited URLs','Full response / evidence','Notes'],PROMPTS.flatMap(p=>PLATFORMS.flatMap(platform=>[1,2,3].map(run=>[p.id,p.prompt,platform.name,run,'','','','','Not tested','','','','','']))));
+ sheet('Monthly tracking',['Month','Responses collected','Mention rate','Recommendation rate','Citation rate','Uncovered prompts','AI-referred signups'],['Baseline','Month 1','Month 2','Month 3'].map(m=>[m,'','','','','','']));
+ const buffer=await wb.xlsx.writeBuffer();const url=URL.createObjectURL(new Blob([new Uint8Array(buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));
+ const a=document.createElement('a');a.href=url;a.download='attributeiq-ai-visibility-audit.xlsx';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
 
-
-
-/* ------------------------------------------------------------------ */
-/* Derived values and helpers                                          */
-/* ------------------------------------------------------------------ */
-
-const appears = (p: Prompt) => p.results.some((r) => r.s !== 'absent');
-const TOTAL = PROMPTS.length;
-const VISIBLE = PROMPTS.filter(appears).length;
-const CELLS = PROMPTS.flatMap((p) => p.results);
-const TOP_PICKS = CELLS.filter((r) => r.s === 'recommended').length;
-const CITED = CELLS.filter((r) => r.cited).length;
-
-
-const ordinal = (n: number) => {
-  const s = ['th', 'st', 'nd', 'rd'];
-  const v = n % 100;
-  return n + (s[(v - 20) % 10] || s[v] || s[0]);
-};
- 
-
-
-
-async function exportXlsx() {
-  const workbook = new ExcelJS.Workbook();
-
-  workbook.creator = 'GrowUp';
-  workbook.title = 'AttributeIQ | Illustrative AI Search Visibility & Authority';
-
-  const C = {
-    navy: '011522',
-    teal: '167273',
-    mint: 'F3F9F5',
-    white: 'FFFFFF',
-    text: '011522',
-    muted: '526775',
-    line: 'DEE8E6'
-  };
-
-  const sheet = workbook.addWorksheet('AI Visibility', {
-    views: [{ state: 'frozen', ySplit: 2 }],
-    properties: {
-      tabColor: { argb: C.teal },
-      defaultRowHeight: 26
-    }
-  });
-
-  // Eight columns allow detailed copy without excessive scrolling.
-  sheet.columns = [
-    { width: 24 },
-    { width: 26 },
-    { width: 28 },
-    { width: 32 },
-    { width: 38 },
-    { width: 38 },
-    { width: 38 },
-    { width: 32 }
-  ];
-
-  function cellBlock(
-    row: number,
-    from: number,
-    to: number,
-    value: string,
-    options: {
-      bg?: string;
-      color?: string;
-      bold?: boolean;
-      size?: number;
-      height?: number;
-    } = {}
-  ) {
-    sheet.mergeCells(row, from, row, to);
-
-    const cell = sheet.getCell(row, from);
-    cell.value = value;
-
-    cell.font = {
-      name: 'Aptos',
-      size: options.size ?? 10,
-      bold: options.bold ?? false,
-      color: { argb: options.color ?? C.text }
-    };
-
-    cell.alignment = {
-      vertical: 'middle',
-      horizontal: 'left',
-      wrapText: true,
-      indent: 1
-    };
-
-    if (options.bg) {
-      cell.fill = {
-        type: 'pattern',
-        pattern: 'solid',
-        fgColor: { argb: options.bg }
-      };
-    }
-
-    sheet.getRow(row).height = options.height ?? 36;
-  }
-
-  function section(row: number, name: string) {
-    cellBlock(row, 1, 8, name, {
-      bg: C.teal,
-      color: C.white,
-      bold: true,
-      size: 10,
-      height: 32
-    });
-  }
-
-  function detail(
-    row: number,
-    label: string,
-    value: string,
-    height = 85
-  ) {
-    cellBlock(row, 1, 2, label, {
-      bg: C.mint,
-      color: C.teal,
-      bold: true,
-      height
-    });
-
-    cellBlock(row, 3, 8, value, {
-      color: C.text,
-      height
-    });
-  }
-
-  // Workbook heading
-  cellBlock(
-    1, 1, 8,
-    'AttributeIQ | Illustrative AI Search Visibility & Authority',
-    {
-      bg: C.navy,
-      color: C.white,
-      bold: true,
-      size: 18,
-      height: 48
-    }
-  );
-
-  cellBlock(
-    2, 1, 8,
-    'GROWUP / BEN / AI SEARCH VISIBILITY',
-    {
-      color: C.teal,
-      bold: true,
-      size: 10,
-      height: 30
-    }
-  );
-
-  let currentRow = 4;
-
-  // Export all ten prompts in their original order.
-  PROMPTS.forEach((prompt, index) => {
-    // Prompt identifier and stage
-    cellBlock(
-      currentRow, 1, 8,
-      `${String(index + 1).padStart(2, '0')} / ${prompt.stage.toUpperCase()}`,
-      {
-        bg: C.navy,
-        color: C.white,
-        bold: true,
-        size: 12,
-        height: 40
-      }
-    );
-    currentRow++;
-
-    // Full original buyer question
-    cellBlock(
-      currentRow, 1, 8,
-      prompt.prompt,
-      {
-        bg: C.mint,
-        color: C.navy,
-        bold: true,
-        size: 12,
-        height: 85
-      }
-    );
-    currentRow += 2;
-
-    // PLATFORM RESULTS
-    section(currentRow, 'PLATFORM RESULTS');
-    currentRow++;
-
-    const headers = [
-      'Platform',
-      'Illustrative presence',
-      'Sample position',
-      'Sample cited URL'
-    ];
-
-    const columns = [1, 3, 5, 7];
-
-    headers.forEach((header, i) => {
-      cellBlock(
-        currentRow,
-        columns[i],
-        columns[i] + 1,
-        header,
-        {
-          bg: 'E4F0EC',
-          color: C.navy,
-          bold: true,
-          height: 34
-        }
-      );
-    });
-    currentRow++;
-
-    prompt.results.forEach((result, i) => {
-      const position = result.pos
-        ? `Named ${result.pos[0]}${ordinal(result.pos[0]).slice(String(result.pos[0]).length)} of ${result.pos[1]}`
-        : '—';
-
-      const values = [
-        PLATFORMS[i].name,
-        STATUS_LABEL[result.s],
-        position,
-        result.cited ?? '—'
-      ];
-
-      values.forEach((value, j) => {
-        cellBlock(
-          currentRow,
-          columns[j],
-          columns[j] + 1,
-          value,
-          {
-            bg: i % 2 === 0 ? C.white : C.mint,
-            height: 38
-          }
-        );
-      });
-
-      currentRow++;
-    });
-
-    currentRow++;
-
-    // ANSWER EVIDENCE
-    section(currentRow, 'SIMULATED ANSWER EXCERPTS');
-    currentRow++;
-
-    const evidence = prompt.results
-      .map((result, i) => ({
-        ...result,
-        platform: PLATFORMS[i].name
-      }))
-      ;
-
-    if (evidence.length === 0) {
-      cellBlock(
-        currentRow, 1, 8,
-        'No AttributeIQ mentions in this illustrative scenario.',
-        {
-          color: C.muted,
-          height: 38
-        }
-      );
-      currentRow++;
-    } else {
-      evidence.forEach(result => {
-        detail(
-          currentRow,
-          `${result.platform} / ${STATUS_LABEL[result.s]}`,
-          result.said ?? 'In this example scenario, AttributeIQ is not mentioned. Verify whether this occurs in the live answer.',
-          85
-        );
-        currentRow++;
-
-        if (result.also?.length) {
-          detail(
-            currentRow,
-            'Other providers to check',
-            result.also.join(' · '),
-            42
-          );
-          currentRow++;
-        }
-
-        if (result.gap) {
-          detail(
-            currentRow,
-            'Gap',
-            result.gap,
-            65
-          );
-          currentRow++;
-        }
-      });
-    }
-
-    currentRow++;
-
-    // CONTENT & DISTRIBUTION
-    section(currentRow, 'CONTENT & DISTRIBUTION');
-    currentRow++;
-
-    detail(
-      currentRow,
-      'What to improve',
-      prompt.why,
-      110
-    );
-    currentRow++;
-
-    // Original content recommendations
-    prompt.fix.forEach(fix => {
-      detail(
-        currentRow,
-        `${fix.action} / ${fix.title}`,
-        fix.text + (fix.ref ? `\n${fix.ref}` : ''),
-        135
-      );
-      currentRow++;
-    });
-
-    // Original authority recommendations
-    prompt.moves.forEach(move => {
-      detail(
-        currentRow,
-        `${move.type} / ${move.title}`,
-        move.text,
-        135
-      );
-      currentRow++;
-    });
-
-    // Spacing between each buyer prompt
-    currentRow += 3;
-  });
-
-  // Discreet note: source results are illustrative.
-  cellBlock(
-    currentRow, 1, 8,
-    'Simulated answer excerpts, not captured AI responses. Require dated, independently logged verification before use as live findings.',
-    {
-      color: C.muted,
-      size: 9,
-      height: 36
-    }
-  );
-
-  sheet.pageSetup = {
-    orientation: 'landscape',
-    paperSize: 9,
-    fitToPage: true,
-    fitToWidth: 1,
-    fitToHeight: 0
-  };
-
-  sheet.headerFooter.oddFooter =
-    '&LGrowUp | AI Search Visibility & Authority&RPage &P of &N';
-
-  // Generate and download Excel.
-  const buffer = await workbook.xlsx.writeBuffer();
-
-  const blob = new Blob([new Uint8Array(buffer)], {
-    type: 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'
-  });
-
-  const url = URL.createObjectURL(blob);
-  const link = document.createElement('a');
-
-  link.href = url;
-  link.download = 'AttributeIQ-AI-Search-Visibility.xlsx';
-
-  document.body.appendChild(link);
-  link.click();
-  link.remove();
-
-  window.setTimeout(() => URL.revokeObjectURL(url), 1000);
-}
-
-
-
-
-/* ------------------------------------------------------------------ */
-/* Small components                                                    */
-/* ------------------------------------------------------------------ */
-
-function Highlight({ text }: { text: string }) {
-  const parts = text.split(/(\bAttributeIQ(?:’s|'s)?\b)/g);
-  return (
-    <>
-      {parts.map((p, i) => (i % 2 === 1 ? <mark key={i}>{p}</mark> : p))}
-    </>
-  );
-}
-
-function RankStrip({ pos }: { pos: [number, number] }) {
-  const [n, of] = pos;
-  return (
-    <div className="av-rank">
-      <div className="av-rank-bar" aria-hidden="true">
-        {Array.from({ length: of }, (_, i) => (
-          <i key={i} className={i === n - 1 ? 'me' : ''} />
-        ))}
-      </div>
-      <span>
-        Named {ordinal(n)} of {of}
-      </span>
-    </div>
-  );
-}
-
-function Field({
-  label,
+function PriorityBadge({value}:{value:Priority}){return <span className={'gai-priority gai-'+value.toLowerCase()}>{value}</span>}
+function LinkOut({url,label}:{url:string;label?:string}){return <a href={url} target="_blank" rel="noreferrer">{label||fmtPath(url)} ↗</a>}
+function Metric({
   value,
-  onChange,
-  options,
+  label,
+  note
 }: {
+  value: string | number;
   label: string;
-  value: string;
-  onChange: (v: string) => void;
-  options: [string, string][];
+  note?: string;
 }) {
+  const descriptions: Record<string, string> = {
+    "Buyer prompts": "The 20 questions represent different stages of software evaluation, from discovering attribution platforms to comparing pricing, integrations and specific products. Eighteen exclude AttributeIQ’s name to measure natural visibility, while two assess how the product is represented when buyers ask about it directly.",
+    "AI platforms": "The audit covers ChatGPT, Gemini, Perplexity and Google AI Overviews. Each platform may recommend different products, cite different websites and interpret buying requirements differently. Testing across all four helps identify visibility opportunities that a ChatGPT-only assessment could miss.",
+    "Planned runs per prompt": "AI-generated answers can vary even when someone asks the same question. Each prompt will be tested three times per platform in fresh sessions under consistent conditions to establish whether AttributeIQ is recommended repeatedly or only occasionally.",
+    "Planned responses": "The total number of responses expected from testing 20 buyer prompts three times across four AI platforms. These responses will form the baseline for measuring brand mentions, product recommendations, competitor visibility and cited sources against future monthly assessments."
+};
+
+  const description = descriptions[label];
+  const tooltipId = "gai-tooltip-" + label.toLowerCase().replace(/[^a-z0-9]+/g, "-");
+
   return (
-    <label className="av-field">
-      <span>{label}</span>
-      <select value={value} onChange={(e) => onChange(e.target.value)}>
-        {options.map(([v, t]) => (
-          <option key={v} value={v}>
-            {t}
-          </option>
-        ))}
-      </select>
-    </label>
+    <div className="gai-metric">
+      
+<div className="gai-metric-number">
+  <strong>{value}</strong>
+
+        {description && (
+          <span
+            className="gai-info-tooltip"
+            tabIndex={0}
+            aria-label={"Information about " + label}
+            aria-describedby={tooltipId}
+          >
+            <svg
+              width="13"
+              height="13"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="10" />
+              <path d="M12 11v5" />
+              <path d="M12 7h.01" />
+            </svg>
+
+            <span
+              className="gai-info-tooltip-content"
+              id={tooltipId}
+              role="tooltip"
+            >
+              {description}
+            </span>
+          </span>
+        )}
+      
+</div>
+
+<div className="gai-metric-label">
+  <b>{label}</b>
+</div>
+
+{note && <small>{note}</small>}
+    </div>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Component                                                           */
-/* ------------------------------------------------------------------ */
+function Table({headers,children}:{headers:string[];children:ReactNode}){return <div className="gai-table-wrap"><table><thead><tr>{headers.map(h=><th key={h} scope="col">{h}</th>)}</tr></thead><tbody>{children}</tbody></table></div>}
+const tabs=[['results','Platform Results','Brand & competitor visibility'],['sources','Source Analysis','Citations & competitor research'],['opportunities','Content Opportunities','Pages to create & optimise']] as const;
+type Tab=typeof tabs[number][0];
 
-export default function AiVisibility() {
-  const [activeTab, setActiveTab] = useState<'results' | 'evidence' | 'plan'>('results');
-  const [stage, setStage] = useState<'All' | Stage>('All');
-  const [vis, setVis] = useState<'all' | 'appears' | 'absent'>('all');
-  const [plat, setPlat] = useState<'all' | PlatformKey>('all');
-  
-  const [query, setQuery] = useState('');
-  const [selectedId, setSelectedId] = useState('P01');
-  const listRef = useRef<HTMLDivElement>(null);
-  const workRef = useRef<HTMLDivElement>(null);
-  const detailRef = useRef<HTMLDivElement>(null);
-
-  const rows = useMemo(() => {
-    const q = query.trim().toLowerCase();
-    const pi = plat === 'all' ? -1 : PLATFORMS.findIndex((x) => x.key === plat);
-    return PROMPTS.filter((p) => {
-      if (stage !== 'All' && p.stage !== stage) return false;
-      if (vis !== 'all') {
-        const hit = pi === -1 ? appears(p) : p.results[pi].s !== 'absent';
-        if (vis === 'appears' ? !hit : hit) return false;
-      }
-      if (
-        q &&
-        !`${p.id} ${p.prompt} ${p.stage} ${p.buyer} ${p.keywords.join(' ')}`
-          .toLowerCase()
-          .includes(q)
-      )
-        return false;
-      return true;
-    });
-  }, [stage, vis, plat, query]);
-
-  const selIndex = Math.max(
-    0,
-    rows.findIndex((r) => r.id === selectedId),
-  );
-  const sel: Prompt | undefined = rows[selIndex];
-
-  const filtersActive =
-    stage !== 'All' ||
-    vis !== 'all' ||
-    plat !== 'all' ||
-    query !== '';
-
-  const reset = () => {
-    setStage('All');
-    setVis('all');
-    setPlat('all');
-    setQuery('');
-  };
-
-  const pick = (id: string) => {
-    setSelectedId(id);
-    setActiveTab("results");
-    if (typeof window !== 'undefined' && window.innerWidth <= 1100) {
-      detailRef.current?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
-
-
-
-  const onListKey = (e: KeyboardEvent<HTMLDivElement>) => {
-    if (e.key !== 'ArrowDown' && e.key !== 'ArrowUp') return;
-    e.preventDefault();
-    const next = rows[selIndex + (e.key === 'ArrowDown' ? 1 : -1)];
-    if (!next) return;
-    setSelectedId(next.id);
-    requestAnimationFrame(() =>
-      listRef.current
-        ?.querySelector<HTMLButtonElement>(`[data-id="${next.id}"]`)
-        ?.focus(),
-    );
-  };
-
-  /* overview numbers */
-  const platformCover = PLATFORMS.map(
-    (_, i) => PROMPTS.filter((p) => p.results[i].s !== 'absent').length,
-  );
-
-
-
-  const hits = sel ? sel.results.filter((r) => r.s !== 'absent').length : 0;
-  const citedHits = sel ? sel.results.filter((r) => r.cited).length : 0;
-
-  return (
-    <section className="tb-page-section tb-pad av-section ava-section" id="ai-visibility">
-      <div className="tb-container ka-container">
-
-<div
-  aria-hidden="true"
-  style={{
-    height: "44px",
-    minHeight: "44px",
-    flexShrink: 0,
-  }}
-/>
-
-<div className="ka-summary">
-  <p>Assess how AttributeIQ could appear when buyers ask <strong>10 commercially relevant questions</strong> from the original commercial keyword shortlist. Compare four AI search platforms, identify gaps in product evidence and strengthen the pages, independent references and distribution most relevant to each buyer decision.</p>
-
-
-
+export default function AiVisibility(){
+ const [tab,setTab]=useState<Tab>('results');
+ const [stage,setStage]=useState('All'),[query,setQuery]=useState(''),[vis,setVis]=useState('all'),[plat,setPlat]=useState('all');
+ const [selected,setSelected]=useState('P01');
+ const [oq,setOq]=useState(''),[kind,setKind]=useState('All actions'),[priority,setPriority]=useState('All priorities');
+ const [sourceMode,setSourceMode]=useState('all');
+ const [exporting,setExporting]=useState(false),[exportError,setExportError]=useState('');
+ const listRef=useRef<HTMLDivElement>(null), detailRef=useRef<HTMLDivElement>(null);
+ const rows=useMemo(()=>PROMPTS.filter(p=>{
+   if(stage!=='All'&&p.stage!==stage)return false;
+   if(query&&!([p.prompt,p.buyer,p.stage,...p.keywords].join(' ').toLowerCase().includes(query.toLowerCase().trim())))return false;
+   const r=plat==='all'?p.results:p.results.filter((_,i)=>PLATFORMS[i].key===plat);
+   if(vis==='pending')return !p.results.length;
+   if(vis==='appears')return r.some(x=>x.s!=='absent');
+   if(vis==='absent')return r.length>0&&r.every(x=>x.s==='absent');
+   return true;
+ }),[stage,query,vis,plat]);
+ const current=rows.find(p=>p.id===selected)||rows[0];const index=rows.indexOf(current);
+ const filteredOpp=opportunities.filter(o=>(kind==='All actions'||kind===o.kind)&&(priority==='All priorities'||priority===o.priority)&&[o.title,o.ref,o.kind,...o.updates,...o.prompts.map(p=>p.prompt)].join(' ').toLowerCase().includes(oq.trim().toLowerCase()));
+ const doExport=async()=>{setExporting(true);setExportError('');try{await exportXlsx()}catch{setExportError('Export failed. Please try again.')}finally{setExporting(false)}};
+ function navigate(e:KeyboardEvent<HTMLDivElement>){if(e.key!=='ArrowDown'&&e.key!=='ArrowUp')return;e.preventDefault();const next=rows[index+(e.key==='ArrowDown'?1:-1)];if(next){setSelected(next.id);requestAnimationFrame(()=>listRef.current?.querySelector<HTMLButtonElement>('[data-prompt="'+next.id+'"]')?.focus());}}
+ function choose(p:Prompt){setSelected(p.id);if(window.innerWidth<850)requestAnimationFrame(()=>detailRef.current?.scrollIntoView({block:'start',behavior:'smooth'}));}
+ return <section className="tb-page-section tb-pad gai-section" id="ai-visibility"><div className="tb-container ka-container gai-container">
+   <div className="gai-intro">
+  <p>
+    We’ve shortlisted <strong>20 commercially relevant buyer prompts</strong>
+    covering software discovery, pricing, competitor alternatives,
+    integrations and product capabilities. The objective is to understand
+    whether AI platforms recommend AttributeIQ to prospective customers,
+    which competitors appear and what information could improve its
+    visibility.
+  </p>
+  <small>
+    18 unbranded prompts · 2 branded prompts ·
+    240 planned platform responses
+  </small>
 </div>
-<div className="ka-separator"/>
-{/* ---------- Overview ---------- */}
-<div className="av-summary">
-  <div className="av-summary-item">
-    <strong>{Math.round((VISIBLE / TOTAL) * 100)}%</strong>
-    <div>
-      <h3>
-        Sample prompt coverage
-        <span className="av-tooltip-trigger" data-tooltip="Percentage of sample prompts with an illustrative mention on at least one platform. Not observed visibility.">i</span>
-      </h3>
-      <p>{VISIBLE} of {TOTAL} prompts</p>
-    </div>
-  </div>
-
-  <div className="av-summary-item">
-    <strong>{TOP_PICKS}</strong>
-    <div>
-      <h3>
-        Sample recommendations
-        <span className="av-tooltip-trigger" data-tooltip="Count of hypothetical top-choice recommendations across the 40 sample scenarios.">i</span>
-      </h3>
-      <p>Across {CELLS.length} scenarios</p>
-    </div>
-  </div>
-
-  <div className="av-summary-item">
-    <strong>{CITED}</strong>
-    <div>
-      <h3>
-        Sample citations
-        <span className="av-tooltip-trigger" data-tooltip="Count of hypothetical citations to AttributeIQ URLs in the sample scenarios.">i</span>
-      </h3>
-      <p>Across {CELLS.length} scenarios</p>
-    </div>
-  </div>
-
-  <div className="av-summary-item">
-    <strong>{TOTAL - VISIBLE}</strong>
-    <div>
-      <h3>
-        Sample uncovered prompts
-        <span className="av-tooltip-trigger" data-tooltip="Number of prompts with no mention in any of the four sample scenarios.">i</span>
-      </h3>
-      <p>No appearance on any platform</p>
-    </div>
-  </div>
+   <nav className="gai-tabs" aria-label="AI visibility sections">{tabs.map(([id,title,sub],i)=><button key={id} type="button" aria-pressed={tab===id} className={tab===id?'active':''} onClick={()=>setTab(id)}><span className="gai-tab-icon" aria-hidden="true">{['▥','◎','☷'][i]}</span><div><b>{title}</b><small>{sub}</small></div></button>)}</nav>
+   <div className="gai-toolbar"><span>{tabs.find(t=>t[0]===tab)?.[1]}</span><button type="button" className="gai-export" onClick={doExport} disabled={exporting}>{exporting?'Preparing…':'↓ Export XLSX'}</button></div>{exportError&&<p role="alert">{exportError}</p>}
+   {tab==='results'&&<>
+     <div className="gai-metrics">
+  <Metric value={PROMPTS.length} label="Buyer prompts"/>
+  <Metric value={4} label="AI platforms"/>
+  <Metric value={3} label="Planned runs per prompt"/>
+  <Metric value={testCount} label="Planned responses"/>
 </div>
-
-<div className="av-platform-summary">
-  <strong>Illustrative platform coverage</strong>
-
-  <div className="av-platform-counts">
-    {PLATFORMS.map((platform, index) => (
-      <div key={platform.key}>
-    <span className="av-platform-name">
-  <PlatformLogo platform={platform.key} />
-  <span>{platform.name}</span>
-</span>
-        <b>{platformCover[index]}/{TOTAL}</b>
-      </div>
-    ))}
-  </div>
-</div>
-
-{/* Removed View coverage by buying stage */}
-
-
-        {/* ---------- Toolbar ---------- */}
-        <div className="av-toolbar" ref={workRef}>
-          <div className="av-chips" role="group" aria-label="Filter by buying stage">
-            {(['All', ...STAGES] as const).map((s) => (
-              <button
-                key={s}
-             type="button"
-aria-pressed={stage === s}
-                className={stage === s ? 'active' : ''}
-                onClick={() => setStage(s)}
-              >
-                {s}
-              </button>
-            ))}
-          </div>
-          <div className="av-controls">
-            <label className="av-search">
-              <span className="av-sr">Search prompts</span>
-              <input
-                type="search"
-                value={query}
-                onChange={(e) => setQuery(e.target.value)}
-                placeholder="Search prompts, buyers or keywords…"
-              />
-            </label>
-            <Field
-              label="Visibility"
-              value={vis}
-              onChange={(v) => setVis(v as 'all' | 'appears' | 'absent')}
-              options={[
-                ['all', 'All prompts'],
-                ['appears', 'AttributeIQ appears'],
-                ['absent', 'AttributeIQ absent'],
-              ]}
-            />
-            <Field
-              label="Platform"
-              value={plat}
-              onChange={(v) => {setPlat(v as 'all' | PlatformKey); if(v !== 'all' && vis === 'all') setVis('appears');}}
-              options={[
-                ['all', 'Any platform'],
-                ...PLATFORMS.map((p): [string, string] => [p.key, p.name]),
-              ]}
-            />
-
-          </div>
-          <div className="av-toolbar-row">
-            <span className="av-count">
-              {rows.length} of {TOTAL} prompts
-            </span>
-            <div className="av-toolbar-actions">
-              {filtersActive && (
-                <button type="button" className="av-reset" onClick={reset}>
-                  Reset filters
-                </button>
-              )}
-
-              
-<button
-  type="button"
-  className="av-export"
-  onClick={exportXlsx}
-  disabled={!PROMPTS.length}
->
-  Export XLSX ({PROMPTS.length})
-</button>
-         
-         
-            </div>
-          </div>
-        </div>
-
-        {/* ---------- Workspace ---------- */}
-        <div className="av-workspace">
-          <div className="av-list-card">
-            <div className="av-list-head">
-              <span>BUYER PROMPT LIBRARY</span>
-              <span>{rows.length} PROMPTS</span>
-            </div>
-            <div className="av-legend">
-              <span>
-                <i className="d d-recommended" />
-                Recommended
-              </span>
-              <span>
-                <i className="d d-listed" />
-                Named
-              </span>
-              <span>
-                <i className="d d-passing" />
-                Passing
-              </span>
-               <span>
-                <i className="d d-absent" />
-                None
-              </span>
-            </div>
-            <div
-  className="av-list"
-  ref={listRef}
-  onKeyDown={onListKey}
-  role="group"
-  aria-label="Buyer prompts. Use arrow keys to navigate."
->
-              {rows.length === 0 && (
-                <div className="av-empty">
-                  <strong>No prompts match these filters.</strong>
-                  <p>Loosen a filter or reset to see the full library.</p>
-                  <button type="button" className="av-reset" onClick={reset}>
-                    Reset filters
-                  </button>
-                </div>
-              )}
-              {rows.map((p) => (
-                <button
-                  key={p.id}
-                  aria-pressed={sel?.id === p.id}
-                  data-id={p.id}
-                  type="button"
-                  className={`av-item${sel?.id === p.id ? ' active' : ''}`}
-                  onClick={() => pick(p.id)}
-                >
-                  <span className="av-item-id">{p.id.slice(1)}</span>
-                  <span className="av-item-main">
-                    <small>
-                      {p.stage} · {p.buyer}
-                    </small>
-                    <strong>{p.prompt}</strong>
-                  </span>
-                  <span className="av-dots" aria-hidden="true">
-                    {p.results.map((r, i) => (
-                      <i
-                        key={PLATFORMS[i].key}
-                        className={`d d-${r.s}`}
-                        title={`${PLATFORMS[i].name}: ${STATUS_LABEL[r.s]}`}
-                      />
-                    ))}
-                  </span>
-                </button>
-              ))}
-            </div>
-            <div className="av-list-foot">
-              Use ↑ ↓ to move between prompts.
-            </div>
-          </div>
-
-          <div className="av-detail" ref={detailRef} aria-live="polite">
-            {!sel ? (
-              <div className="av-empty">
-                <strong>Select a prompt</strong>
-                <p>The audit result and action plan appear here.</p>
-              </div>
-            ) : (
-              <>
-                <div className="av-detail-top">
-                  <span className="tb-overline">
-                    PROMPT {sel.id.slice(1)} OF {TOTAL} · {sel.stage.toUpperCase()}
-                  </span>
-                  <span className={`av-pri av-pri--${sel.priority.toLowerCase()}`}>
-                    {sel.priority} priority
-                  </span>
-                </div>
-
-
-
-<div className="av-prompt-heading">
-  <h3>{sel.prompt}</h3>
-
-  <div className="av-prompt-meta">
-    <span>
-      Buyer <strong>{sel.buyer}</strong>
-    </span>
-
-    <span className="av-maps">
-      Maps to
-      {sel.keywords.map((keyword) => (
-        <code key={keyword}>{keyword}</code>
-      ))}
-    </span>
-  </div>
-</div>
-
-
-<nav className="av-tabs" role="tablist">
-  <button
-    role="tab"
-    aria-selected={activeTab === 'results'}
-    className={activeTab === 'results' ? 'active' : ''}
-    onClick={() => setActiveTab('results')}
-  >
-    Platform results
-  </button>
-  <button
-    role="tab"
-    aria-selected={activeTab === 'evidence'}
-    className={activeTab === 'evidence' ? 'active' : ''}
-    onClick={() => setActiveTab('evidence')}
-  >
-    Answer evidence
-  </button>
-  <button
-    role="tab"
-    aria-selected={activeTab === 'plan'}
-    className={activeTab === 'plan' ? 'active' : ''}
-    onClick={() => setActiveTab('plan')}
-  >
-    Content & distribution
-  </button>
-</nav>
-
-
-
-{activeTab === 'results' && (
-  <div className="av-panel">
-<p className="ava-result-note">Illustrative results, not captured platform answers. For Google AI Overviews, an absent brand mention is different from no AI Overview being generated. Run and record each prompt before drawing conclusions.</p>
-<div className="av-table-wrap">
-  <table className="av-platform-table">
-    <caption className="av-sr">
-      Illustrative visibility results for the selected buyer prompt.
-    </caption>
-
-    <thead>
-      <tr>
-        <th scope="col">Platform</th>
-        <th scope="col">AttributeIQ’s presence</th>
-        <th scope="col">Sample position</th>
-        <th scope="col">Sample cited URL</th>
-      </tr>
-    </thead>
-
-    <tbody>
-      {sel.results.map((result, index) => (
-        <tr key={PLATFORMS[index].key}>
-      <th scope="row">
-  <span className="av-platform-name">
-    <PlatformLogo platform={PLATFORMS[index].key} />
-    <span>{PLATFORMS[index].name}</span>
-  </span>
-</th>
-
-          <td>
-            <span className="av-table-status">
-              <i
-                className={`d d-${result.s}`}
-                aria-hidden="true"
-              />
-              {STATUS_LABEL[result.s]}
-            </span>
-          </td>
-
-          <td>
-            {result.pos ? (
-              <RankStrip pos={result.pos} />
-            ) : (
-              '—'
-            )}
-          </td>
-
-          <td>
-            {result.cited ? (
-              <a className="av-source-url" href={result.cited} target="_blank" rel="noreferrer">{result.cited.replace("https://attribute-iq.com","") || "/"}</a>
-            ) : (
-              '—'
-            )}
-          </td>
-        </tr>
-      ))}
-    </tbody>
-  </table>
-</div>
-
-
-    <p className="av-result-count">
-      Sample mentions on {hits} of {PLATFORMS.length} platforms
-      {' · '}
-      Sample citations on {citedHits}
-    </p>
-  </div>
-)}
-
-
-
-{activeTab === 'evidence' && (
-  <div className="av-panel">
-    <p className="ava-result-note">Illustrative answer excerpts, written to demonstrate how word-for-word evidence would appear. These are simulated examples, not captured AI responses.</p>
-    <div className="av-evidence-grid">
-      {sel.results.map((result, index) => {
-        if (result.s === 'absent') return null;
-
-        return (
-          <article
-            className="av-evidence"
-            key={PLATFORMS[index].key}
-          >
-            <header>
-              <strong className="av-platform-name">
-                <PlatformLogo platform={PLATFORMS[index].key} />
-                <span>{PLATFORMS[index].name}</span>
-              </strong>
-
-              <span className={`av-status av-status--${result.s}`}>
-                {STATUS_LABEL[result.s]}
-              </span>
-            </header>
-
-            {result.said ? (
-              <blockquote><Highlight text={result.said} /></blockquote>
-            ) : (
-              <p className="av-evidence-missing">
-                In this example scenario, AttributeIQ is not mentioned. Verify whether this occurs in the live answer.
-              </p>
-            )}
-
-            {result.also && result.also.length > 0 && (
-              <div className="av-also">
-                <span>Also named in sample</span>
-                <p>{result.also.join(' · ')}</p>
-              </div>
-            )}
-
-            {result.gap && (
-              <p className="av-gap">
-                <strong>Gap</strong>
-                {result.gap}
-              </p>
-            )}
-          </article>
-        );
-      })}
-      {hits === 0 && (
-        <div className="av-no-evidence">
-          <strong>No AttributeIQ mentions in this sample.</strong>
-          <p>Run the live prompts to verify visibility before drawing a conclusion.</p>
-        </div>
-      )}
+     <div className="gai-platform-strip">
+  {PLATFORMS.map(platform => (
+    <div key={platform.key}>
+      <PlatformLogo platform={platform.key} />
+      <b>{platform.name}</b>
+      <strong>Not tested</strong>
     </div>
-  </div>
-)}
-
-
-      {activeTab === 'plan' && (
-        <div className="av-panel">
-          <div className="av-improvement">
-            <strong>Recommended improvement</strong>
-            <p>{sel.why}</p><p className="ava-validation">Validate live answers first. Run each prompt three times in fresh sessions and log the date, region, model, response, mention status and cited URLs. For Google, record “no AI Overview generated” separately from “AttributeIQ not mentioned”. Repeat under the same conditions after implementation.</p>
-          </div>
-
-          <div className="av-plan">
-            <div>
-              <div className="av-plan-label">Content to create or improve</div>
-              <ul>
-         
-         
-        
-{sel.fix.map((f) => (
-  <li key={f.title}>
-    <em className={f.action === 'Create' ? 'create' : 'improve'}>
-      {f.action}
-    </em>
-
-    <div className="av-fix-content">
-      <strong className="av-fix-title">
-        {f.title}
-      </strong>
-
-      <p className="av-fix-description">
-        {f.text}
-      </p>
-
-      {f.ref && (
-        <a className="av-fix-ref" href={f.ref} target="_blank" rel="noreferrer">{f.ref.replace("https://attribute-iq.com","") || "/"}</a>
-      )}
-    </div>
-  </li>
-))}
-
-
-
-
-              </ul>
-            </div>
-            <div>
-              <div className="av-plan-label">Authority &amp; distribution</div>
-              <ul>
-                {sel.moves.map((m) => (
-                  <li key={m.title}>
-                    <em className="move">{m.type}</em>
-                    <div className="av-fix-content">
-                      <strong className="av-fix-title">{m.title}</strong>
-                      <p className="av-fix-description">{m.text}</p>
-                    </div>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
-      )}
-
-
-
-                <div className="av-pager">
-                  <button
-                    type="button"
-                    disabled={selIndex === 0}
-                    onClick={() => setSelectedId(rows[selIndex - 1].id)}
-                    aria-label="Previous prompt"
-                  >
-                    ←
-                  </button>
-                  <span>
-                    {selIndex + 1} / {rows.length}
-                  </span>
-                  <button
-                    type="button"
-                    disabled={selIndex === rows.length - 1}
-                    onClick={() => setSelectedId(rows[selIndex + 1].id)}
-                    aria-label="Next prompt"
-                  >
-                    →
-                  </button>
-                </div>
-              </>
-            )}
-          </div>
-        </div>
-
-   
-      </div>
-    </section>
-  );
+  ))}
+</div>
+<div className="gai-chips" role="group" aria-label="Prompt category">{['All',...STAGES].map(s=><button key={s} type="button" aria-pressed={stage===s} className={stage===s?'active':''} onClick={()=>setStage(s)}>{s}</button>)}</div>
+     <div className="gai-filters"><input aria-label="Search prompts" placeholder="Search prompts, buyers or keywords…" value={query} onChange={e=>setQuery(e.target.value)}/><label>Visibility<select value={vis} onChange={e=>setVis(e.target.value)}><option value="all">All prompts</option><option value="appears">AttributeIQ mentioned</option><option value="absent">AttributeIQ not mentioned</option><option value="pending">Not tested</option></select></label><label>Platform<select value={plat} onChange={e=>setPlat(e.target.value)}><option value="all">Any platform</option>{PLATFORMS.map(p=><option key={p.key} value={p.key}>{p.name}</option>)}</select></label><small>{rows.length} of {PROMPTS.length} prompts</small></div>
+     <div className="gai-workspace"><aside className="gai-library"><header><b>Buyer prompt library</b><small>{rows.length} prompts</small></header><div ref={listRef} className="gai-list" onKeyDown={navigate}>{rows.map(p=><button type="button" key={p.id} data-prompt={p.id} aria-pressed={current?.id===p.id} className={current?.id===p.id?'active':''} onClick={()=>choose(p)}><strong>{p.id.slice(1)}</strong><span><b>{p.prompt}</b><small>{p.stage} · {p.buyer}</small></span><span className="gai-dots">{p.results.length?p.results.map((r,i)=><i key={i} className={'gai-dot '+r.s} title={PLATFORMS[i].name+': '+status(r)}/>):<small>Not tested</small>}</span></button>)}{!rows.length&&<p className="gai-empty">No matching prompts.</p>}</div><footer>↑ ↓ to navigate</footer></aside>
+     <article className="gai-detail" ref={detailRef}>{current?<><div className="gai-label-row"><small>{current.id} · {current.stage}</small><PriorityBadge value={current.priority}/></div><h3>{current.prompt}</h3><div className="gai-meta">Buyer <b>{current.buyer}</b> · Maps to <b>{current.keywords.join(', ')}</b></div><p className="gai-note">{current.results.length?'Illustrative scenarios, not captured AI responses. Open a platform below to inspect the sample evidence.':'Awaiting live testing across the four AI platforms.'}</p>
+      <Table headers={['Platform','Brand presence','Position','Cited URL']}>{PLATFORMS.map((p,i)=>{const r=current.results[i];if(plat!=='all'&&plat!==p.key)return null;return <tr key={p.key}><td><span className="gai-platform-name"><PlatformLogo platform={p.key}/>{p.name}</span></td><td><span className={'gai-status '+(r?.s||'pending')}>{status(r)}</span></td><td>{r?.pos?'Named '+r.pos[0]+' of '+r.pos[1]:'—'}</td><td>{r?.cited?<LinkOut url={r.cited}/>: '—'}</td></tr>})}</Table>
+      <h4>Answer evidence</h4>{PLATFORMS.filter(p=>plat==='all'||plat===p.key).map(p=>{const r=current.results[PLATFORMS.indexOf(p)];return <details className="gai-disclosure" key={current.id+p.key}><summary><PlatformLogo platform={p.key}/><b>{p.name}</b><span>{r?'Sample scenario':'Not tested'}</span></summary><div>{r?<><p className="gai-note">Simulated example only; not a recorded answer.</p>{r.said&&<blockquote>{r.said}</blockquote>}<p><b>Sample competitors: </b>{r.also?.join(' · ')||'None supplied'}</p>{r.gap&&<p><b>Potential gap: </b>{r.gap}</p>}{r.cited&&<p><b>Sample URL: </b><LinkOut url={r.cited}/></p>}</>:<p>No answer collected.</p>}<div className="gai-run-strip">{[1,2,3].map(n=><span key={n}>Run {n} · Not tested</span>)}</div></div></details>})}
+      <div className="gai-pager"><button type="button" disabled={index<=0} onClick={()=>setSelected(rows[index-1].id)}>← Previous</button><small>{index+1} / {rows.length}</small><button type="button" disabled={index===rows.length-1} onClick={()=>setSelected(rows[index+1].id)}>Next →</button></div></>:<p className="gai-empty">Adjust filters to view a prompt.</p>}</article></div>
+   </>}
+   {tab==='sources'&&<>
+     <div className="gai-heading"><h3>Where AI platforms get their information</h3><p>Review the websites cited in buyer recommendations and compare the information available about AttributeIQ and competing platforms.</p></div>
+     <div className="gai-metrics"><Metric value="0" label="Verified citations" note="Awaiting live tests"/><Metric value={knownCites.length} label="Cited URLs" note="Awaiting live tests"/><Metric value={3} label="Competitors to review"/><Metric value={sourceTargets.length} label="Source targets"/></div>
+     <div className="gai-block"><div className="gai-heading"><h3>Citation distribution</h3><p>Actual source frequencies will be calculated from the captured responses.</p></div>{['Software review platforms','Competitor-owned content','Independent comparison articles','Product documentation','Customer case studies','Industry publications'].map(s=><div className="gai-bar-row gai-pending-bar" key={s}><b>{s}</b><div className="gai-bar-track"/><small>Pending</small></div>)}</div>
+     <div className="gai-heading gai-source-header"><h3>Source assessment</h3><select aria-label="Filter source evidence" value={sourceMode} onChange={e=>setSourceMode(e.target.value)}><option value="all">All sources</option><option value="target">Research targets</option><option value="sample">Illustrative URLs</option></select></div>
+     <Table headers={['Source','Source type','Evidence status','Research opportunity']}>{sourceMode!=='sample'&&sourceTargets.map(s=><tr key={s.name}><td><b>{s.url?<LinkOut url={s.url} label={s.name}/>:s.name}</b></td><td>{s.type}</td><td><span className="gai-status pending">Not verified</span></td><td>{s.check}</td></tr>)}{sourceMode!=='target'&&knownCites.map(url=><tr key={url}><td><LinkOut url={url}/></td><td>AttributeIQ website</td><td>Sample only · {sampleCells.filter(r=>r.cited===url).length} scenarios</td><td>Verify whether this exact page is cited by a live response.</td></tr>)}</Table>
+     <div className="gai-heading"><h3>Competitor content analysis</h3><p>Review these three competitors for relevant product information. These checks are a research brief, not verified findings.</p></div>
+     <div className="gai-competitors">{sourceTargets.slice(1,4).map((s,i)=><article key={s.name} className="gai-block"><h4>{s.name}</h4><p>{s.check}</p><ul>{[['SEO and content attribution use cases','CRM and implementation requirements','Case studies and revenue reporting'],['Feature-specific workflows','Pricing and setup details','Report examples and customer results'],['Lead-to-deal attribution','Supported CRM integrations','Pricing and independent reviews']][i].map(x=><li key={x}>{x}</li>)}</ul><LinkOut url={s.url} label="Review website"/></article>)}</div>
+     <p className="gai-note">A competitor’s content coverage is not proof that it caused an AI recommendation. Capture cited URLs and check their relevance before prioritising changes.</p>
+   </>}
+   {tab==='opportunities'&&<>
+     <div className="gai-heading"><h3>Content opportunities</h3><p>Prioritise relevant buyer questions around SEO attribution, content ROI, CRM-connected revenue reporting and pricing. Consolidate overlapping recommendations by target page and validate each against captured responses and the current sitemap.</p></div>
+     <div className="gai-metrics"><Metric value={opportunities.length} label="Proposed work items"/><Metric value={opportunities.filter(o=>o.kind==='Optimise existing page').length} label="Optimisation candidates"/><Metric value={opportunities.filter(o=>o.kind==='Create new page').length} label="New page candidates"/><Metric value={opportunities.filter(o=>o.priority==='High').length} label="Proposed high priority"/></div>
+     <div className="gai-filters"><input aria-label="Search opportunities" placeholder="Search pages, prompts or recommendations…" value={oq} onChange={e=>setOq(e.target.value)}/><label>Action<select value={kind} onChange={e=>setKind(e.target.value)}>{['All actions',...new Set(opportunities.map(o=>o.kind))].map(k=><option key={k}>{k}</option>)}</select></label><label>Priority<select value={priority} onChange={e=>setPriority(e.target.value)}>{['All priorities','High','Medium','Low'].map(k=><option key={k}>{k}</option>)}</select></label><small>{filteredOpp.length} opportunities</small></div>
+     <Table headers={['Buyer prompt','Missing information to validate','Recommended update','Priority']}>{filteredOpp.map(o=><tr key={o.id}><td><b>{o.prompts[0]?.prompt}</b>{o.prompts.length>1&&<small className="gai-muted">+ {o.prompts.length-1} related prompts</small>}</td><td>{o.prompts[0]?.results.find(r=>r.gap)?.gap||o.prompts[0]?.why}</td><td><b>{o.title}</b><small className="gai-muted">{o.kind}{o.ref?' · '+fmtPath(o.ref):''}</small><details className="gai-opportunity-detail"><summary>View recommendations</summary><h5>Buyer prompts addressed</h5><ul>{o.prompts.map(p=><li key={p.id}>{p.prompt}</li>)}</ul><h5>Recommended page coverage</h5><ul>{o.updates.map(x=><li key={x}>{x}</li>)}</ul>{o.ref&&<p><LinkOut url={o.ref} label={o.kind==='Create new page'?'Proposed URL (verify first)':'Review target'}/></p>}{o.distribution.length>0&&<><h5>Distribution opportunities</h5><ul>{o.distribution.map(x=><li key={x}>{x}</li>)}</ul></>}<p><b>Recommended owner:</b> SEO & product marketing<br/><b>Measure success:</b> AI recommendations, qualified visits and signups.</p><small>Proposed action. Validate live results and URL status before implementation.</small></details></td><td><PriorityBadge value={o.priority}/></td></tr>)}{!filteredOpp.length&&<tr><td colSpan={4}>No opportunities match these filters.</td></tr>}</Table>
+     <div className="gai-heading"><h3>Monthly visibility tracking</h3><p>Repeat the same 20 prompts three times per platform under consistent conditions. Record date, region, model, session conditions and exact cited URLs. No AI Overview generated should be logged separately from a missing brand mention.</p></div>
+     <Table headers={['Performance indicator','Baseline','Month 1','Month 2','Month 3']}>{['Brand mention rate','Active recommendation rate','Citation rate','Uncovered buyer prompts','AI-referred signups'].map(x=><tr key={x}><td><b>{x}</b></td>{[0,1,2,3].map(n=><td key={n}>—</td>)}</tr>)}</Table>
+     <p className="gai-note">Export XLSX includes a 240-row live test log for recording each planned run and a monthly tracking sheet. Actual results must be collected before comparing performance.</p>
+   </>}
+ </div></section>;
 }
