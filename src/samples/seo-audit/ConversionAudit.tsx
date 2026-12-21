@@ -28,7 +28,7 @@ function Evidence({ finding }: { finding: Finding }) {
         {!alternate && evidence.point && <span aria-hidden="true" className="gca-pin" style={{ left: evidence.point[0]+"%", top: evidence.point[1]+"%" }}>!</span>}
       </a>
       <figcaption>
-        <span>Actual website capture · {CAPTURE_DATE}</span>
+        <span>Actual website capture · {alternate ? CAPTURE_DATE : (evidence.date ?? CAPTURE_DATE)}</span>
         {evidence.extra && <button type="button" onClick={() => setAlternate(!alternate)}>{alternate ? "Show first screenshot" : "Compare onboarding screen"} →</button>}
       </figcaption>
     </figure>
@@ -56,8 +56,8 @@ export default function ConversionAudit() {
 
         <div className="gca-overview" aria-label="Audit scope">
           <div><strong>{pages.length}</strong><span>Commercial pages reviewed</span></div>
-          <div><strong>{allFindings.length}</strong><span>Specific recommendations</span></div>
-          <div><strong>{highCount}</strong><span>High-priority improvements</span></div>
+          <div><strong>{allFindings.length}</strong><span>Audit review items</span></div>
+          <div><strong>{highCount}</strong><span>High-priority review items</span></div>
           <div className="gca-outcome"><strong>Completed signups</strong><span>Primary conversion goal</span></div>
         </div>
 
@@ -74,7 +74,7 @@ export default function ConversionAudit() {
                 {pages.map((item, i) => (
                   <button type="button" key={item.path} aria-pressed={i === pageIndex} onClick={() => choose(i, 0, window.matchMedia("(max-width: 900px)").matches)}>
                     <span className="gca-page-number">{String(i+1).padStart(2,"0")}</span>
-                    <span><strong>{item.name}</strong><small>{item.findings.length} recommendations</small></span>
+                    <span><strong>{item.name}</strong><small>{item.findings.length} review items</small></span>
                     <span className="gca-chevron" aria-hidden="true">›</span>
                   </button>
                 ))}
@@ -93,7 +93,7 @@ export default function ConversionAudit() {
                 <div><span>Buyer intent</span><p>{page.intent}</p></div>
                 <div><span>Conversion objective</span><p>{page.objective}</p></div>
               </div>
-              <div className="gca-finding-nav" role="group" aria-label="Select a recommendation">
+              <div className="gca-finding-nav" role="group" aria-label="Select a page section">
                 {page.findings.map((item,i) => (
                   <button type="button" key={item.id} aria-pressed={i === findingIndex} onClick={() => setFindingIndex(i)}>
                     <span className="gca-finding-num">{String(i+1).padStart(2,"0")}</span>
@@ -104,15 +104,29 @@ export default function ConversionAudit() {
               <article className="gca-finding" key={finding.id}>
                 <div className="gca-finding-header"><h4>{finding.title}</h4><Priority value={finding.priority}/></div>
                 <Evidence key={finding.id} finding={finding}/>
-                <div className="gca-observation">
-                  <div><h5>What we found</h5><p>{finding.observation}</p></div>
-                  <div><h5>Why it matters for signups</h5><p>{finding.barrier}</p></div>
-                </div>
+                {finding.strengths ? (
+                  <div className="gca-observation gca-section-assessment">
+                    <div><h5>What works well</h5><ul>{finding.strengths.map(item => <li key={item}>{item}</li>)}</ul></div>
+                    <div><h5>What needs improvement</h5><p>{finding.observation}</p><p className="gca-signup-impact"><strong>Why it matters:</strong> {finding.barrier}</p></div>
+                  </div>
+                ) : (
+                  <div className="gca-observation">
+                    <div><h5>What we found</h5><p>{finding.observation}</p></div>
+                    <div><h5>Why it matters for signups</h5><p>{finding.barrier}</p></div>
+                  </div>
+                )}
                 <div className="gca-recommendations">
                   <h5>Recommended changes</h5>
                   <ul>{finding.changes.map(change => <li key={change}>{change}</li>)}</ul>
                   {finding.example && <div className="gca-example"><span>Suggested copy</span><p>{finding.example}</p></div>}
                 </div>
+                {finding.experiments && <section className="gca-experiments">
+                  <h5>Prioritised experiments</h5>
+                  {finding.experiments.map((item,i) => <div className="gca-experiment" key={item.name}>
+                    <span className="gca-experiment-number">{String(i+1).padStart(2,"0")}</span>
+                    <div><h6>{item.name}</h6><p>{item.hypothesis}</p><small><strong>Measure:</strong> {item.metric}</small></div>
+                  </div>)}
+                </section>}
                 <div className="gca-delivery">
                   <div><span>Recommended owner</span><strong>{finding.owner}</strong></div>
                   <div><span>Measure success</span><strong>{finding.metric}</strong></div>
@@ -149,7 +163,7 @@ export default function ConversionAudit() {
             ))}
           </div>
         )}
-        <p className="gca-footnote">Review conducted {CAPTURE_DATE}. Findings are observed page elements and proposed changes, not measured conversion losses. Establish a baseline and validate product behaviour before implementation.</p>
+        <p className="gca-footnote">Review conducted 20–21 December 2026. Findings are observed page elements and proposed changes, not measured conversion losses. Establish a baseline and validate product behaviour before implementation.</p>
       </div>
     </section>
   );

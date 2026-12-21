@@ -138,3 +138,18 @@
   .gca-pin { width:18px; height:18px; font-size:10px; }
 }
 @media print { .gca-sidebar,.gca-tabs,.gca-finding-nav,.gca-bottom,.gca-evidence-head a,.gca-evidence figcaption button { display:none !important; } .gca-workspace { display:block; } .gca-evidence,.gca-recommendations { break-inside:avoid; } }
+
+
+/* Homepage section-by-section CRO review */
+.gca-section-assessment h5 { color:var(--gca-ink); }
+.gca-section-assessment ul { margin:0; padding-left:19px; list-style:disc outside !important; }
+.gca-section-assessment li { display:list-item !important; list-style:disc outside !important; font-size:13px; line-height:1.78; margin-bottom:8px; }
+.gca-section-assessment li::marker { color:var(--gca-teal); }
+.gca-section-assessment .gca-signup-impact { margin-top:12px; }
+.gca-experiments { margin:0 0 24px; border:1px solid var(--gca-border); border-radius:6px; background:white; overflow:hidden; }
+.gca-experiments > h5 { padding:17px 18px; margin:0; background:#f6f9f8; }
+.gca-experiment { display:grid; grid-template-columns:25px minmax(0,1fr); gap:12px; padding:17px 18px; border-top:1px solid var(--gca-border); }
+.gca-experiment-number { font-size:12px; font-weight:800; color:var(--gca-teal); }
+.gca-experiment h6 { font-size:14px; font-weight:750; margin:0 0 6px; }
+.gca-experiment p { font-size:13px; line-height:1.7; margin:0 0 8px; }
+.gca-experiment small { display:block; font-size:11px; color:var(--gca-muted); line-height:1.6; }
