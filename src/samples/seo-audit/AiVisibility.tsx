@@ -1,3 +1,4 @@
+import AiContentStrategy, { contentPlanHeaders, contentPlanRows } from './AiContentStrategy';
 import CompetitiveVisibility from './CompetitiveVisibility';
 import SourceIntelligence from './SourceIntelligence';
 import { createPortal } from 'react-dom';
@@ -20,7 +21,7 @@ type Prompt = {id:string;prompt:string;stage:string;buyer:string;priority:string
 const prompts = archive as Prompt[];
 const platforms = ['ChatGPT','Gemini','Perplexity','AI Mode'];
 const statusLabel:Record<string,string> = {recommended:'Recommended',listed:'Named',absent:'Not mentioned',pending:'Awaiting capture',unreviewed:'Awaiting review'};
-const tabs = [['Platform Results','Brand & competitor visibility'],['Source Analysis','Outreach & citation intelligence'],['Content Opportunities','Pages to create & optimise']];
+const tabs = [['Platform Results','Brand & competitor visibility'],['Source Analysis','Outreach & citation intelligence'],['AI Content Strategy','Prioritised content plan']];
 const stages=['All',...Array.from(new Set(prompts.map(p=>p.stage)))];
 const gemini = geminiArchive as Prompt[];
 const aimode = aimodeArchive as Prompt[];
@@ -31,8 +32,6 @@ const runs=prompts.flatMap(allRuns);
 const platformOf=(r:Run)=>perplexity.some(p=>p.runs.includes(r))?2:aimode.some(p=>p.runs.includes(r))?3:gemini.some(p=>p.runs.includes(r))?1:0;
 const labelOf=(r:Run)=>platforms[platformOf(r)];
 const classified=(r:Run)=>['recommended','listed','absent'].includes(r.status);
-const reviewedRuns=runs.filter(classified);
-const archivedRuns=runs.filter(r=>r.archived!==false);
 const mentioned=(rs:Run[])=>rs.filter(r=>r.status==='recommended'||r.status==='listed').length;
 const ownHits=(rs:Run[])=>rs.filter(r=>r.ownSource||r.sources.some(s=>sourceDomain(s)==='attribute-iq.com')).length;
 const sampleCount=(rs:Run[])=>rs.filter(classified).length;
@@ -92,7 +91,7 @@ async function exportXlsx(){
  const sh=wb.addWorksheet('Run evidence');sh.columns=['Prompt ID','Prompt','Platform','Run','Status','Position','Excerpt','Original shared chat','Cited URLs','Other links','Full response text','Brand type','Competitors','AttributeIQ source present','Full transcript archived'].map((header,i)=>({header,key:'c'+i,width:i===1||i===6||i===10?65:28}));
  prompts.forEach(p=>platforms.forEach((platform,i)=>[1,2,3].forEach(n=>{const r=getRuns(p,i).find(r=>r.run===n);sh.addRow([p.id,r?.prompt??p.prompt,platform,n,r?statusLabel[r.status]:'Not tested',r?.position??'',r?.excerpt??'',r?.url??'',r?.sources.map(s=>[s.domain,s.url].filter(Boolean).join(' — ')).join('\n')??'',r?.links.map(s=>s.url).join('\n')??'',r?.markdown??'',p.runs[0].branded?'Branded':'Unbranded',r?.competitors.join(', ')??'',r?(ownHits([r])?'Yes':'Not verified'):'',r?(r.archived===false?'No':'Yes'):''])})));
  const ss=wb.addWorksheet('Citation sources');ss.addRow(['Domain','Runs citing domain','Captured URL','Title']);sources.forEach(s=>s.urls.forEach(u=>ss.addRow([s.domain,s.count,u.url,u.title])));
- const os=wb.addWorksheet('Content opportunities');os.addRow(['Prompt','Missing information / finding','Recommended update','Priority']);prompts.forEach(p=>os.addRow([p.prompt,findings(p),recommendations[p.id][1],p.priority]));
+ const os=wb.addWorksheet('AI content strategy');os.addRow(contentPlanHeaders);contentPlanRows(prompts.flatMap(prompt=>platforms.flatMap((platform,i)=>getRuns(prompt,i).map(run=>({prompt,platform,run}))))).forEach(row=>os.addRow(row));os.columns=contentPlanHeaders.map((header,i)=>({header,width:[1,4,10,11,12,13,14,15].includes(i)?58:22}));
  for(const sheet of wb.worksheets){sheet.views=[{state:'frozen',ySplit:1}];sheet.getRow(1).font={bold:true,color:{argb:'FFFFFFFF'}};sheet.getRow(1).fill={type:'pattern',pattern:'solid',fgColor:{argb:'FF157477'}};sheet.eachRow(row=>row.alignment={vertical:'top',wrapText:true});}
  const buffer=await wb.xlsx.writeBuffer(),url=URL.createObjectURL(new Blob([new Uint8Array(buffer)],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}));const a=document.createElement('a');a.href=url;a.download='attributeiq-ai-visibility-audit.xlsx';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
 }
@@ -235,7 +234,10 @@ export default function AiVisibility(){
   className="tb-page-section tb-pad gae"
 >
   <div className="tb-container ka-container gae-container">
- <div className="gae-summary">We tested 20 commercially relevant buyer prompts across ChatGPT, Gemini, Perplexity and Google AI Mode. The audit records recommendations, competitor mentions and referenced sources. Only reviewed responses contribute to visibility metrics; missing and unclassified answers remain pending.</div>
+<div className="gae-summary">
+  We analysed <strong>240 AI-generated answers across ChatGPT, Gemini, Perplexity and Google AI Mode</strong> to understand how AttributeIQ appears when potential customers research attribution software. This audit examines <strong>which brands are recommended, which websites are cited and where AttributeIQ has opportunities to strengthen its visibility</strong> throughout the buying journey.
+</div>
+ 
  <div className="gae-tabs" role="tablist">{tabs.map(([title,desc],i)=><button key={title} role="tab" aria-selected={tab===i} className={tab===i?'active':''} onClick={()=>setTab(i)}><strong>
   {i === 0 && <BarChart3 size={17} />}
   {i === 1 && <Link2 size={17} />}
@@ -243,14 +245,14 @@ export default function AiVisibility(){
   {title}
 </strong>
 <small>{desc}</small></button>)}</div>
- {tab===2&&<div className="gae-toolbar"><span>{tab===0?archivedRuns.length+' full responses archived · '+reviewedRuns.length+' classified · '+(240-reviewedRuns.length)+' awaiting review':tab===1?'Strategic analysis of archived source evidence':'Initial recommendations based on reviewed platform evidence'}</span><button className="gae-outline" onClick={doExport} disabled={busy}>{busy?'Exporting…':'↓ Export XLSX'}</button></div>}{error&&<p role="alert">{error}</p>}
+ {error&&<p role="alert">{error}</p>}
  {tab===0&&<>
  <CompetitiveVisibility records={prompts.flatMap(prompt=>platforms.flatMap((platform,i)=>getRuns(prompt,i).map(run=>({prompt,platform,run}))))} platforms={platforms} renderLogo={i=><Logo index={i}/>} onOpen={({run,prompt})=>setOpen({run,prompt})}/>
  <section className="gcv-table-panel gae-prompt-panel" id="gae-prompt-analysis" aria-labelledby="gae-prompt-heading">
    <header className="gcv-table-head">
      <div>
        <h3 id="gae-prompt-heading">Buyer Prompt Analysis</h3>
-       <p>Explore how AI platforms respond to the questions potential customers ask, including product recommendations, competitor mentions and cited sources.</p>
+       <p>See how AI platforms respond to buyer questions and which brands they recommend.</p>
      </div>
    </header>
 
@@ -334,7 +336,7 @@ return <Fragment key={p}>
 </Fragment>})}</tbody></table></div>
  <div className="gae-pagination"><button disabled={index<=0} onClick={()=>setSelected(filtered[index-1].id)}>←</button><small>{index+1} / {filtered.length}</small><button disabled={index>=filtered.length-1} onClick={()=>setSelected(filtered[index+1].id)}>→</button></div></article>:<p>No prompts match the filters.</p>}</div></section></>}
  {tab===1&&<SourceIntelligence records={prompts.flatMap(prompt=>platforms.flatMap((platform,i)=>getRuns(prompt,i).map(run=>({prompt,platform,run}))))} onOpen={({run,prompt})=>setOpen({run,prompt})}/>}
- {tab===2&&<section><h3>Content opportunities</h3><p>Initial editorial recommendations from the reviewed platform baseline. Verify competitor pages, product claims and existing URLs before implementation.</p><div className="gae-table-wrap"><table><thead><tr><th>Buyer prompt</th><th>Missing information / finding</th><th>Recommended update</th><th>Priority</th></tr></thead><tbody>{prompts.map(p=><tr key={p.id}><td><strong>{p.prompt}</strong></td><td>{findings(p)}</td><td>{recommendations[p.id][1]}</td><td>{p.priority}</td></tr>)}</tbody></table></div></section>}
+ {tab===2&&<AiContentStrategy records={prompts.flatMap(prompt=>platforms.flatMap((platform,i)=>getRuns(prompt,i).map(run=>({prompt,platform,run}))))} onOpen={({run,prompt})=>setOpen({run,prompt})}/>}
  {open&&<ChatArchive run={open.run} prompt={open.prompt} onClose={()=>setOpen(null)}/>}
  </div>
  </section>

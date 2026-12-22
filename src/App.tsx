@@ -3,6 +3,7 @@ import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
 import SeoAudit from "./samples/seo-audit/SeoAudit";
 import ContentAuditSample from "./samples/content-audit/ContentAuditSample";
+import AiSearchVisibilitySample from "./samples/ai-search-visibility-audit/AiSearchVisibilitySample";
 import Nav from "./components/Nav";
 import Footer from "./components/Footer";
 import { Seo } from "./components/Seo";
@@ -116,6 +117,8 @@ export default function App() {
         <SeoAudit />
       ) : audit.slug === "content-audit" ? (
         <ContentAuditSample />
+      ) : audit.slug === "ai-search-visibility-audit" ? (
+        <AiSearchVisibilitySample />
       ) : (
         <AuditPlaceholder
           title={`Sample ${audit.title}`}

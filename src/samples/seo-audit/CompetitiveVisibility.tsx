@@ -80,18 +80,62 @@ export default function CompetitiveVisibility<T extends Entry>({records,platform
  const tied=best?available.filter(c=>c.ownRate===best.ownRate):[];
  const gapTies=gap?available.filter(c=>c.gap===gap.gap):[];
  return <section className="gcv">
-  <header className="gcv-heading"><h2>Share of AI Voice</h2><p>See how AttributeIQ stacks up against its leading competitors across ChatGPT, Gemini, Perplexity and Google AI Mode.</p></header>
+  <header className="gcv-heading"><h2>Brand & Competitive Visibility</h2><p>See how AttributeIQ compares with its leading competitors across AI platforms and how it appears in responses to commercially relevant buyer questions.</p></header>
   <div className="gcv-kpis">
-   <div><span>Overall Share of AI Voice <Tooltip text="AttributeIQ's share of all recorded brand appearances among the four tracked brands, pooled across the reviewed unbranded answers. A brand counts once per answer; source-only citations do not count as product mentions."/></span><strong>{matrix.totalMentions?fmt(rate(matrix.total,matrix.totalMentions)):'—'}</strong><small>{matrix.total} of {matrix.totalMentions} tracked brand mentions</small></div>
-   <div><span>Strongest AI Platform <Tooltip text="The platform where AttributeIQ captures the largest share of tracked brand mentions. Review its supporting buyer prompts to identify what is already working."/></span><strong className="gcv-name">{tied.length>1?'Joint leaders':best?.platform||'—'}</strong><small>{best?`${fmt(best.ownShare)} share of AI voice${tied.length>1?' · '+tied.map(c=>c.platform).join(', '):''}`:'No tracked mentions'}</small></div>
-   <div><span>Largest Competitive Gap <Tooltip text="The largest percentage-point difference in share of AI voice between AttributeIQ and the leading tracked competitor on a platform. Investigate the competing answers and cited sources to prioritise research."/></span><strong className="gcv-name">{gapTies.length>1?'Joint largest gaps':gap?.platform||'—'}</strong><small>{gap?`${gap.displayGap.toFixed(1)} percentage points behind ${gapTies.length>1?gapTies.map(c=>c.platform+' / '+c.leader).join(', '):gap.leader}`:'No positive gap in the tracked sample'}</small></div>
+   <div><span>Overall Share of AI Voice <Tooltip text="Measures the percentage of total product mentions that belong to AttributeIQ across all tested AI platforms, compared with its tracked competitors."/></span><strong>{matrix.totalMentions?fmt(rate(matrix.total,matrix.totalMentions)):'—'}</strong><small>{matrix.total} of {matrix.totalMentions} tracked brand mentions</small></div>
+   <div><span>Strongest AI Platform <Tooltip text="The AI platform where AttributeIQ achieves its highest share of AI voice compared with its performance on the other platforms tested."/></span><strong className="gcv-name">{tied.length>1?'Joint leaders':best?.platform||'—'}</strong><small>{best?`${fmt(best.ownShare)} share of AI voice${tied.length>1?' · '+tied.map(c=>c.platform).join(', '):''}`:'No tracked mentions'}</small></div>
+   <div><span>Largest Competitive Gap <Tooltip text="The AI platform where AttributeIQ is furthest behind the leading competitor in terms of share of AI voice."/></span><strong className="gcv-name">{gapTies.length>1?'Joint largest gaps':gap?.platform||'—'}</strong><small>{gap?`${gap.displayGap.toFixed(1)} percentage points behind ${gapTies.length>1?gapTies.map(c=>c.platform+' / '+c.leader).join(', '):gap.leader}`:'No positive gap in the tracked sample'}</small></div>
   </div>
   <div className="gcv-table-panel">
-   <div className="gcv-table-head"><div><h3>Share of AI Voice by Platform</h3><p>Select a percentage to review the supporting buyer prompts and answers.</p></div><div className="gcv-legend"><small>Lower</small>{[.12,.32,.54,.82].map(n=><i key={n} style={{background:`rgba(19,112,112,${n})`}}/>)}<small>Higher</small></div></div>
+   <div className="gcv-table-head"><div>
+<h3 className="gcv-voice-title">
+  Share of AI Voice by Platform
+  <span
+    className="gcv-voice-info"
+    tabIndex={0}
+    aria-label="How share of AI voice is calculated"
+    aria-describedby="gcv-voice-tooltip"
+  >
+    ⓘ
+    <span
+      className="gcv-voice-tooltip"
+      id="gcv-voice-tooltip"
+      role="tooltip"
+    >
+      <span className="gcv-voice-tooltip-title">
+        Share of AI Voice by Platform
+      </span>
+
+      <span className="gcv-voice-description">
+        Shows how product mentions are distributed between
+        AttributeIQ and its tracked competitors on each AI platform.
+      </span>
+
+      <span className="gcv-voice-formula">
+        <span className="gcv-voice-formula-label">
+          How it's calculated
+        </span>
+        (Brand mentions ÷ Total tracked brand mentions) × 100
+      </span>
+
+      <span className="gcv-voice-example">
+        For example, 15 mentions out of 150 total mentions
+        gives a <strong>10% share of AI voice.</strong>
+      </span>
+
+      <span className="gcv-voice-note">
+        Each brand counts once per answer. Questions specifically
+        naming AttributeIQ are excluded. This measures audit
+        visibility, not market share.
+      </span>
+    </span>
+  </span>
+</h3>
+<p>Select a percentage to review the supporting buyer prompts and answers.</p></div><div className="gcv-legend"><small>Lower</small>{[.12,.32,.54,.82].map(n=><i key={n} style={{background:`rgba(19,112,112,${n})`}}/>)}<small>Higher</small></div></div>
    <div className="gcv-scroll"><table><thead><tr><th scope="col">Brand</th>{matrix.columns.map((c,i)=><th scope="col" key={c.platform}><div>{renderLogo(i)}<span>{c.platform}</span></div><small>{c.all.length} unbranded answers</small></th>)}</tr></thead>
     <tbody>{matrix.brands.map((brand,index)=><tr key={brand} className={index===0?'gcv-own':''}><th scope="row">{brand}{index===0&&<small>Your brand</small>}</th>{matrix.columns.map(c=>{const n=c.cells[index].matched.length,d=c.mentions,pct=c.cells[index].share;return <td key={c.platform}><button type="button" disabled={!d} aria-label={`${brand} on ${c.platform}: ${n} of ${d} tracked brand mentions`} className="gcv-cell" style={{background:d?`rgba(19,112,112,${0.08+0.84*Math.min(1,pct/50)})`:'#f1f4f3',color:pct>=30?'#fff':'#163b40'}} onClick={()=>setSelected({platform:c.platform,brand})}><strong>{d?fmt(pct):'—'}</strong><small>{d?`${n} / ${d}`:'No data'}</small></button></td>})}</tr>)}<tr><th scope="row">Total</th>{matrix.columns.map(c=><td key={c.platform} style={{textAlign:'center',fontWeight:700,color:'#137070',padding:'12px 7px'}}>{c.mentions?'100.0%':'—'}</td>)}</tr></tbody>
    </table></div>
-   <footer>Share of AI voice = brand mentions ÷ total mentions of the four tracked brands. Each brand counts once per reviewed unbranded answer. Columns total 100% where mentions exist; this is competitive share within the audit, not search volume or wider market share.</footer>
+   
   </div>
   
   {selected&&column&&cell&&<dialog ref={dialog} className="gcv-dialog" aria-labelledby="gcv-dialog-title" onCancel={e=>{e.preventDefault();setSelected(null);}} onClick={e=>{if(e.target===e.currentTarget){const b=e.currentTarget.getBoundingClientRect();if(e.clientX<b.left||e.clientX>b.right||e.clientY<b.top||e.clientY>b.bottom)setSelected(null);}}}>

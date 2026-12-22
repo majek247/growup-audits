@@ -180,3 +180,9 @@
 }
 .gae .gsi-row-options button:hover {background:#e8f3ef}
 .gae .gsi-row-options button.active {background:#147477;border-color:#147477;color:#fff}
+
+.gsi-insight p {
+  font-size: 16px;
+  line-height: 1.8;
+}
+

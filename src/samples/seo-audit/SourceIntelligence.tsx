@@ -150,7 +150,7 @@ export default function SourceIntelligence<T extends EvidenceRecord>({records,on
   const heatMax=Math.max(1,...heat.flatMap(s=>stageNames.map(t=>s.stages[t]||0)));
 
   return <section className="gsi">
-    <header className="gsi-heading"><div><h2>Source intelligence</h2><p>See which websites and pages AI platforms cite across the buying journey.</p></div><span className="gsi-pill positive">{all.length} archived & reviewed responses</span></header>
+    <header className="gsi-heading"><div><h2>Source Intelligence</h2><p>See which websites and pages AI platforms cite across the buying journey.</p></div></header>
     <div className="gsi-kpis gsi-source-kpis">
       <div><span className="gsi-kpi-label">Top competitor source <span className="gae-tooltip" tabIndex={0} aria-label="The competitor website most frequently cited in unbranded AI responses. Reviewing its most cited pages can help identify effective content formats, commercially relevant topics and opportunities for AttributeIQ to develop stronger content.">ⓘ<span role="tooltip">The competitor website most frequently cited in unbranded AI responses. Reviewing its most cited pages can help identify effective content formats, commercially relevant topics and opportunities for AttributeIQ to develop stronger content.</span></span></span>
         <strong className="gsi-domain-kpi">{leading?<button className="gsi-kpi-link" type="button" onClick={()=>setPageSelection({domain:leading.domain,stage:'All stages',platform:'All platforms'})}>{leading.domain}</button>:'—'}</strong>

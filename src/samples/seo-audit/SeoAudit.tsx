@@ -86,7 +86,7 @@ if (activeSection === "ai-visibility") {
 }
 
 if (activeSection === "roadmap") {
-  return <Roadmap />;
+  return <Roadmap onNavigate={navigateToSection} />;
 }
 
   const index = sections.findIndex(

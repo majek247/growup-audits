@@ -6,3 +6,113 @@
 .gcv-insight{margin-top:20px;background:#e8f3ef;border-left:3px solid #137070;border-radius:5px;padding:20px 23px}.gcv-insight>b{display:block;color:#137070;text-transform:uppercase;letter-spacing:.055em;font-size:12px;margin-bottom:8px}.gcv-insight p{margin:0;font-size:13px;line-height:1.8;color:#395653}
 .gcv-dialog{padding:0;border:1px solid #dbe5e1;border-radius:12px;width:min(790px,calc(100vw - 28px));max-height:85vh;color:#142e36;background:white;box-shadow:0 18px 70px #0a242b3b}.gcv-dialog[open]{display:flex;flex-direction:column}.gcv-dialog::backdrop{background:#09252ca8}.gcv-dialog>header,.gcv-dialog>footer{padding:16px 22px;background:#eaf3ef;display:flex;justify-content:space-between;align-items:center;gap:15px}.gcv-dialog header h3{margin:4px 0 0;font-size:22px}.gcv-dialog header small{color:#5e7470}.gcv-dialog button{border:1px solid #d6e1dc;background:white;color:#137070;border-radius:4px;padding:8px 11px;font:inherit;font-size:12px;cursor:pointer;white-space:nowrap}.gcv-dialog-body{padding:18px 22px;overflow:auto;min-height:0}.gcv-evidence-summary{background:#f5f8f6;padding:14px 16px;margin-bottom:12px;display:flex;gap:12px;align-items:center;border-radius:5px}.gcv-evidence-summary strong{font-size:29px;color:#137070}.gcv-evidence-summary span{font-size:13px;color:#536b66}.gcv-evidence-row{padding:12px 0;border-bottom:1px solid #e6ece9;display:flex;align-items:center;justify-content:space-between;gap:15px}.gcv-evidence-row b{font-size:12px;color:#163b40}.gcv-evidence-row p{font-size:12px;line-height:1.6;margin:4px 0 0;color:#536b66}.gcv-dialog>footer{justify-content:flex-end}
 @media(max-width:760px){.gcv-kpis{grid-template-columns:1fr}.gcv-kpis>div{border-right:0;border-bottom:1px solid #e2e9e6;padding:16px}.gcv-kpis>div:first-child{border-radius:6px 6px 0 0}.gcv-table-panel{padding:13px}.gcv-evidence-row{align-items:flex-start;flex-wrap:wrap}}
+
+
+/* Share of AI Voice methodology tooltip */
+
+.gcv .gcv-voice-title {
+  position: relative;
+  overflow: visible;
+}
+
+.gcv-voice-info {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin-left: 6px;
+  font-size: 14px;
+  font-weight: 400;
+  color: #137070;
+  cursor: help;
+  vertical-align: middle;
+  letter-spacing: normal;
+}
+
+.gcv-voice-tooltip {
+  display: block;
+  position: absolute;
+  top: 100%;
+  left: 0;
+  z-index: 100;
+  width: 340px;
+  max-width: 75vw;
+  box-sizing: border-box;
+  padding: 18px;
+  background: #10383d;
+  color: #e0efec;
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  box-shadow: 0 8px 28px rgba(10,43,47,0.18);
+  font-size: 13px;
+  line-height: 1.7;
+  font-weight: 400;
+  text-align: left;
+  white-space: normal;
+  letter-spacing: normal;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  transition: opacity 150ms ease, visibility 150ms ease;
+}
+
+.gcv-voice-info:hover .gcv-voice-tooltip,
+.gcv-voice-info:focus .gcv-voice-tooltip,
+.gcv-voice-info:focus-within .gcv-voice-tooltip {
+  opacity: 1;
+  visibility: visible;
+  pointer-events: auto;
+}
+
+.gcv-voice-tooltip-title {
+  display: block;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.gcv-voice-description {
+  display: block;
+  margin-bottom: 13px;
+}
+
+.gcv-voice-formula {
+  display: block;
+  padding: 12px;
+  background: rgba(255,255,255,0.08);
+  border: 1px solid rgba(255,255,255,0.10);
+  border-radius: 5px;
+  color: #ffffff;
+  margin-bottom: 12px;
+  font-weight: 500;
+}
+
+.gcv-voice-formula-label {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #a7d1ca;
+}
+
+.gcv-voice-example {
+  display: block;
+}
+
+.gcv-voice-example strong {
+  color: #ffffff;
+  font-weight: 700;
+}
+
+.gcv-voice-note {
+  display: block;
+  border-top: 1px solid rgba(255,255,255,0.15);
+  margin-top: 12px;
+  padding-top: 10px;
+  color: #b4d0cd;
+  font-size: 11px;
+  line-height: 1.6;
+}
+

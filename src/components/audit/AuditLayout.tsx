@@ -12,7 +12,7 @@ type AuditSection = {
 };
 
 type AuditLayoutProps = {
-  auditKind?: "seo" | "content";
+  auditKind?: "seo" | "content" | "ai";
   company: string;
   title: string;
   description: string;
@@ -33,16 +33,20 @@ export default function AuditLayout({
 }: AuditLayoutProps) {
 
   const auditLabel =
-    auditKind === "content"
-      ? "Comprehensive content audit"
-      : "Comprehensive SEO audit";
+    auditKind === "ai"
+      ? "AI Search Visibility Audit"
+      : auditKind === "content"
+        ? "Comprehensive content audit"
+        : "Comprehensive SEO audit";
 
   const auditEyebrow = auditLabel.toUpperCase();
 
   const auditShortLabel =
-    auditKind === "content"
-      ? "content audit"
-      : "SEO audit";
+    auditKind === "ai"
+      ? "AI search visibility audit"
+      : auditKind === "content"
+        ? "content audit"
+        : "SEO audit";
 
 
 
@@ -161,7 +165,7 @@ function go(id: string) {
         </div>
 
      <main id="audit-main" tabIndex={-1}>
-  {active === sections[0].id && (
+  {active === sections[0].id && auditKind !== "ai" && (
     <section
       id="overview"
       className="tb-editorial-hero tb-page-section"
@@ -256,7 +260,7 @@ onClick={() =>
           </section>
 )}
 
-{activeIndex > 0 && activeDetails && (
+{(activeIndex > 0 || auditKind === "ai") && activeDetails && (
   <section className="ga-compact-hero">
     <div className="tb-container">
       <div className="ga-compact-brandline">
