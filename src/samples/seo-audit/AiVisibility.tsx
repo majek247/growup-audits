@@ -1,3 +1,4 @@
+import SourceIntelligence from './SourceIntelligence';
 import { createPortal } from 'react-dom';
 import { useId } from 'react';
 import { Fragment } from 'react';
@@ -18,7 +19,7 @@ type Prompt = {id:string;prompt:string;stage:string;buyer:string;priority:string
 const prompts = archive as Prompt[];
 const platforms = ['ChatGPT','Gemini','Perplexity','AI Mode'];
 const statusLabel:Record<string,string> = {recommended:'Recommended',listed:'Named',absent:'Not mentioned',pending:'Awaiting capture',unreviewed:'Awaiting review'};
-const tabs = [['Platform Results','Brand & competitor visibility'],['Source Analysis','Captured citations'],['Content Opportunities','Pages to create & optimise']];
+const tabs = [['Platform Results','Brand & competitor visibility'],['Source Analysis','Outreach & citation intelligence'],['Content Opportunities','Pages to create & optimise']];
 const stages=['All',...Array.from(new Set(prompts.map(p=>p.stage)))];
 const gemini = geminiArchive as Prompt[];
 const aimode = aimodeArchive as Prompt[];
@@ -219,7 +220,7 @@ function ColumnInfo({
 }
 
 export default function AiVisibility(){
- const [tab,setTab]=useState(0),[stage,setStage]=useState('All'),[search,setSearch]=useState(''),[vis,setVis]=useState('all'),[platform,setPlatform]=useState('all'),[selected,setSelected]=useState('P01'),[open,setOpen]=useState<{run:Run;prompt:Prompt}|null>(null),[expandedPlatform,setExpandedPlatform]=useState<string | null>(null),[sourceSearch,setSourceSearch]=useState(''),[expanded,setExpanded]=useState(''),[busy,setBusy]=useState(false),[error,setError]=useState('');
+ const [tab,setTab]=useState(0),[stage,setStage]=useState('All'),[search,setSearch]=useState(''),[vis,setVis]=useState('all'),[platform,setPlatform]=useState('all'),[selected,setSelected]=useState('P01'),[open,setOpen]=useState<{run:Run;prompt:Prompt}|null>(null),[expandedPlatform,setExpandedPlatform]=useState<string | null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const filtered=useMemo(()=>prompts.filter(p=>{
  if(stage!=='All'&&p.stage!==stage)return false;
  if(![p.prompt,p.buyer,p.stage].join(' ').toLowerCase().includes(search.toLowerCase()))return false;
@@ -243,7 +244,7 @@ export default function AiVisibility(){
   {title}
 </strong>
 <small>{desc}</small></button>)}</div>
- <div className="gae-toolbar"><span>{tab===0?archivedRuns.length+' full responses archived · '+reviewedRuns.length+' classified · '+(240-reviewedRuns.length)+' awaiting review':tab===1?'Sources recovered from archived platform responses':'Initial recommendations based on reviewed platform evidence'}</span><button className="gae-outline" onClick={doExport} disabled={busy}>{busy?'Exporting…':'↓ Export XLSX'}</button></div>{error&&<p role="alert">{error}</p>}
+ {tab!==1&&<div className="gae-toolbar"><span>{tab===0?archivedRuns.length+' full responses archived · '+reviewedRuns.length+' classified · '+(240-reviewedRuns.length)+' awaiting review':tab===1?'Strategic analysis of archived source evidence':'Initial recommendations based on reviewed platform evidence'}</span><button className="gae-outline" onClick={doExport} disabled={busy}>{busy?'Exporting…':'↓ Export XLSX'}</button></div>}{error&&<p role="alert">{error}</p>}
  {tab===0&&<>
  <div className="gae-metrics"><Metric value={20} label="Buyer prompts" note="18 unbranded · 2 branded" tip="The same twenty buyer questions are used for each platform; the two questions mentioning AttributeIQ are analysed separately."/><Metric value={reviewedRuns.length+" / 240"} label="Responses reviewed" note={archivedRuns.length+" full answers archived"} tip="Three responses per prompt across four platforms are planned. Reviewed responses may have an original share link only when a full local archive is unavailable."/><Metric value={count(discovered,'recommended')} label="Unbranded recommendations" note={"Across "+discovered.length+" unbranded responses"} tip="Explicit or conditional recommendation of AttributeIQ in an unbranded answer. Listing it alone does not count."/><Metric value={(mentioned(discovered)/discovered.length*100).toFixed(1)+'%'} label="Unbranded mention rate" note={mentioned(discovered)+" of "+discovered.length+" responses"} tip="Share of reviewed unbranded responses recommending or listing AttributeIQ as a product. Appearing solely as a cited publisher does not count."/></div>
  <div className="gae-platform-strip">{platforms.map((p,i)=><div key={p}><Logo index={i}/><b>{p}</b><span>{prompts.flatMap(q=>getRuns(q,i)).filter(classified).length+' / 60 reviewed'}</span></div>)}</div>
@@ -326,7 +327,7 @@ return <Fragment key={p}>
 
 </Fragment>})}</tbody></table></div>
  <div className="gae-pagination"><button disabled={index<=0} onClick={()=>setSelected(filtered[index-1].id)}>←</button><small>{index+1} / {filtered.length}</small><button disabled={index>=filtered.length-1} onClick={()=>setSelected(filtered[index+1].id)}>→</button></div></article>:<p>No prompts match the filters.</p>}</div></>}
- {tab===1&&<section><h3>Recurring sources across archived platform answers</h3><p>Counts indicate archived responses with a referenced publisher, not search rankings or endorsements. Google AI Mode may expose publisher names and redirect links rather than direct URLs; source-only appearances are separate from product mentions.</p><input className="gae-source-search" placeholder="Search cited domains" aria-label="Search cited domains" value={sourceSearch} onChange={e=>setSourceSearch(e.target.value)}/><div className="gae-table-wrap"><table><thead><tr><th>Referring source</th><th>Responses citing source</th><th>Captured URLs</th></tr></thead><tbody>{sources.filter(s=>s.domain.includes(sourceSearch.toLowerCase())).map(s=><tr key={s.domain}><td><b>{s.domain}</b></td><td>{s.count} / {archivedRuns.length}</td><td><button className="gae-evidence-link" onClick={()=>setExpanded(expanded===s.domain?'':s.domain)}>{s.urls.size} sources {expanded===s.domain?'−':'+'}</button>{expanded===s.domain&&<ul>{Array.from(s.urls.values()).map(u=><li key={u.url}><LinkOut link={u}/></li>)}</ul>}</td></tr>)}</tbody></table></div></section>}
+ {tab===1&&<SourceIntelligence records={prompts.flatMap(prompt=>platforms.flatMap((platform,i)=>getRuns(prompt,i).map(run=>({prompt,platform,run}))))} onOpen={({run,prompt})=>setOpen({run,prompt})}/>}
  {tab===2&&<section><h3>Content opportunities</h3><p>Initial editorial recommendations from the reviewed platform baseline. Verify competitor pages, product claims and existing URLs before implementation.</p><div className="gae-table-wrap"><table><thead><tr><th>Buyer prompt</th><th>Missing information / finding</th><th>Recommended update</th><th>Priority</th></tr></thead><tbody>{prompts.map(p=><tr key={p.id}><td><strong>{p.prompt}</strong></td><td>{findings(p)}</td><td>{recommendations[p.id][1]}</td><td>{p.priority}</td></tr>)}</tbody></table></div></section>}
  {open&&<ChatArchive run={open.run} prompt={open.prompt} onClose={()=>setOpen(null)}/>}
  </div>
