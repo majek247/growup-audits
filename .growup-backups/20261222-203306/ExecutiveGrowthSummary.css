@@ -1,0 +1,467 @@
+
+
+/* GrowUp Executive Growth Summary */
+
+.ges-section {
+  color: #102c36;
+}
+
+.ges-container {
+  min-width: 0;
+}
+
+.ges-heading {
+  margin-bottom: 24px;
+}
+
+.ges-heading h2 {
+  margin: 0 0 8px;
+  font-size: clamp(28px, 3.2vw, 40px);
+  line-height: 1.18;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+}
+
+.ges-heading p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.65;
+  color: #687974;
+}
+
+.ges-context {
+  background: #e8f2ee;
+  border-left: 4px solid #176d70;
+  border-radius: 6px;
+  padding: 24px 28px;
+  margin-bottom: 26px;
+}
+
+.ges-context p {
+  margin: 0;
+  max-width: none;
+  font-size: 16px;
+  line-height: 1.85;
+  color: #29494b;
+}
+
+.ges-context strong {
+  font-weight: 700;
+}
+
+/* Headline metrics */
+
+.ges-metrics {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 1px solid #e0e8e4;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #ffffff;
+  margin-bottom: 28px;
+}
+
+.ges-metric {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 10px;
+  padding: 24px 22px;
+  background: #ffffff;
+  border: 0;
+  border-right: 1px solid #e0e8e4;
+  color: #102c36;
+  font-family: inherit;
+  cursor: pointer;
+  min-width: 0;
+  transition: background 160ms ease;
+}
+
+.ges-metric:first-child {
+  background: #e8f2ee;
+}
+
+.ges-metric:last-child {
+  border-right: 0;
+}
+
+.ges-metric:hover {
+  background: #e0eeea;
+}
+
+.ges-metric-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 6px;
+  width: 100%;
+  font-size: 12px;
+  font-weight: 700;
+  color: #536e69;
+}
+
+.ges-metric-label svg {
+  color: #176d70;
+  flex-shrink: 0;
+}
+
+.ges-metric-value {
+  display: block;
+  font-size: clamp(32px, 3.4vw, 46px);
+  line-height: 1.15;
+  letter-spacing: -0.045em;
+  font-weight: 800;
+  color: #12383d;
+  font-variant-numeric: tabular-nums;
+}
+
+.ges-metric-title {
+  font-size: 14px;
+  line-height: 1.5;
+  font-weight: 750;
+  color: #163b40;
+}
+
+.ges-metric-description {
+  font-size: 13px;
+  line-height: 1.7;
+  color: #687974;
+}
+
+/* Audit findings */
+
+.ges-findings {
+  padding: 25px;
+  border: 1px solid #e0e8e4;
+  background: #ffffff;
+  border-radius: 8px;
+  margin-bottom: 28px;
+}
+
+.ges-panel-heading {
+  padding-bottom: 22px;
+  border-bottom: 1px solid #e3eae6;
+}
+
+.ges-panel-heading h3,
+.ges-roadmap-heading h3 {
+  font-size: 25px;
+  line-height: 1.25;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  margin: 0 0 7px;
+}
+
+.ges-panel-heading p,
+.ges-roadmap-heading p {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.65;
+  color: #687974;
+}
+
+.ges-finding {
+  display: grid;
+  grid-template-columns: 46px minmax(0, 1fr) auto;
+  gap: 18px;
+  align-items: start;
+  padding: 24px 0;
+  border-bottom: 1px solid #e5ede9;
+}
+
+.ges-finding:last-child {
+  border-bottom: 0;
+  padding-bottom: 4px;
+}
+
+.ges-finding-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 7px;
+  background: #e8f2ee;
+  color: #176d70;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ges-finding-content {
+  min-width: 0;
+}
+
+.ges-finding h4 {
+  margin: 0 0 9px;
+  color: #12383d;
+  font-size: 18px;
+  font-weight: 800;
+  line-height: 1.4;
+  letter-spacing: -0.025em;
+}
+
+.ges-finding-summary {
+  margin: 0 0 10px;
+  font-size: 15px;
+  line-height: 1.75;
+  color: #435955;
+}
+
+.ges-finding-action {
+  margin: 0 0 12px;
+  font-size: 14px;
+  line-height: 1.75;
+  color: #677c75;
+}
+
+.ges-finding-action strong {
+  font-weight: 700;
+  color: #29494b;
+}
+
+.ges-timing {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  border-radius: 4px;
+  padding: 7px 10px;
+  background: #e8f2ee;
+  color: #176d70;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.ges-text-button {
+  border: 0;
+  background: transparent;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #176d70;
+  cursor: pointer;
+}
+
+.ges-text-button:hover {
+  text-decoration: underline;
+}
+
+/* Recommended roadmap */
+
+.ges-roadmap {
+  border: 1px solid #e0e8e4;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 25px;
+}
+
+.ges-roadmap-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 22px;
+  margin-bottom: 22px;
+}
+
+.ges-roadmap-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  white-space: nowrap;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  color: #176d70;
+  background: #ffffff;
+  border: 1px solid #cfdfda;
+  border-radius: 5px;
+  padding: 12px 15px;
+  cursor: pointer;
+}
+
+.ges-roadmap-link:hover {
+  background: #e8f2ee;
+}
+
+.ges-phases {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.ges-phase {
+  font-family: inherit;
+  text-align: left;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 11px;
+  padding: 21px;
+  border-radius: 6px;
+  border: 1px solid #e0e8e4;
+  color: #12383d;
+  background: #f4f8f6;
+  cursor: pointer;
+}
+
+.ges-phase-primary {
+  background: #10383d;
+  border-color: #10383d;
+  color: #ffffff;
+}
+
+.ges-phase-days {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.065em;
+  text-transform: uppercase;
+  color: #176d70;
+}
+
+.ges-phase-primary .ges-phase-days {
+  color: #a5d8cd;
+}
+
+.ges-phase strong {
+  font-size: 21px;
+  letter-spacing: -0.035em;
+  font-weight: 800;
+  line-height: 1.3;
+}
+
+.ges-phase p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: #647773;
+}
+
+.ges-phase-primary p {
+  color: #d3e6e0;
+}
+
+.ges-phase:hover {
+  box-shadow: 0 4px 16px rgba(16, 56, 61, 0.08);
+  border-color: #609d98;
+}
+
+.ges-evidence-note {
+  margin-top: 16px;
+  color: #71807b;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.ges-section button:focus-visible {
+  outline: 2px solid #176d70;
+  outline-offset: 3px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1150px) {
+  .ges-metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .ges-metric:nth-child(2) {
+    border-right: 0;
+  }
+
+  .ges-metric:nth-child(-n+2) {
+    border-bottom: 1px solid #e0e8e4;
+  }
+}
+
+@media (max-width: 760px) {
+  .ges-context {
+    padding: 19px;
+  }
+
+  .ges-metric {
+    padding: 18px;
+  }
+
+  .ges-findings,
+  .ges-roadmap {
+    padding: 18px;
+  }
+
+  .ges-finding {
+    grid-template-columns: 36px minmax(0, 1fr);
+    gap: 13px;
+  }
+
+  .ges-finding-icon {
+    width: 36px;
+    height: 36px;
+  }
+
+  .ges-timing {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .ges-roadmap-heading {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .ges-phases {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .ges-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .ges-metric {
+    border-right: 0;
+    border-bottom: 1px solid #e0e8e4;
+  }
+
+  .ges-metric:last-child {
+    border-bottom: 0;
+  }
+}
+
+
+
+/* Executive summary alignment with SEO Hygiene */
+
+.ga-audit .ges-section {
+  padding: 48px 0 76px;
+  background: #ffffff;
+}
+
+.ges-context {
+  background: #e3efeb;
+  border: none;
+  border-radius: 4px;
+  padding: 28px 32px;
+  margin-top: 0;
+  margin-bottom: 28px;
+}
+
+.ges-context p {
+  font-size: 16px;
+  line-height: 1.85;
+  color: #102c36;
+}
+
+@media (max-width: 760px) {
+  .ges-context {
+    padding: 20px;
+  }
+}
+
