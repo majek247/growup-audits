@@ -1,3 +1,4 @@
+import CompetitiveVisibility from './CompetitiveVisibility';
 import SourceIntelligence from './SourceIntelligence';
 import { createPortal } from 'react-dom';
 import { useId } from 'react';
@@ -32,7 +33,6 @@ const labelOf=(r:Run)=>platforms[platformOf(r)];
 const classified=(r:Run)=>['recommended','listed','absent'].includes(r.status);
 const reviewedRuns=runs.filter(classified);
 const archivedRuns=runs.filter(r=>r.archived!==false);
-const discovered=reviewedRuns.filter(r=>!r.branded);
 const mentioned=(rs:Run[])=>rs.filter(r=>r.status==='recommended'||r.status==='listed').length;
 const ownHits=(rs:Run[])=>rs.filter(r=>r.ownSource||r.sources.some(s=>sourceDomain(s)==='attribute-iq.com')).length;
 const sampleCount=(rs:Run[])=>rs.filter(classified).length;
@@ -46,7 +46,6 @@ const sources=Array.from(domainCounts.values()).sort((a,b)=>b.count-a.count);
 const logoDomains=['chatgpt.com','gemini.google.com','perplexity.ai','google.com'];
 function Logo({index}:{index:number}){const [failed,setFailed]=useState(false);return index===2?<svg className="gae-logo" viewBox="0 0 32 32" fill="none" stroke="#208b96" strokeWidth="1.65" strokeLinejoin="round" aria-label="Perplexity"><path d="M16 2v28M6 3v22l10-9 10 9V3L16 12 6 3Zm0 8H2v14h4m20-14h4v14h-4M16 16 6 25m10-9 10 9"/></svg>:failed?<span className="gae-logo-fallback">{['GPT','G','P','AI'][index]}</span>:<img className="gae-logo" alt="" src={'https://img.logo.dev/'+logoDomains[index]+'?token=pk_KnI5jJk1QmKibGPEWPdFjw&size=48&format=png'} onError={()=>setFailed(true)}/>;}
 function Status({run}:{run:Run}){return <span className={'gae-status '+run.status}>{run.branded&&run.status==='listed'?'Brand queried':statusLabel[run.status]}</span>}
-function Metric({value,label,note,tip}:{value:string|number;label:string;note?:string;tip:string}){return <div className="gae-metric"><div><strong>{value}</strong><span className="gae-tooltip" tabIndex={0} aria-label={tip}>ⓘ<span role="tooltip">{tip}</span></span></div><b>{label}</b>{note&&<small>{note}</small>}</div>}
 function LinkOut({link}:{link:Link}){return <a href={link.url} target="_blank" rel="noreferrer noopener">{link.title} ↗</a>}
 function ChatArchive({run,prompt,onClose}:{run:Run;prompt:Prompt;onClose:()=>void}){
  const dialog=useRef<HTMLDialogElement>(null);
@@ -244,11 +243,18 @@ export default function AiVisibility(){
   {title}
 </strong>
 <small>{desc}</small></button>)}</div>
- {tab!==1&&<div className="gae-toolbar"><span>{tab===0?archivedRuns.length+' full responses archived · '+reviewedRuns.length+' classified · '+(240-reviewedRuns.length)+' awaiting review':tab===1?'Strategic analysis of archived source evidence':'Initial recommendations based on reviewed platform evidence'}</span><button className="gae-outline" onClick={doExport} disabled={busy}>{busy?'Exporting…':'↓ Export XLSX'}</button></div>}{error&&<p role="alert">{error}</p>}
+ {tab===2&&<div className="gae-toolbar"><span>{tab===0?archivedRuns.length+' full responses archived · '+reviewedRuns.length+' classified · '+(240-reviewedRuns.length)+' awaiting review':tab===1?'Strategic analysis of archived source evidence':'Initial recommendations based on reviewed platform evidence'}</span><button className="gae-outline" onClick={doExport} disabled={busy}>{busy?'Exporting…':'↓ Export XLSX'}</button></div>}{error&&<p role="alert">{error}</p>}
  {tab===0&&<>
- <div className="gae-metrics"><Metric value={20} label="Buyer prompts" note="18 unbranded · 2 branded" tip="The same twenty buyer questions are used for each platform; the two questions mentioning AttributeIQ are analysed separately."/><Metric value={reviewedRuns.length+" / 240"} label="Responses reviewed" note={archivedRuns.length+" full answers archived"} tip="Three responses per prompt across four platforms are planned. Reviewed responses may have an original share link only when a full local archive is unavailable."/><Metric value={count(discovered,'recommended')} label="Unbranded recommendations" note={"Across "+discovered.length+" unbranded responses"} tip="Explicit or conditional recommendation of AttributeIQ in an unbranded answer. Listing it alone does not count."/><Metric value={(mentioned(discovered)/discovered.length*100).toFixed(1)+'%'} label="Unbranded mention rate" note={mentioned(discovered)+" of "+discovered.length+" responses"} tip="Share of reviewed unbranded responses recommending or listing AttributeIQ as a product. Appearing solely as a cited publisher does not count."/></div>
- <div className="gae-platform-strip">{platforms.map((p,i)=><div key={p}><Logo index={i}/><b>{p}</b><span>{prompts.flatMap(q=>getRuns(q,i)).filter(classified).length+' / 60 reviewed'}</span></div>)}</div>
- <div className="gae-stage">{stages.map(s=><button key={s} className={stage===s?'active':''} onClick={()=>setStage(s)}>{s}</button>)}</div>
+ <CompetitiveVisibility records={prompts.flatMap(prompt=>platforms.flatMap((platform,i)=>getRuns(prompt,i).map(run=>({prompt,platform,run}))))} platforms={platforms} renderLogo={i=><Logo index={i}/>} onOpen={({run,prompt})=>setOpen({run,prompt})}/>
+ <section className="gcv-table-panel gae-prompt-panel" id="gae-prompt-analysis" aria-labelledby="gae-prompt-heading">
+   <header className="gcv-table-head">
+     <div>
+       <h3 id="gae-prompt-heading">Buyer Prompt Analysis</h3>
+       <p>Explore how AI platforms respond to the questions potential customers ask, including product recommendations, competitor mentions and cited sources.</p>
+     </div>
+   </header>
+
+ <div style={{display:"flex",alignItems:"center",justifyContent:"space-between",flexWrap:"wrap",gap:12}}><div className="gae-stage" style={{flex:"1 1 600px",minWidth:0}}>{stages.map(s=><button key={s} className={stage===s?'active':''} onClick={()=>setStage(s)}>{s}</button>)}</div><div style={{marginLeft:"auto",flexShrink:0}}><button className="gae-outline" onClick={doExport} disabled={busy}>{busy?'Exporting…':'↓ Export XLSX'}</button></div></div>
  <div className="gae-filters"><input aria-label="Search prompts" placeholder="Search prompts, buyers or keywords…" value={search} onChange={e=>setSearch(e.target.value)}/><label>Visibility<select value={vis} onChange={e=>setVis(e.target.value)}><option value="all">All prompts</option><option value="recommended">Recommended</option><option value="listed">Named</option><option value="absent">Not mentioned in any tested run</option><option value="pending">Pending platform tests</option></select></label><label>Platform<select value={platform} onChange={e=>setPlatform(e.target.value)}><option value="all">Any platform</option>{platforms.map(p=><option key={p}>{p}</option>)}</select></label><small>{filtered.length} of 20 prompts</small></div>
  <div className="gae-layout"><aside><header><b>Buyer prompt library</b><small>{filtered.length} prompts</small></header><div className="gae-legend"><span className="recommended">● Recommended</span><span className="listed">● Named</span><span className="absent">○ None</span><span>○ Pending</span></div><div className="gae-prompt-list">{filtered.map(p=><button key={p.id} className={current?.id===p.id?'active':''} onClick={()=>setSelected(p.id)}><span className="gae-num">{p.id.slice(1)}</span><div><strong>{p.prompt}</strong><small>{p.stage} · {p.buyer}</small></div><div className="gae-dots">{(platform==='all'?allRuns(p):getRuns(p,platforms.indexOf(platform))).map(r=><span key={labelOf(r)+r.run} className={r.status} title={labelOf(r)+' · Run '+r.run+': '+statusLabel[r.status]}>●</span>)}</div></button>)}</div></aside>
  {current?<article className="gae-detail"><div className="gae-detail-meta"><span>{current.id} · {current.stage}</span><span>{current.runs[0].branded?'Branded prompt':'Unbranded prompt'}</span></div><h2>{current.prompt}</h2><p className="gae-buyer">Buyer <b>{current.buyer}</b></p><div className="gae-table-wrap"><table><thead><tr>
@@ -326,7 +332,7 @@ return <Fragment key={p}>
 </tr>
 
 </Fragment>})}</tbody></table></div>
- <div className="gae-pagination"><button disabled={index<=0} onClick={()=>setSelected(filtered[index-1].id)}>←</button><small>{index+1} / {filtered.length}</small><button disabled={index>=filtered.length-1} onClick={()=>setSelected(filtered[index+1].id)}>→</button></div></article>:<p>No prompts match the filters.</p>}</div></>}
+ <div className="gae-pagination"><button disabled={index<=0} onClick={()=>setSelected(filtered[index-1].id)}>←</button><small>{index+1} / {filtered.length}</small><button disabled={index>=filtered.length-1} onClick={()=>setSelected(filtered[index+1].id)}>→</button></div></article>:<p>No prompts match the filters.</p>}</div></section></>}
  {tab===1&&<SourceIntelligence records={prompts.flatMap(prompt=>platforms.flatMap((platform,i)=>getRuns(prompt,i).map(run=>({prompt,platform,run}))))} onOpen={({run,prompt})=>setOpen({run,prompt})}/>}
  {tab===2&&<section><h3>Content opportunities</h3><p>Initial editorial recommendations from the reviewed platform baseline. Verify competitor pages, product claims and existing URLs before implementation.</p><div className="gae-table-wrap"><table><thead><tr><th>Buyer prompt</th><th>Missing information / finding</th><th>Recommended update</th><th>Priority</th></tr></thead><tbody>{prompts.map(p=><tr key={p.id}><td><strong>{p.prompt}</strong></td><td>{findings(p)}</td><td>{recommendations[p.id][1]}</td><td>{p.priority}</td></tr>)}</tbody></table></div></section>}
  {open&&<ChatArchive run={open.run} prompt={open.prompt} onClose={()=>setOpen(null)}/>}

@@ -125,6 +125,7 @@ function SourcePagesDialog<T extends EvidenceRecord>({source,matched,scope,onRev
 
 export default function SourceIntelligence<T extends EvidenceRecord>({records,onOpen}:{records:T[];onOpen:(r:T)=>void}){
   const [lane,setLane]=useState<string>('All sources'), [pageSelection,setPageSelection]=useState<{domain:string;stage:string;platform:string}|null>(null),[limit,setLimit]=useState(10),[reviews,setReviews]=useState(loadReviews);
+  const [sourcePlatform,setSourcePlatform]=useState('All platforms');
   const all=useMemo(()=>records.filter(reviewed),[records]);
 
   const sources=useMemo(()=>buildSources(records,reviews),[records,reviews]);
@@ -141,9 +142,10 @@ export default function SourceIntelligence<T extends EvidenceRecord>({records,on
   const topOwnedPage=mostCitedPage('Owned');
   const updateReview=(d:string,patch:Review)=>setReviews(prev=>{const next={...prev,[d]:{...prev[d],...patch}};try{localStorage.setItem('growup-attributeiq-source-reviews-v1',JSON.stringify(next));}catch{/* private browsing */}return next;});
   const selectLane=(next:string)=>{setLane(next);setPageSelection(null);};
-  const activeSource=pageSelection?sources.find(s=>s.domain===pageSelection.domain):undefined;
+  const activeSource=pageSelection?(pageSelection.platform==='All platforms'?sources:buildSources(records.filter(r=>r.platform===pageSelection.platform),reviews)).find(s=>s.domain===pageSelection.domain):undefined;
   const activeMatches=activeSource&&pageSelection?activeSource.records.filter(r=>(pageSelection.platform==='All platforms'||r.platform===pageSelection.platform)&&(pageSelection.stage==='All stages'||r.prompt.stage===pageSelection.stage)):[];
-  const heatSources=sources.filter(s=>s.n&&(lane==='All sources'||s.lane===lane));
+  const platformSources=sourcePlatform==='All platforms'?sources:buildSources(records.filter(r=>r.platform===sourcePlatform),reviews);
+  const heatSources=platformSources.filter(s=>s.n&&(lane==='All sources'||s.lane===lane));
   const heat=heatSources.slice(0,limit);
   const heatMax=Math.max(1,...heat.flatMap(s=>stageNames.map(t=>s.stages[t]||0)));
 
@@ -170,13 +172,16 @@ export default function SourceIntelligence<T extends EvidenceRecord>({records,on
     <div className="gsi-insight"><div><b>Context</b><p>Rather than looking at citations in isolation, we've broken them down by the types of questions potential customers are asking. This makes it easier to <strong>identify which websites are worth investigating for outreach, which competitor pages deserve closer attention and where AttributeIQ could strengthen its content</strong> to better support buyer decisions.</p></div></div>
     <section className="gsi-panel" id="gsi-heatmap"><header><div><h3>Citation Landscape by Buyer Intent</h3><p>Select any number to explore the individual pages cited.</p></div><div style={{display:'flex',alignItems:'center',gap:10,flexWrap:'wrap'}}>
         <span className="gsi-heat-legend">Fewer <i/><i/><i/><i/> More</span>
+        <select aria-label="AI platform" value={sourcePlatform} onChange={e=>{setSourcePlatform(e.target.value);setPageSelection(null);}} style={{width:'auto'}}>
+          {['All platforms','ChatGPT','Gemini','Perplexity','AI Mode'].map(x=><option key={x} value={x}>{x==='AI Mode'?'Google AI Mode':x}</option>)}
+        </select>
         <select aria-label="Source category" value={lane} onChange={e=>selectLane(e.target.value)} style={{width:'auto'}}>
           {lanes.map(x=><option key={x} value={x}>{x==='Competitor'?'Competitors':x==='Owned'?'Owned content':x}</option>)}
         </select>
-        <button className="gsi-btn" onClick={()=>exportCsv(sources.filter(s=>lane==='All sources'||s.lane===lane))}>↓ Export CSV</button>
+        <button className="gsi-btn" onClick={()=>exportCsv(heatSources)}>↓ Export CSV</button>
       </div></header>
-      <div className="gsi-table-scroll"><table className="gsi-heat"><thead><tr><th>Source</th>{stageShort.map((t,i)=><th key={t} title={stageNames[i]}>{t}</th>)}<th>Total</th></tr></thead><tbody>{heat.map(s=><tr key={s.domain}><th>{s.domain}<small>{s.lane}</small></th>{stageNames.map(t=>{const n=s.stages[t]||0;return <td key={t}><button className="gsi-heatcell" style={{background:n?'rgba(19,112,112,'+(0.12+0.78*n/heatMax)+')':'#f2f5f4',color:n/heatMax>.56?'#fff':'#163b40'}} aria-label={s.domain+' · '+t+' · '+n+' citing answers'} disabled={!n} onClick={()=>setPageSelection({domain:s.domain,stage:t,platform:'All platforms'})}>{n||'—'}</button></td>;})}<td><button className="gsi-total-link" type="button" onClick={()=>setPageSelection({domain:s.domain,stage:'All stages',platform:'All platforms'})}>{s.n}</button></td></tr>)}</tbody></table></div>
-      {!heat.length&&<p className="gsi-empty">No unbranded citing answers for this source category.</p>}
+      <div className="gsi-table-scroll"><table className="gsi-heat"><thead><tr><th>Source</th>{stageShort.map((t,i)=><th key={t} title={stageNames[i]}>{t}</th>)}<th>Total</th></tr></thead><tbody>{heat.map(s=><tr key={s.domain}><th>{s.domain}<small>{s.lane}</small></th>{stageNames.map(t=>{const n=s.stages[t]||0;return <td key={t}><button className="gsi-heatcell" style={{background:n?'rgba(19,112,112,'+(0.12+0.78*n/heatMax)+')':'#f2f5f4',color:n/heatMax>.56?'#fff':'#163b40'}} aria-label={s.domain+' · '+t+' · '+n+' citing answers'} disabled={!n} onClick={()=>setPageSelection({domain:s.domain,stage:t,platform:sourcePlatform})}>{n||'—'}</button></td>;})}<td><button className="gsi-total-link" type="button" onClick={()=>setPageSelection({domain:s.domain,stage:'All stages',platform:sourcePlatform})}>{s.n}</button></td></tr>)}</tbody></table></div>
+      {!heat.length&&<p className="gsi-empty">No unbranded citing answers for these filters.</p>}
       <footer className="gsi-footer">
         <small>Showing {heat.length} of {heatSources.length} cited domains · Counts represent unique unbranded answers.</small>
         <div className="gsi-row-options">
