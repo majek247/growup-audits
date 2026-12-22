@@ -1,0 +1,5 @@
+.gae-dialog[data-platform="Perplexity"] .gae-chat-assistant .gae-logo{color:#208b96}
+.gae-dialog[data-platform="Perplexity"] .gae-pp-citation{color:#16727d;font-size:.78em;background:#e8f3f2;padding:2px 5px;border-radius:4px;text-decoration:none;white-space:normal;margin:0 2px}
+.gae-dialog[data-platform="Perplexity"] .gae-pp-citation:hover{text-decoration:underline}
+.gae-dialog[data-platform="Perplexity"] .gae-transcript table{min-width:420px}
+.gae-dialog[data-platform="Perplexity"] .gae-transcript td{overflow-wrap:anywhere}
