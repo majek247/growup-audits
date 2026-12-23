@@ -23,30 +23,30 @@ const phases: Phase[] = [
         "owner": "SEO + Analytics",
         "timing": "Week 1",
         "benefit": "Measure progress consistently.",
-        "reason": "The existing audit provides a starting point for understanding where AttributeIQ appears in AI-generated recommendations and where competitors have stronger visibility.",
+        "reason": "Use the existing audit of 240 AI-generated responses as the starting point for measuring progress over the next 90 days. Future tests should follow the same approach so results can be compared consistently.",
         "tasks": [
-          "Record the existing share of AI voice, product mentions and recommendation figures.",
-          "Retain the original buyer prompts, platform settings and captured responses.",
-          "Identify the priority buyer questions to monitor throughout the next 90 days."
+          "Record AttributeIQ's 9.3% share of AI voice, 49 brand mentions and performance across each platform.",
+          "Retain the 20 original buyer questions, using three runs per question across all four platforms.",
+          "Establish a monthly reporting template covering brand mentions, competitor visibility and cited sources."
         ],
-        "measure": "Brand mentions, recommendations, share of AI voice and cited pages.",
-        "done": "A documented baseline and repeatable measurement approach."
+        "measure": "Monthly changes in brand mentions, share of AI voice and visibility for individual buyer questions.",
+        "done": "Baseline figures recorded and monthly reporting established using the original testing methodology."
       },
       {
-        "title": "Optimise priority software comparisons",
+        "title": "Optimise priority software comparison pages",
         "source": "AI Content Strategy",
         "section": "ai-visibility",
         "owner": "SEO + Content",
         "timing": "Weeks 1–3",
         "benefit": "Improve visibility during vendor discovery.",
-        "reason": "AttributeIQ was absent from all 12 tested answers for both broad B2B marketing attribution software and multi-touch attribution tools.",
+        "reason": "AttributeIQ did not appear in any of the 24 responses to the two priority software discovery questions. As the website already has articles covering both topics, the immediate opportunity is to improve these pages rather than create new ones.",
         "tasks": [
-          "Start with the existing B2B marketing attribution software comparison.",
-          "Improve the multi-touch attribution tools comparison.",
-          "Review frequently cited competitor pages and strengthen comparison criteria, product evidence and pricing information."
+          "Update the existing B2B marketing attribution and multi-touch attribution software comparison articles.",
+          "Review frequently cited competitor articles to identify missing comparison criteria, pricing details and product information.",
+          "Strengthen both articles with verified feature comparisons, integration requirements, product screenshots and practical use cases."
         ],
-        "measure": "Mentions and recommendations across P01 and P02.",
-        "done": "Priority comparison pages updated and ready for retesting."
+        "measure": "Changes in AttributeIQ's mentions and recommendations across the two priority software discovery questions.",
+        "done": "Both comparison articles updated, published and included in the next round of AI visibility testing."
       },
       {
         "title": "Improve existing alternatives and affordability guides",
@@ -55,14 +55,14 @@ const phases: Phase[] = [
         "owner": "SEO + Content",
         "timing": "Weeks 2–4",
         "benefit": "Reach buyers evaluating competing platforms.",
-        "reason": "Several existing articles already address questions around pricing and competitor alternatives, but AttributeIQ is not consistently featured in the corresponding AI answers.",
+        "reason": "AttributeIQ was absent from all 12 responses to the affordable HockeyStack alternatives question and appeared in only three of the 12 responses to the equivalent Dreamdata question. Both represent opportunities to reach buyers who are actively considering a different software provider.",
         "tasks": [
-          "Prioritise the HockeyStack and Dreamdata alternatives articles.",
-          "Strengthen the existing affordability guide and address trial-related questions.",
-          "Maintain the visibility already established for Factors.ai alternatives."
+          "Update the HockeyStack and Dreamdata alternatives articles with accurate pricing, feature comparisons and implementation requirements.",
+          "Improve the affordability guide by addressing subscription costs, free trials and suitability for smaller B2B marketing teams.",
+          "Review the existing Factors.ai alternatives article to ensure its information remains accurate and competitive."
         ],
-        "measure": "Product mentions across affordability and competitor-alternative prompts.",
-        "done": "Priority articles updated with verified comparisons and product information."
+        "measure": "Changes in AttributeIQ's mentions and recommendations across pricing, affordability and competitor alternatives questions.",
+        "done": "Priority articles updated with verified pricing, product comparisons and trial information, then included in monthly visibility testing."
       }
     ]
   },
@@ -73,52 +73,52 @@ const phases: Phase[] = [
     "goal": "Address remaining buyer questions and improve the quality of supporting information.",
     "initiatives": [
       {
-        "title": "Create content for validated buyer gaps",
+        "title": "Address gaps in SEO and customer journey attribution content",
         "source": "AI Content Strategy",
         "section": "ai-visibility",
         "owner": "SEO + Content",
         "timing": "Weeks 5–7",
         "benefit": "Reach buyers not adequately served by existing content.",
-        "reason": "The content strategy identifies opportunities to address specific buyer needs, including SEO attribution and customer journey attribution tools.",
+        "reason": "The audit highlights SEO attribution and customer journey tracking as areas where AttributeIQ could gain greater visibility. These topics are particularly relevant to marketing teams evaluating software that connects website activity with pipeline and revenue.",
         "tasks": [
-          "Confirm which opportunities genuinely require new pages.",
-          "Develop the proposed SEO attribution tools comparison.",
-          "Prioritise further content based on buyer relevance and verified product capabilities."
+          "Review the pages most frequently cited in responses to both buyer questions.",
+          "Create dedicated comparison guides covering the evaluation criteria, product capabilities and integrations buyers need to consider.",
+          "Include relevant AttributeIQ workflows, product screenshots and links to supporting feature pages."
         ],
-        "measure": "New content published, organic discovery and mentions for targeted prompts.",
-        "done": "Approved new articles published and connected to relevant product pages."
+        "measure": "Organic search visibility and changes in AttributeIQ's mentions and recommendations for the two targeted buyer questions.",
+        "done": "Content gaps confirmed, new articles published where needed and both questions retested."
       },
       {
-        "title": "Strengthen integration and product evidence",
+        "title": "Improve integration and product feature pages",
         "source": "AI Content Strategy",
         "section": "ai-visibility",
         "owner": "Product Marketing + Content",
         "timing": "Weeks 5–8",
         "benefit": "Make product capabilities easier to evaluate.",
-        "reason": "AttributeIQ has opportunities to provide clearer evidence around its integrations, reporting capabilities and attribution models.",
+        "reason": "The audit identifies visibility gaps around GA4 and HubSpot integrations, marketing pipeline reporting and attribution models. These questions come from buyers with specific technical and reporting requirements, making existing feature and integration pages important areas for optimisation.",
         "tasks": [
-          "Improve GA4 and HubSpot integration content.",
-          "Add practical examples of pipeline reporting and board-ready reporting.",
-          "Explain supported attribution models with accurate product screenshots and examples."
+          "Update GA4 and HubSpot integration pages with connection requirements, supported functionality and examples of how data is combined.",
+          "Improve pipeline and board-ready reporting pages with product screenshots, example reports and explanations of how metrics are calculated.",
+          "Document the attribution models AttributeIQ supports, highlighting their differences, practical applications and any limitations."
         ],
-        "measure": "Mentions across integration and feature-fit questions.",
-        "done": "Updated pages supported by verified product information."
+        "measure": "Changes in AttributeIQ's mentions and recommendations across integration, reporting and attribution model questions.",
+        "done": "Priority integration and feature pages updated with verified product information, screenshots and practical examples."
       },
       {
-        "title": "Investigate and approach relevant external sources",
+        "title": "Secure coverage on frequently cited websites",
         "source": "Source Analysis",
         "section": "ai-visibility",
         "owner": "SEO + Digital PR",
         "timing": "Weeks 6–8",
         "benefit": "Expand relevant third-party coverage.",
-        "reason": "Frequently cited external websites provide a starting point for identifying publishers and comparison pages that may be worth approaching.",
+        "reason": "HeySid appeared as a source in 32 AI-generated answers, making it a useful starting point for outreach research. We recommend reviewing the individual articles being cited, alongside other relevant publications, to identify where AttributeIQ could be included.",
         "tasks": [
-          "Review HeySid and other frequently referenced external domains.",
-          "Qualify individual pages based on audience, editorial quality and relevance.",
-          "Develop tailored outreach using original research, product examples or credible customer findings."
+          "Review frequently cited software comparisons and buying guides that do not currently feature AttributeIQ.",
+          "Assess each opportunity based on the publisher's audience, editorial standards and relevance to B2B attribution software.",
+          "Contact relevant publishers with verified product information, customer examples and original research that could add value to their articles."
         ],
-        "measure": "Qualified outreach opportunities, editorial responses and relevant coverage.",
-        "done": "A researched outreach list and initial editorial pitches."
+        "measure": "Relevant outreach prospects identified, positive editorial responses and new published brand mentions.",
+        "done": "A shortlist of relevant publishers compiled and tailored outreach sent to priority contacts."
       }
     ]
   },
@@ -129,52 +129,52 @@ const phases: Phase[] = [
     "goal": "Understand which improvements are associated with stronger visibility and where further work is needed.",
     "initiatives": [
       {
-        "title": "Retest priority AI buyer questions",
+        "title": "Repeat the original AI visibility audit",
         "source": "Platform Results",
         "section": "ai-visibility",
         "owner": "SEO + Analytics",
         "timing": "Weeks 9–10",
         "benefit": "Assess changes against the original baseline.",
-        "reason": "Repeating the original questions provides a more useful comparison than relying on isolated AI answers or introducing a different set of prompts.",
+        "reason": "Once the priority content updates and initial outreach have been implemented, repeat the original audit to establish whether AttributeIQ is appearing more frequently in AI-generated recommendations.",
         "tasks": [
-          "Repeat the original buyer questions across the same four AI platforms.",
-          "Use three comparable runs per prompt and record the testing conditions.",
-          "Compare brand mentions, recommendations and share of AI voice with the baseline."
+          "Repeat all 20 original buyer questions across ChatGPT, Gemini, Perplexity and Google AI Mode, collecting 240 new responses.",
+          "Maintain three runs per question on each platform and document the testing dates and settings.",
+          "Compare the new results against AttributeIQ's initial 49 brand mentions and 9.3% share of AI voice across unbranded answers."
         ],
-        "measure": "Changes in mention rates, recommendation rates and competitive share.",
-        "done": "Comparable results recorded with testing dates and limitations."
+        "measure": "Changes in brand mentions, competitive share of AI voice and visibility across individual buyer questions.",
+        "done": "A complete follow-up audit with updated platform-level and question-level comparisons against the original baseline."
       },
       {
-        "title": "Review citation changes and refine content",
+        "title": "Review citation changes and identify further content improvements",
         "source": "Source Analysis & AI Content Strategy",
         "section": "ai-visibility",
         "owner": "SEO + Content",
         "timing": "Weeks 10–12",
         "benefit": "Identify remaining content and citation opportunities.",
-        "reason": "The first round of improvements should be reviewed alongside any changes in the pages AI platforms reference.",
+        "reason": "The follow-up audit should help us understand which content updates have been accompanied by improvements in visibility, which competitor pages AI platforms continue to reference and where further work is needed.",
         "tasks": [
-          "Review newly cited pages and changes in competitor coverage.",
-          "Identify buyer questions where AttributeIQ remains underrepresented.",
-          "Refine priority content using the latest findings and verified product evidence."
+          "Compare the websites and individual pages cited in the original and follow-up audits.",
+          "Review competitor articles that continue to receive citations for questions where AttributeIQ is still absent.",
+          "Identify and address remaining gaps in AttributeIQ's comparison articles, product information and supporting evidence."
         ],
-        "measure": "Relevant page citations, product mentions and completed content updates.",
-        "done": "A revised list of content optimisation priorities."
+        "measure": "Changes in citations to AttributeIQ's website, competitor citation frequency and brand mentions across priority buyer questions.",
+        "done": "A prioritised list of further content improvements informed by the follow-up audit."
       },
       {
-        "title": "Review commercial outcomes and next-quarter priorities",
+        "title": "Assess commercial performance and agree next-quarter priorities",
         "source": "Executive Summary",
         "section": "ai-visibility",
         "owner": "CMO + SEO + Analytics",
         "timing": "Weeks 12–13",
         "benefit": "Focus further work on promising opportunities.",
-        "reason": "AI visibility should be considered alongside wider commercial performance rather than treated as a standalone measure of success.",
+        "reason": "At the end of the 90 days, assess whether improvements in AI search visibility are translating into website visits, product signups and qualified leads. Use these findings to inform AttributeIQ's marketing priorities for the following quarter.",
         "tasks": [
-          "Review AI visibility, measurable referral visits and qualified signups.",
-          "Assess content delivery, editorial coverage and commercial relevance.",
-          "Agree priorities, owners and measurement requirements for the next quarter."
+          "Review changes in AI search visibility alongside referral traffic, trial signups and qualified leads originating from AI platforms, where identifiable.",
+          "Assess which content updates and editorial placements have delivered measurable results.",
+          "Agree which content, outreach and optimisation activities should receive further investment over the next 90 days."
         ],
-        "measure": "AI visibility, measurable referral traffic and qualified signups where attributable.",
-        "done": "Leadership review completed and next-quarter priorities agreed."
+        "measure": "Changes in competitive share of AI voice, AI referral traffic, trial signups and qualified leads where attribution is available.",
+        "done": "A 90-day performance review completed and an agreed set of marketing priorities for the following quarter."
       }
     ]
   }
@@ -196,11 +196,11 @@ export default function AiSearchRoadmap({onNavigate}:{onNavigate?:(id:string)=>v
     try{
       const wb=new ExcelJS.Workbook();
       const sheet=wb.addWorksheet("90-Day Roadmap");
-      sheet.addRow(["Priority","Phase","Days","Timing","Initiative","Expected benefit","Suggested owner","Audit section","Why it matters","Implementation","Success measure","Completion criteria"]);
-      phases.forEach((p,pi)=>p.initiatives.forEach((t,i)=>sheet.addRow([order(pi,i),p.title,p.days,t.timing,t.title,t.benefit,t.owner,t.source,t.reason,t.tasks.map(x=>"• "+x).join("\n"),t.measure,t.done])));
-      sheet.columns.forEach((c,i)=>{c.width=[12,27,15,18,45,44,28,34,65,82,60,65][i];});
+      sheet.addRow(["Priority","Phase","Days","Timing","Initiative","Suggested owner","Audit section","Why it matters","Implementation","Success measure","Completion criteria"]);
+      phases.forEach((p,pi)=>p.initiatives.forEach((t,i)=>sheet.addRow([order(pi,i),p.title,p.days,t.timing,t.title,t.owner,t.source,t.reason,t.tasks.map(x=>"• "+x).join("\n"),t.measure,t.done])));
+      sheet.columns.forEach((c,i)=>{c.width=[12,27,15,18,55,28,34,65,82,60,65][i];});
       sheet.views=[{state:"frozen",ySplit:1}];
-      sheet.autoFilter={from:{row:1,column:1},to:{row:1+total,column:12}};
+      sheet.autoFilter={from:{row:1,column:1},to:{row:1+total,column:11}};
       sheet.getRow(1).eachCell(c=>{c.font={bold:true,color:{argb:"FFFFFFFF"}};c.fill={type:"pattern",pattern:"solid",fgColor:{argb:"FF10383D"}};});
       for(let i=2;i<=sheet.rowCount;i++){const row=sheet.getRow(i);row.height=105;row.alignment={vertical:"top",wrapText:true};}
       const note=wb.addWorksheet("Scope");
@@ -221,7 +221,7 @@ export default function AiSearchRoadmap({onNavigate}:{onNavigate?:(id:string)=>v
       </header>
       {error&&<p className="grm-error" role="alert">{error}</p>}
       <div className="grm-context">
-        <p>We would recommend starting with <strong>the existing comparison pages where AttributeIQ has little or no visibility in AI-generated recommendations.</strong> Once these have been improved, the focus should move towards filling remaining content gaps, securing relevant third-party coverage and repeating the original buyer questions to understand what has changed.</p>
+        <p>The initial priority over the next 90 days should be to <strong>update the B2B marketing attribution and multi-touch attribution software comparisons</strong>, given AttributeIQ's absence from the answers to both questions. From there, we recommend working through the remaining content recommendations and approaching relevant websites identified in the source analysis.</p>
       </div>
       <div className="grm-phases" role="group" aria-label="Roadmap phase">
         {phases.map((p,i)=><button type="button" key={p.days} className={"grm-phase"+(active===i?" is-active":"")} aria-pressed={active===i} onClick={()=>{setActive(i);setExpanded(null);}}>
@@ -232,16 +232,16 @@ export default function AiSearchRoadmap({onNavigate}:{onNavigate?:(id:string)=>v
       <section className="grm-panel" aria-label={phase.title}>
         <header className="grm-panel-head"><div><small>{phase.days}</small><h3>{phase.title}</h3><p>{phase.goal}</p></div><span className="grm-count">{phase.initiatives.length} initiatives</span></header>
         <div className="grm-scroll">
-          <table className="grm-table">
-            <thead><tr><th scope="col">Priority</th><th scope="col">Initiative</th><th scope="col">Expected benefit</th><th scope="col">Suggested owner</th><th scope="col">Timing</th><th scope="col"><span className="grm-sr">Details</span></th></tr></thead>
+          <table className="grm-table grm-table--ai-compact">
+            <thead><tr><th scope="col">Priority</th><th scope="col">Initiative</th><th scope="col">Suggested owner</th><th scope="col">Timing</th><th scope="col"><span className="grm-sr">Details</span></th></tr></thead>
             <tbody>{phase.initiatives.map((t,i)=>{
               const n=order(active,i),open=expanded===n;
               return <Fragment key={n}>
                 <tr className={open?"grm-active":""}>
-                  <td className="grm-order">{pad(n)}</td><td><strong>{t.title}</strong><small>{t.source}</small></td><td>{t.benefit}</td><td>{t.owner}</td><td className="grm-timing">{t.timing}</td>
+                  <td className="grm-order">{pad(n)}</td><td><strong>{t.title}</strong><small>{t.source}</small></td><td>{t.owner}</td><td className="grm-timing">{t.timing}</td>
                   <td><button className="grm-expand" type="button" aria-expanded={open} aria-controls={"grm-detail-"+n} aria-label={(open?"Close ":"Expand ")+t.title} onClick={()=>setExpanded(open?null:n)}><ChevronDown size={18}/></button></td>
                 </tr>
-                <tr id={"grm-detail-"+n} className="grm-detail-row" hidden={!open}><td colSpan={6}>{open&&<article className="grm-detail">
+                <tr id={"grm-detail-"+n} className="grm-detail-row" hidden={!open}><td colSpan={5}>{open&&<article className="grm-detail">
                   <div className="grm-detail-heading"><h4>{t.title}</h4>{onNavigate&&<button type="button" className="grm-evidence" onClick={()=>onNavigate(t.section)}>View supporting audit <ArrowRight size={15}/></button>}</div>
                   <p className="grm-reason">{t.reason}</p>
                   <h5>What to implement</h5><ul>{t.tasks.map(task=><li key={task}>{task}</li>)}</ul>

@@ -130,3 +130,35 @@
     margin: 0;
 }
 
+
+
+/* Standalone AI roadmap — compact five-column table */
+
+.grm-table.grm-table--ai-compact {
+    min-width: 620px;
+}
+
+.grm-table.grm-table--ai-compact th:nth-child(1) {
+    width: 7%;
+}
+
+.grm-table.grm-table--ai-compact th:nth-child(2) {
+    width: 50%;
+}
+
+.grm-table.grm-table--ai-compact th:nth-child(3) {
+    width: 22%;
+}
+
+.grm-table.grm-table--ai-compact th:nth-child(4) {
+    width: 16%;
+}
+
+.grm-table.grm-table--ai-compact th:nth-child(5) {
+    width: 5%;
+}
+
+.grm-table.grm-table--ai-compact td:nth-child(3),
+.grm-table.grm-table--ai-compact td:nth-child(4) {
+    white-space: nowrap;
+}

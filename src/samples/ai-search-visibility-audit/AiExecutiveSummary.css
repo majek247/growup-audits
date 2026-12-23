@@ -390,3 +390,902 @@
     font-size: 15px;
   }
 }
+
+
+/* AI executive summary — overview refinement */
+
+section[data-ai-summary="true"] {
+    padding-top: 48px !important;
+    margin-top: 0 !important;
+}
+
+section[data-ai-summary="true"] > .tb-container {
+    padding-top: 0 !important;
+    margin-top: 0 !important;
+}
+
+.aiex-competitor-logos {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+}
+
+.aiex-competitor-logos > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    color: #011522;
+    background: transparent;
+    border: 0;
+    padding: 0;
+}
+
+.aiex-competitor-logos img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.aiex-competitor-caption {
+    margin: 12px 0 0 !important;
+    font-size: 13px;
+    line-height: 1.6;
+    font-weight: 400;
+    color: #011522;
+}
+
+@media (max-width: 768px) {
+    section[data-ai-summary="true"] {
+        padding-top: 32px !important;
+    }
+
+    .aiex-competitor-logos {
+        gap: 12px 16px;
+    }
+}
+
+
+/* AI executive summary — platform logos */
+
+.aiex-platform-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px 12px;
+    max-width: 380px;
+}
+
+.aiex-platform-item {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 42px;
+    padding: 8px 12px;
+    background: #f3f7f6;
+    border: 1px solid #e8eeec;
+    border-radius: 3px;
+    color: #011522;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.aiex-platform-item img {
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 4px;
+}
+
+@media (max-width: 480px) {
+    .aiex-platform-grid {
+        gap: 8px;
+    }
+
+    .aiex-platform-item {
+        padding: 8px;
+        font-size: 12px;
+    }
+}
+
+
+/* AI executive summary — unified logo alignment */
+
+.aiex-platform-grid,
+.aiex-competitor-logos {
+    display: flex !important;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px 22px;
+    width: 100%;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+}
+
+.aiex-platform-item,
+.aiex-competitor-logos > span {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 24px;
+    padding: 0 !important;
+    margin: 0;
+    background: transparent !important;
+    border: none !important;
+    border-radius: 0;
+    box-shadow: none;
+    color: #011522;
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+}
+
+.aiex-platform-item img,
+.aiex-competitor-logos img {
+    display: block;
+    width: 24px;
+    height: 24px;
+    object-fit: contain;
+    flex-shrink: 0;
+    border-radius: 4px;
+}
+
+.aiex-competitor-caption {
+    margin: 12px 0 0 !important;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 1.6;
+    color: #011522;
+}
+
+@media (max-width: 768px) {
+    .aiex-platform-grid,
+    .aiex-competitor-logos {
+        gap: 12px 16px;
+    }
+}
+
+
+/* AI executive summary — metric tooltips */
+
+.aiex-metrics {
+    overflow: visible !important;
+    margin-top: 28px;
+}
+
+.aiex-metrics > div {
+    overflow: visible !important;
+    position: relative;
+}
+
+.aiex-metric-title {
+    display: inline-flex !important;
+    align-items: center;
+    gap: 6px;
+}
+
+.aiex-metric-info {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.aiex-metric-info-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    padding: 0;
+    margin: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #648b87;
+    cursor: help;
+}
+
+.aiex-metric-info-button:hover,
+.aiex-metric-info-button:focus-visible {
+    color: #167273;
+    background: #e2efeb;
+}
+
+.aiex-metric-tooltip {
+    position: absolute;
+    bottom: calc(100% + 10px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    width: 260px;
+    max-width: 75vw;
+    padding: 13px 15px;
+    border-radius: 5px;
+    background: #0a2e2e;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    text-align: left;
+    white-space: normal;
+    box-shadow: 0 6px 20px rgba(1, 21, 34, 0.14);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 150ms, transform 150ms;
+    z-index: 100;
+}
+
+.aiex-metric-tooltip::after {
+    content: "";
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 6px solid transparent;
+    border-top-color: #0a2e2e;
+}
+
+.aiex-metric-info:hover .aiex-metric-tooltip,
+.aiex-metric-info:focus-within .aiex-metric-tooltip {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+
+/* AI executive summary — three-column metrics */
+
+.aiex-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+.aiex-metrics > div:last-child {
+    border-right: none !important;
+    border-radius: 0 5px 5px 0;
+}
+
+@media (max-width: 600px) {
+    .aiex-metrics {
+        grid-template-columns: 1fr !important;
+    }
+
+    .aiex-metrics > div:last-child {
+        border-radius: 0 0 5px 5px;
+    }
+}
+
+
+/* AI executive summary — chart header alignment */
+
+.aiex-section :has(> button[data-aiex-platform-link]) {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.aiex-section :has(> button[data-aiex-platform-link]) > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.aiex-section :has(> button[data-aiex-platform-link]) p {
+    max-width: 900px;
+}
+
+.aiex-section button[data-aiex-platform-link] {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    flex-shrink: 0 !important;
+    width: max-content !important;
+    white-space: nowrap !important;
+    margin-top: 2px;
+}
+
+.aiex-section button[data-aiex-platform-link] svg {
+    flex-shrink: 0;
+}
+
+@media (max-width: 600px) {
+    .aiex-section :has(> button[data-aiex-platform-link]) {
+        flex-direction: column;
+        gap: 12px;
+    }
+}
+
+
+/* AI executive summary — share methodology tooltip */
+
+.aiex-share-info {
+    position: relative;
+    display: inline-flex;
+    vertical-align: middle;
+    align-items: center;
+    margin-left: 8px;
+}
+
+.aiex-share-info-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: #648b87;
+    cursor: help;
+}
+
+.aiex-share-info-button:hover,
+.aiex-share-info-button:focus-visible {
+    color: #167273;
+    background: #e2efeb;
+}
+
+.aiex-share-tooltip {
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 50%;
+    transform: translateX(-50%) translateY(4px);
+    width: 330px;
+    max-width: 85vw;
+    padding: 18px;
+    border-radius: 6px;
+    background: #0a2e2e;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    letter-spacing: 0 !important;
+    text-align: left;
+    white-space: normal;
+    box-shadow: 0 8px 24px rgba(1, 21, 34, 0.18);
+    visibility: hidden;
+    opacity: 0;
+    pointer-events: none;
+    z-index: 100;
+    transition: opacity 150ms, transform 150ms;
+}
+
+.aiex-share-tooltip::before {
+    content: "";
+    position: absolute;
+    bottom: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 7px solid transparent;
+    border-bottom-color: #0a2e2e;
+}
+
+.aiex-share-tooltip-title {
+    display: block;
+    margin-bottom: 8px;
+    color: #ffffff !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+}
+
+.aiex-share-tooltip-copy {
+    display: block;
+    color: #e7f1ee;
+}
+
+.aiex-share-formula {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    padding: 16px 0;
+    margin-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff;
+}
+
+.aiex-share-fraction {
+    display: inline-flex;
+    flex-direction: column;
+    text-align: center;
+    font-size: 11px;
+}
+
+.aiex-share-fraction > span:first-child {
+    padding: 0 5px 5px;
+    border-bottom: 1px solid #95b7b2;
+}
+
+.aiex-share-fraction > span:last-child {
+    padding: 5px 5px 0;
+}
+
+.aiex-share-example {
+    display: block;
+    padding: 12px 14px;
+    background: rgba(168, 209, 201, 0.12);
+    border: 1px solid rgba(168, 209, 201, 0.18);
+    border-radius: 4px;
+}
+
+.aiex-share-example > span {
+    display: block;
+    color: #b2d5cf;
+    font-size: 11px;
+    margin-bottom: 4px;
+}
+
+.aiex-share-example > strong {
+    display: block;
+    color: #ffffff !important;
+    font-size: 16px !important;
+    font-weight: 700;
+}
+
+.aiex-share-tooltip-note {
+    display: block;
+    margin-top: 12px;
+    color: #c0d5d0;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.aiex-share-info:hover .aiex-share-tooltip,
+.aiex-share-info:focus-within .aiex-share-tooltip {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+}
+
+.aiex-section div:has(.aiex-share-info) {
+    overflow: visible !important;
+}
+
+@media (max-width: 600px) {
+    .aiex-share-tooltip {
+        left: auto;
+        right: 0;
+        transform: translateY(4px);
+    }
+
+    .aiex-share-info:hover .aiex-share-tooltip,
+    .aiex-share-info:focus-within .aiex-share-tooltip {
+        transform: translateY(0);
+    }
+
+    .aiex-share-tooltip::before {
+        left: auto;
+        right: 4px;
+        transform: none;
+    }
+}
+
+
+/* AI executive summary — final share tooltip refinement */
+
+.aiex-share-info {
+    position: relative;
+    display: inline-flex !important;
+    align-items: center;
+    margin-left: 6px;
+    vertical-align: middle;
+}
+
+.aiex-share-info-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 22px;
+    padding: 0;
+    background: transparent;
+    border: 0;
+    border-radius: 50%;
+    color: #648b87;
+    cursor: help;
+}
+
+.aiex-share-tooltip {
+    position: absolute !important;
+    display: block !important;
+    width: 390px !important;
+    max-width: 85vw;
+    top: calc(100% + 10px);
+    bottom: auto;
+    left: 50%;
+    padding: 18px !important;
+    background: #0a2e2e;
+    border-radius: 6px;
+    color: #ffffff !important;
+    font-size: 12px !important;
+    font-weight: 400 !important;
+    line-height: 1.65 !important;
+    text-align: left;
+    white-space: normal;
+    letter-spacing: 0 !important;
+    visibility: hidden;
+    opacity: 0;
+    transform: translateX(-50%);
+    pointer-events: none;
+    z-index: 500;
+    box-shadow: 0 8px 24px rgba(1, 21, 34, 0.18);
+}
+
+.aiex-share-info:hover .aiex-share-tooltip,
+.aiex-share-info:focus-within .aiex-share-tooltip {
+    visibility: visible !important;
+    opacity: 1 !important;
+    transform: translateX(-50%);
+}
+
+.aiex-share-tooltip-title {
+    display: block;
+    color: #ffffff !important;
+    margin-bottom: 8px;
+    font-size: 13px !important;
+}
+
+.aiex-share-tooltip-copy {
+    display: block;
+    color: #e7f1ee !important;
+}
+
+.aiex-share-table-label {
+    display: block;
+    margin: 14px 0 8px;
+    font-size: 11px !important;
+    font-weight: 600;
+    color: #b2d5cf !important;
+}
+
+.aiex-share-example-table {
+    display: block;
+    border: 1px solid rgba(255,255,255,.15);
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+.aiex-share-table-row {
+    display: grid;
+    grid-template-columns: 52px minmax(0, 1fr) 44px;
+    align-items: center;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    font-size: 11px !important;
+    line-height: 1.55;
+}
+
+.aiex-share-table-row > span {
+    padding: 8px;
+}
+
+.aiex-share-table-row > span:last-child {
+    text-align: center;
+}
+
+.aiex-share-table-header {
+    background: rgba(168,209,201,.12);
+    font-weight: 600;
+    color: #b2d5cf;
+}
+
+.aiex-share-table-total {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 15px 9px 8px;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.aiex-share-actual-results {
+    display: block;
+    margin-top: 12px;
+    padding-top: 8px;
+    border-top: 1px solid rgba(255,255,255,.1);
+}
+
+.aiex-share-result-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 4px 0;
+}
+
+.aiex-share-result-row strong,
+.aiex-share-table-total strong {
+    color: #ffffff !important;
+    font-size: inherit !important;
+}
+
+.aiex-share-example {
+    display: block;
+    margin-top: 12px;
+    padding: 12px !important;
+    background: rgba(168,209,201,.12);
+    border-radius: 4px;
+}
+
+.aiex-share-example .aiex-share-formula {
+    display: flex !important;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    color: #ffffff !important;
+    font-size: 17px !important;
+}
+
+.aiex-share-example .aiex-share-fraction {
+    display: inline-flex;
+    flex-direction: column;
+    text-align: center;
+    font-size: 15px !important;
+}
+
+.aiex-share-fraction > span:first-child {
+    border-bottom: 1px solid #95b7b2;
+    padding: 0 6px 3px;
+}
+
+.aiex-share-fraction > span:last-child {
+    padding: 3px 6px 0;
+}
+
+.aiex-share-calculation-caption {
+    display: block;
+    text-align: center;
+    margin-top: 8px;
+    font-size: 11px !important;
+    color: #b2d5cf !important;
+}
+
+.aiex-section div:has(.aiex-share-info),
+.aiex-section article:has(.aiex-share-info),
+.aiex-section header:has(.aiex-share-info) {
+    overflow: visible !important;
+}
+
+@media (max-width: 600px) {
+    .aiex-share-tooltip {
+        left: auto;
+        right: 0;
+        transform: none;
+    }
+
+    .aiex-share-info:hover .aiex-share-tooltip,
+    .aiex-share-info:focus-within .aiex-share-tooltip {
+        transform: none;
+    }
+}
+
+
+/* AI executive summary — premium findings cards */
+
+.aiex-premium-finding {
+    background: #ffffff;
+    border: 1px solid #e2e8e5;
+    border-radius: 7px;
+    padding: 30px;
+    margin: 0 0 22px;
+    color: #011522;
+}
+
+.aiex-premium-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 18px;
+    margin-bottom: 26px;
+}
+
+.aiex-premium-category {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #167273;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.aiex-premium-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    border-radius: 5px;
+    background: #e6f1ed;
+    color: #167273;
+    flex-shrink: 0;
+}
+
+.aiex-premium-priority {
+    padding: 7px 11px;
+    border: 1px solid #dbe9e3;
+    background: #e8f2ed;
+    border-radius: 3px;
+    color: #236957;
+    font-size: 11px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.aiex-premium-priority.is-immediate {
+    background: #dceee6;
+    border-color: #cde2d8;
+    color: #175747;
+}
+
+.aiex-premium-body {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+    margin-bottom: 26px;
+}
+
+.aiex-premium-narrative h3 {
+    margin: 0 0 14px !important;
+    font-size: clamp(22px, 1.7vw, 28px);
+    font-weight: 800;
+    letter-spacing: -0.035em;
+    line-height: 1.3;
+    color: #011522;
+}
+
+.aiex-premium-narrative p {
+    margin: 0 !important;
+    font-size: 14px;
+    line-height: 1.8;
+    color: #011522;
+}
+
+.aiex-premium-actions {
+    padding-left: 30px;
+    border-left: 1px solid #e3ebe7;
+}
+
+.aiex-premium-actions h4 {
+    margin: 0 0 10px !important;
+    font-size: 14px;
+    font-weight: 800;
+    color: #011522;
+}
+
+.aiex-premium-actions ul {
+    display: flex;
+    flex-direction: column;
+    list-style: none;
+    padding: 0 !important;
+    margin: 0 !important;
+    gap: 0;
+}
+
+.aiex-premium-actions li {
+    display: flex;
+    align-items: flex-start;
+    gap: 11px;
+    padding: 12px 0;
+    margin: 0 !important;
+    border-bottom: 1px solid #edf1ef;
+    font-size: 13px;
+    line-height: 1.7;
+    color: #011522;
+}
+
+.aiex-premium-actions li:last-child {
+    border-bottom: 0;
+    padding-bottom: 0;
+}
+
+.aiex-premium-actions li::before {
+    content: none !important;
+}
+
+.aiex-premium-action-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+    background: #e9f3ef;
+    color: #167273;
+    border-radius: 4px;
+}
+
+.aiex-premium-objective {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 28px;
+    padding: 19px 22px;
+    border: 1px solid #e2ebe7;
+    background: #edf5f2;
+    border-radius: 4px;
+}
+
+.aiex-premium-objective > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.aiex-premium-objective strong {
+    display: block;
+    margin-bottom: 6px;
+    color: #167273;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.aiex-premium-objective p {
+    margin: 0 !important;
+    color: #011522;
+    font-size: 13px;
+    font-weight: 500;
+    line-height: 1.7;
+}
+
+.aiex-premium-objective button {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    flex-shrink: 0;
+    padding: 6px 0;
+    background: transparent;
+    border: 0;
+    color: #167273;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.aiex-premium-objective button:hover {
+    color: #0a2e2e;
+    text-decoration: underline;
+}
+
+@media (max-width: 1000px) {
+    .aiex-premium-body {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .aiex-premium-actions {
+        padding: 20px 0 0;
+        border-left: 0;
+        border-top: 1px solid #e3ebe7;
+    }
+}
+
+@media (max-width: 600px) {
+    .aiex-premium-finding {
+        padding: 20px;
+    }
+
+    .aiex-premium-top {
+        margin-bottom: 20px;
+    }
+
+    .aiex-premium-objective {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 16px;
+    }
+}
