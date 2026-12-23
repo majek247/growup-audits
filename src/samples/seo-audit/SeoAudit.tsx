@@ -35,14 +35,14 @@ const sections = [
    description: "Page-level improvements to turn more organic visitors into signups.",
   },
   {
-    id: "backlinks",
-    label: "Backlink Analysis",
-    description: "Backlink quality, competitor coverage and opportunities for growth.",
-  },
-  {
     id: "ai-visibility",
     label: "AI Search Visibility",
     description: "How AttributeIQ appears in AI-generated buyer recommendations.",
+  },
+  {
+    id: "backlinks",
+    label: "Backlink Analysis",
+    description: "Backlink quality, competitor coverage and opportunities for growth.",
   },
   {
     id: "roadmap",

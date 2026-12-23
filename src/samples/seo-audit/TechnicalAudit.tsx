@@ -3,7 +3,7 @@ import { createPortal } from "react-dom";
 import { useMemo, useState } from "react";
 import ExcelJS from "exceljs";
 import { ChevronLeft, ChevronRight, Download, Search } from "lucide-react";
-import { ISSUE_GROUPS, SAMPLE_NOTE, type Cell } from "./TechnicalAuditData";
+import { ISSUE_GROUPS, type Cell } from "./TechnicalAuditData";
 import "./TechnicalAudit.css";
 
 const PAGE_SIZE = 15;
@@ -250,10 +250,34 @@ export default function TechnicalAudit() {
     setExportError("");
     try {
       const workbook = new ExcelJS.Workbook();
-      const overview = workbook.addWorksheet("Overview");
-      overview.addRow(["Illustrative technical SEO audit", "AttributeIQ"]);
-      overview.addRow([SAMPLE_NOTE]);
+      const overview = workbook.addWorksheet("Overview (Sample)");
+
       overview.addRow(["Issue", "Records"]);
+
+      overview.views = [
+        { state: "frozen", ySplit: 1 }
+      ];
+
+      overview.autoFilter = "A1:B1";
+
+      overview.getRow(1).height = 23;
+
+      overview.getRow(1).eachCell(cell => {
+        cell.font = {
+          bold: true,
+          color: { argb: "FFFFFFFF" }
+        };
+
+        cell.fill = {
+          type: "pattern",
+          pattern: "solid",
+          fgColor: { argb: "FF0A2E2E" }
+        };
+
+        cell.alignment = {
+          vertical: "middle"
+        };
+      });
       for (const item of ISSUE_GROUPS) {
         overview.addRow([item.label, item.rows?.length ?? "Not supplied"]);
         if (!item.rows) continue;
@@ -268,15 +292,14 @@ export default function TechnicalAudit() {
           cell.fill = { type: "pattern", pattern: "solid", fgColor: { argb: "FF0A2E2E" } };
         });
       }
-      overview.getColumn(1).width = 100;
-      overview.getColumn(2).width = 26;
-      overview.getRow(2).alignment = { wrapText: true };
-      overview.getRow(2).height = 58;
+      overview.getColumn(1).width = 48;
+      overview.getColumn(2).width = 16;
+
       const buffer = await workbook.xlsx.writeBuffer();
       const objectUrl = URL.createObjectURL(new Blob([new Uint8Array(buffer)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
       const link = document.createElement("a");
       link.href = objectUrl;
-      link.download = "AttributeIQ-illustrative-technical-seo.xlsx";
+      link.download = "AttributeIQ-technical-seo.xlsx";
       document.body.appendChild(link);
       link.click();
       link.remove();
@@ -295,9 +318,8 @@ export default function TechnicalAudit() {
      
     <div className="ta-summary">
   <p>
-The immediate priority is to establish why <strong> 9 pages remain outside Google’s index</strong> and whether they target searches relevant to AttributeIQ’s prospective customers. Once these indexing issues have been addressed, review <strong>missing descriptions and lengthy titles</strong> on pages where improved search snippets could attract more qualified visitors.
+The most pressing technical issue is the<strong> 9 pages that remain outside Google’s index.</strong> We would recommend establishing whether these pages serve commercially important searches before addressing <strong>missing descriptions and lengthy titles</strong> as part of the wider keyword optimisation work.
   </p>
-
 </div>
 
 <div className="ta-separator" />
@@ -388,7 +410,7 @@ The immediate priority is to establish why <strong> 9 pages remain outside Googl
                   : filtered.length.toLocaleString() + " matching records"}
               </small>
             </div>
-            <span>Illustrative data</span>
+            
           </div>
           <div className="ta-table-scroll" tabIndex={0} aria-label="Scroll technical findings table">
             <table>

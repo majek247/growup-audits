@@ -419,18 +419,21 @@ export default function BacklinkAudit() {
       id: "profile" as Tab,
       label: "Backlink Profile",
       description: "Quality & distribution",
+      tooltip: "An overview of which websites link to AttributeIQ and how those backlinks are distributed across its pages.",
       icon: BarChart3
     },
     {
       id: "gap" as Tab,
       label: "Competitor Gap",
       description: "Acquisition opportunities",
+      tooltip: "Websites linking to competing software providers that could present backlink opportunities for AttributeIQ.",
       icon: Link2
     },
     {
       id: "strategy" as Tab,
       label: "Acquisition Strategy",
       description: "90-day priorities",
+      tooltip: "Recommended link building activities and target websites to prioritise over the next 90 days.",
       icon: Target
     }
   ];
@@ -638,36 +641,38 @@ export default function BacklinkAudit() {
 
         <div className="ka-summary">
        <p>
-  <strong>
-    76 of AttributeIQ’s 82 existing backlinks point to the homepage
-  </strong>
-  , leaving its product pages, comparison articles and attribution
-  resources with very few backlinks. The next phase of link building
-  should support these pages through original research, useful tools
-  and independent editorial coverage.
+  AttributeIQ’s backlink profile is heavily concentrated around its homepage, which accounts for <strong>76 of its 82 reported backlinks</strong>. There is considerable scope to build authority across its wider website, particularly its product and comparison pages, through partnerships, original research and editorial coverage on websites that reach its target audience.
 </p>
         </div>
 
         <div className="ka-separator" />
 
-        <nav className="ka-tabs ba-new-tabs" aria-label="Backlink audit sections">
+        <nav className="ba-audit-tabs" aria-label="Backlink audit sections">
           {tabs.map(item => {
             const Icon = item.icon;
 
             return (
-              <button
-                key={item.id}
-                type="button"
-                className={tab === item.id ? "is-active" : ""}
-                aria-pressed={tab === item.id}
-                onClick={() => setTab(item.id)}
-              >
-                <strong>
-                  <Icon size={19} />
-                  {item.label}
-                </strong>
-                <span>{item.description}</span>
-              </button>
+              <div key={item.id} className="ba-audit-tab-item">
+                <button
+                  type="button"
+                  className={`ba-audit-tab ${tab === item.id ? "is-active" : ""}`}
+                  aria-pressed={tab === item.id}
+                  onClick={() => setTab(item.id)}
+                >
+                  <strong>
+                    <Icon size={19} />
+                    {item.label}
+                  </strong>
+                  <span>{item.description}</span>
+                </button>
+
+                <div className="ba-audit-tab-info">
+                  <BacklinkInfo
+                    label={item.label}
+                    description={item.tooltip}
+                  />
+                </div>
+              </div>
             );
           })}
         </nav>
@@ -731,17 +736,7 @@ export default function BacklinkAudit() {
                 <small>{homepageLinks} incoming links</small>
               </div>
 
-              <div>
-                <span className="ba-metric-heading">
-        Links to Other Pages
-          <BacklinkInfo
-            label="Links to other pages"
-            description="External links pointing to pages other than the homepage. These can help prospective customers discover relevant products and resources, while supporting the search visibility of individual pages."
-          />
-        </span>
-                <strong>{deepLinks}</strong>
-                <small>Across six other URLs</small>
-              </div>
+              
             </div>
 
             <div className="ba-new-grid">
@@ -783,7 +778,7 @@ export default function BacklinkAudit() {
 
                 <div className="ba-new-insight">
                 <strong>Recommended focus</strong>
-                <p>The next phase of link building should focus on the pages buyers visit when evaluating attribution software. Prioritise editorial backlinks to product pages, comparison articles and content ROI resources rather than acquiring more homepage links.</p>
+                <p>Given the number of backlinks already pointing to the homepage, there is more value in building links to the wider website, particularly product pages and comparison articles that attract buyers actively researching attribution software.</p>
               </div>
               </article>
 
@@ -822,22 +817,7 @@ export default function BacklinkAudit() {
 
             </div>
 
-            <div className="ba-new-warning">
-              <AlertTriangle size={23} />
-
-              <div>
-                <h3>Link quality requires attention</h3>
-             
-             
-           <p>
-  Of the 38 backlinks reviewed, <strong>{suspiciousShare.toFixed(0)}% are associated with websites promoting paid link-building services or private blog networks.</strong>
-  {" "}Review how these links were acquired and shift future acquisition
-  efforts towards independent publications, industry resources and
-  websites that reach AttributeIQ’s target buyers.
-</p>
             
-              </div>
-            </div>
 
         <div className="ba-new-section-heading">
   <h3 className="ba-chart-heading">
@@ -895,6 +875,25 @@ export default function BacklinkAudit() {
   </h3>
 </div>
 
+            <div className="ba-new-warning">
+              <AlertTriangle size={23} />
+
+              <div>
+                
+             
+             
+           <p>
+  Of the 38 backlinks reviewed, <strong>{suspiciousShare.toFixed(0)}% are associated with websites promoting paid link-building services or private blog networks.</strong>
+  {" "}Review how these links were acquired and shift future acquisition
+  efforts towards independent publications, industry resources and
+  websites that reach AttributeIQ’s target buyers.
+</p>
+            
+              </div>
+            </div>
+
+
+
             <div className="ka-card">
               <div className="ka-table-scroll" tabIndex={0}>
                 <table className="ba-new-quality-table">
@@ -934,7 +933,6 @@ export default function BacklinkAudit() {
         {tab === "gap" && (
           <CompetitorBacklinkBenchmark
             InfoTooltip={BacklinkInfo}
-            onViewStrategy={() => setTab("strategy")}
           />
         )}
 

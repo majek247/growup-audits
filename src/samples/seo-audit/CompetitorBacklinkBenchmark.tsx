@@ -1,6 +1,5 @@
 import { useState, type ComponentType } from "react";
 import {
-  ArrowRight,
   Download,
   Search,
   ExternalLink
@@ -28,7 +27,6 @@ type Props = {
     label: string;
     description: string;
   }>;
-  onViewStrategy: () => void;
 };
 
 type SortKey = "authority" | "relevance";
@@ -204,7 +202,6 @@ function DomainLogo({ domain }: { domain: string }) {
 
 export default function CompetitorBacklinkBenchmark({
   InfoTooltip,
-  onViewStrategy,
 }: Props) {
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<{
@@ -461,10 +458,7 @@ export default function CompetitorBacklinkBenchmark({
 
         </div>
 
-        <p className="bgb-caption">
-          Backlinks across the ten reviewed domains,
-          not the competitors’ entire backlink profiles.
-        </p>
+        
 
       </section>
 
@@ -474,6 +468,17 @@ export default function CompetitorBacklinkBenchmark({
 
         <div className="bgb-heading">
           <h3>Backlink Opportunity Assessment</h3>
+        </div>
+
+        <div className="bgb-commercial">
+          <div>
+            <p>
+              Despite the higher authority scores of domains such as Yahoo and Shopify,
+              Substack and G2 present more commercially relevant opportunities because
+              of their potential to reach B2B marketing leaders and buyers evaluating
+              attribution software.
+            </p>
+          </div>
         </div>
 
         <div className="bgb-toolbar">
@@ -725,38 +730,7 @@ export default function CompetitorBacklinkBenchmark({
 
       </section>
 
-      {/* COMMERCIAL ASSESSMENT */}
-
-      <div className="bgb-commercial">
-
-        <div>
-          <h3>Commercial assessment</h3>
-
-          <p>
-            Despite the higher authority scores of domains
-            such as Yahoo and Shopify, Substack and G2 present
-            more commercially relevant opportunities because
-            of their potential to reach B2B marketing leaders
-            and buyers evaluating attribution software.
-          </p>
-        </div>
-
-        <button
-          type="button"
-          onClick={() => {
-            onViewStrategy();
-            window.scrollTo({
-              top: 0,
-              behavior: "smooth",
-            });
-          }}
-          className="bgb-strategy-button"
-        >
-          View Acquisition Strategy
-          <ArrowRight size={17} />
-        </button>
-
-      </div>
+      
 
     </div>
   );

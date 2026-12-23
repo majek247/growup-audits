@@ -304,6 +304,14 @@ const TOTAL_PAGES = new Set(
 const numberLabel = (number: number) =>
   String(number).padStart(2, "0");
 
+const CAMPAIGN_CONTEXT: Record<string, string> = {
+  "Content Attribution & ROI": "Marketing leaders are under increasing pressure to demonstrate the revenue contribution of their content. Publishing original research, benchmarks and customer findings around content ROI would give industry publications and marketing practitioners something valuable to reference, while supporting AttributeIQ’s existing attribution pages.",
+  "Free Tools & Resources": "Free calculators, reporting templates and practical resources give publishers a reason to link to AttributeIQ without directly endorsing its software. These resources can also introduce potential customers to the brand while they are working through attribution and reporting challenges.",
+  "Technology & Agency Partnerships": "Technology providers and marketing agencies often publish integration guides, partner directories and educational resources for their customers. AttributeIQ could build on its existing integrations and industry relationships to secure relevant backlinks and gain exposure to audiences already using complementary software.",
+  "Software Discovery & Comparisons": "Software reviews and comparison articles are particularly valuable because they reach buyers who are actively evaluating vendors. Securing coverage on relevant comparison websites, industry blogs and independent software publications could help AttributeIQ gain visibility before buyers finalise their shortlist.",
+  "Pricing & Buying Research": "Software pricing and purchasing decisions provide interesting angles for original research. Publishing credible cost comparisons, pricing benchmarks and buying guides could attract references from industry publications while introducing AttributeIQ to buyers assessing the affordability of different attribution platforms."
+};
+
 export default function BacklinkAcquisitionStrategy({
   InfoTooltip,
 }: Props) {
@@ -687,6 +695,12 @@ export default function BacklinkAcquisitionStrategy({
             {campaign.name}
           </h2>
 
+              <p className="bas-campaign-context">
+                <strong>Campaign rationale:</strong>{" "}
+                {CAMPAIGN_CONTEXT[campaign.name]}
+              </p>
+
+
           {/* COMMERCIAL PAGES */}
 
           <section className="bas-pages">
@@ -863,58 +877,7 @@ export default function BacklinkAcquisitionStrategy({
 
       </div>
 
-      {/* IMPLEMENTATION ROADMAP */}
-
-      <section className="bas-roadmap">
-
-        <div className="bas-section-heading">
-
-          <h3>90-day Implementation Roadmap</h3>
-
-        </div>
-
-        <div className="bas-phases">
-
-          {PHASES.map((phase) => (
-
-            <article
-              key={phase.days}
-              className="bas-phase"
-            >
-
-              <div className="bas-phase-period">
-
-                <span>Days</span>
-
-                <strong>{phase.days}</strong>
-
-              </div>
-
-              <div className="bas-phase-content">
-
-                <h4>{phase.title}</h4>
-
-                <ul>
-
-                  {phase.actions.map((action) => (
-
-                    <li key={action}>
-                      {action}
-                    </li>
-
-                  ))}
-
-                </ul>
-
-              </div>
-
-            </article>
-
-          ))}
-
-        </div>
-
-      </section>
+      
 
     </div>
   );

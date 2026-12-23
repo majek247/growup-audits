@@ -884,3 +884,240 @@
   }
 }
 
+
+
+/* BACKLINK TAB REFINEMENT START */
+
+#backlinks .ka-tabs,
+#backlinks .ba-tabs {
+    display: grid !important;
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    width: 100%;
+    gap: 0;
+}
+
+#backlinks .ka-tabs > button,
+#backlinks .ba-tabs > button {
+    width: 100%;
+    min-width: 0;
+    min-height: 90px;
+    padding: 20px 22px;
+    text-align: left;
+    box-sizing: border-box;
+}
+
+#backlinks .ka-tabs strong,
+#backlinks .ba-tabs strong {
+    font-size: 18px !important;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+#backlinks .ka-tabs button > span,
+#backlinks .ba-tabs button > span,
+#backlinks .ka-tabs button > small,
+#backlinks .ba-tabs button > small {
+    font-size: 13px !important;
+    line-height: 1.5;
+    margin-top: 8px;
+    font-weight: 500;
+}
+
+@media (max-width: 700px) {
+    #backlinks .ka-tabs,
+    #backlinks .ba-tabs {
+        grid-template-columns: repeat(3, minmax(165px, 1fr)) !important;
+        overflow-x: auto;
+    }
+
+    #backlinks .ka-tabs > button,
+    #backlinks .ba-tabs > button {
+        padding: 16px;
+    }
+
+    #backlinks .ka-tabs strong,
+    #backlinks .ba-tabs strong {
+        font-size: 15px !important;
+    }
+}
+
+/* BACKLINK TAB REFINEMENT END */
+
+
+/* BACKLINK NAVIGATION WITH INFO TOOLTIPS */
+
+#backlinks .ba-audit-tabs {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    width: 100%;
+    border-bottom: 1px solid #e0e7e6;
+    overflow: visible;
+}
+
+#backlinks .ba-audit-tab-item {
+    position: relative;
+    min-width: 0;
+}
+
+#backlinks .ba-audit-tab-item + .ba-audit-tab-item {
+    border-left: 1px solid #edf1f0;
+}
+
+#backlinks .ba-audit-tab {
+    width: 100%;
+    height: 100%;
+    min-height: 90px;
+    padding: 20px 46px 20px 18px;
+    border: 0;
+    border-bottom: 3px solid transparent;
+    background: #ffffff;
+    text-align: left;
+    cursor: pointer;
+    font: inherit;
+    color: #011522;
+    box-sizing: border-box;
+}
+
+#backlinks .ba-audit-tab.is-active {
+    background: #eff7f5;
+    border-bottom-color: #167273;
+    color: #167273;
+}
+
+#backlinks .ba-audit-tab:hover {
+    background: #f2f7f6;
+}
+
+#backlinks .ba-audit-tab > strong {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    line-height: 1.4;
+    font-weight: 750;
+}
+
+#backlinks .ba-audit-tab > strong svg {
+    flex-shrink: 0;
+    color: #167273;
+}
+
+#backlinks .ba-audit-tab > span {
+    display: block;
+    margin-top: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    font-weight: 500;
+    color: #61736f;
+}
+
+#backlinks .ba-audit-tab-info {
+    position: absolute;
+    top: 24px;
+    right: 20px;
+    display: flex;
+    align-items: center;
+}
+
+#backlinks .ba-audit-tab-item:hover,
+#backlinks .ba-audit-tab-item:focus-within {
+    z-index: 20;
+}
+
+@media (max-width: 700px) {
+    #backlinks .ba-audit-tabs {
+        grid-template-columns: 1fr;
+    }
+
+    #backlinks .ba-audit-tab-item + .ba-audit-tab-item {
+        border-left: 0;
+        border-top: 1px solid #edf1f0;
+    }
+
+    #backlinks .ba-audit-tab > strong {
+        font-size: 16px;
+    }
+}
+
+
+
+/* Three-column backlink overview */
+
+#backlinks .ba-new-metrics {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+}
+
+@media (max-width: 700px) {
+    #backlinks .ba-new-metrics {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+
+
+/* Commercial assessment above backlink opportunities */
+
+#backlinks .bgb-assessment .bgb-commercial {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin: 0 0 20px;
+}
+
+#backlinks .bgb-assessment .bgb-commercial > div {
+    width: 100%;
+    max-width: none;
+}
+
+#backlinks .bgb-assessment .bgb-commercial p {
+    max-width: none;
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.75;
+}
+
+
+
+/* Acquisition campaign context paragraphs */
+
+#backlinks .bas-campaign-context {
+    color: #011522;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.75;
+    margin: 10px 0 24px;
+    max-width: none;
+}
+
+@media (max-width: 700px) {
+    #backlinks .bas-campaign-context {
+        font-size: 14px;
+        line-height: 1.7;
+        margin-bottom: 20px;
+    }
+}
+
+
+
+/* Compact campaign rationale spacing */
+
+#backlinks .bas-campaign-context {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 16px;
+    line-height: 1.65;
+    color: #011522;
+}
+
+#backlinks .bas-campaign-context strong {
+    display: inline;
+    font-weight: 700;
+    color: #011522;
+}
+
+@media (max-width: 700px) {
+    #backlinks .bas-campaign-context {
+        font-size: 14px;
+    }
+}
+

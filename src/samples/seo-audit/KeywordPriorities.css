@@ -364,3 +364,62 @@
   }
 }
 
+
+/* Four keyword opportunity tabs */
+.ka-section .ka-tabs {
+  grid-template-columns: repeat(4, minmax(175px, 1fr)) !important;
+}
+
+/* Compact quick-win keyword table */
+.ka-section .ka-priority-table td {
+  vertical-align: middle !important;
+  padding-top: 17px !important;
+  padding-bottom: 17px !important;
+}
+
+.ka-section .ka-priority-recommendation {
+  min-width: 260px;
+}
+
+.ka-section .ka-priority-recommendation a {
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.ka-section .ka-priority-recommendation small {
+  display: none;
+}
+
+/* Simplified Keyword Gaps layout */
+.ka-section .ka-gap-table td {
+  padding-top: 21px;
+  padding-bottom: 21px;
+  vertical-align: top;
+}
+
+.ka-section .ka-gap-table td:first-child {
+  width: 25%;
+}
+
+.ka-section .ka-gap-table td:nth-child(2) {
+  width: 27%;
+}
+
+.ka-section .ka-gap-table td:nth-child(3) {
+  width: 38%;
+}
+
+.ka-section .ka-gap-table td:last-child {
+  width: 10%;
+}
+
+.ka-section .ka-gap-rationale {
+  font-size: 14px !important;
+  font-weight: 450;
+  line-height: 1.75;
+  color: #011522 !important;
+}
+
+.ka-section .ka-gap-table td:first-child small {
+  display: none;
+}

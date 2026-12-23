@@ -2,7 +2,7 @@ import { Info as KeywordInfoIcon } from "lucide-react";
 import { useMemo, useState } from "react";
 import ExcelJS from "exceljs";
 import { ChevronLeft, ChevronRight, Download, Search, ExternalLink } from "lucide-react";
-import { QUERIES, GAPS, PRIORITIES, PRIORITY_NOTE, QUERY_SOURCE, AUDIT_PERIOD, SCREENING_NOTE, GAP_NOTE, type QueryRow } from "./KeywordAuditData";
+import { QUERIES, GAPS, PRIORITIES, QUERY_SOURCE, AUDIT_PERIOD, type QueryRow } from "./KeywordAuditData";
 import "./KeywordPriorities.css";
 
 type Group = "priorities" | "all" | "page-one" | "no-clicks" | "gaps";
@@ -50,7 +50,7 @@ const KEYWORD_TOOLTIPS: Record<Group, string> = {
     "Twenty keywords selected from page-one searches generating no clicks, prioritised by search impressions, commercial relevance and opportunities to improve existing content.",
 
   all:
-    "Bottom-of-funnel searches made by people researching products, comparing providers or evaluating solutions. These keywords currently have average positions between 1 and 20.",
+    "BOFU stands for bottom of the funnel. These are searches that indicate someone is closer to making a purchase decision, such as comparing software, researching pricing or looking for alternatives. AttributeIQ already ranks within average positions 1–20 for these searches.",
 
   "page-one":
     "Searches where AttributeIQ has an average Google position between 1 and 10. These represent opportunities to build on existing search visibility.",
@@ -65,6 +65,48 @@ const KEYWORD_TOOLTIPS: Record<Group, string> = {
 
 function getQueries(group: Group): QueryRow[] {
   return group === "page-one" ? pageOne : group === "no-clicks" ? noClicks : QUERIES;
+}
+
+
+function gapRationale(row: (typeof GAPS)[number]): string {
+  const keyword = row.keyword.trim().toLowerCase();
+
+  const rationales: Record<string, string> = {
+    "seo attribution software":
+      "Reach buyers looking to connect organic search performance with pipeline and revenue.",
+
+    "content marketing dashboard":
+      "Attract marketing leaders looking for a better way to report content performance to senior leadership.",
+
+    "hubspot content attribution":
+      "Capture HubSpot users looking to measure how website content contributes to sales opportunities and revenue.",
+
+    "content influenced pipeline":
+      "Reach demand generation teams looking to demonstrate how content contributes to pipeline.",
+
+    "blog revenue attribution":
+      "Reach content and SEO teams looking to identify which individual blog articles contribute to customer acquisition and revenue.",
+
+    "seo roi calculator":
+      "Attract marketing leaders looking to estimate the commercial return on SEO expenditure and justify further investment.",
+
+    "content marketing roi report template":
+      "Reach marketing teams looking for a practical way to communicate the commercial contribution of content to leadership."
+  };
+
+  if (rationales[keyword]) {
+    return rationales[keyword];
+  }
+
+  if (keyword.includes("template")) {
+    return `Attract marketing teams looking for a practical ${keyword} resource and introduce them to AttributeIQ's reporting capabilities.`;
+  }
+
+  if (keyword.includes("calculator")) {
+    return `Reach buyers researching ${keyword} and demonstrate how marketing performance can be connected to commercial outcomes.`;
+  }
+
+  return `Reach potential customers researching ${keyword} and establish AttributeIQ as a relevant solution to their requirements.`;
 }
 
 export default function KeywordPriorities() {
@@ -105,7 +147,7 @@ export default function KeywordPriorities() {
   const filteredPriorities = useMemo(() => {
     const needle = query.trim().toLowerCase();
     const rows = PRIORITIES.filter(item =>
-      [item.metrics[0], item.target, item.focus, item.recommendation].some(value => value.toLowerCase().includes(needle))
+      [item.metrics[0], item.target, item.focus].some(value => value.toLowerCase().includes(needle))
     );
     return [...rows].sort((a,b) => {
       if (sort === "impressions") return b.metrics[2] - a.metrics[2] || a.rank - b.rank;
@@ -203,11 +245,10 @@ export default function KeywordPriorities() {
       info.addRow(["AttributeIQ · Quick-Win Keywords"]);
       info.addRow([QUERY_SOURCE]);
       info.addRow([AUDIT_PERIOD]);
-      info.addRow([SCREENING_NOTE]);
-      info.addRow([GAP_NOTE]);
-      info.addRow([PRIORITY_NOTE]);
+      info.addRow(["Twenty keywords selected exclusively from commercially relevant Search Console queries with zero clicks and average positions between 1 and 10. Ordered by commercial relevance, impressions and suitability for optimisation."]);
+      info.addRow(["Ten new-page opportunities identified through competitor research and relevance to its core product capabilities."]);
       info.getColumn(1).width = 115;
-      [4,5,6].forEach(row => { info.getRow(row).alignment = { wrapText: true }; info.getRow(row).height = 75; });
+      [4,5].forEach(row => { info.getRow(row).alignment = { wrapText: true }; info.getRow(row).height = 42; });
       function formatSheet(sheet: ExcelJS.Worksheet, widths: number[]) {
         sheet.views = [{ state: "frozen", ySplit: 1 }];
         sheet.columns.forEach((c,i) => { c.width = widths[i] ?? 22; });
@@ -218,15 +259,15 @@ export default function KeywordPriorities() {
         });
       }
       const prioritySheet = book.addWorksheet("Top 20 Quick Wins");
-      prioritySheet.addRow(["Priority order","Query","Clicks","Impressions","Site CTR","Average Position","Focus","Suggested target URL","Recommended action"]);
-      PRIORITIES.forEach(row => prioritySheet.addRow([row.rank,...row.metrics,row.focus,row.target,row.recommendation]));
-      formatSheet(prioritySheet,[18,85,15,18,15,21,26,75,100]);
+      prioritySheet.addRow(["Priority order","Query","Clicks","Impressions","Site CTR","Average Position","Focus","Target Page"]);
+      PRIORITIES.forEach(row => prioritySheet.addRow([row.rank,...row.metrics,row.focus,row.target]));
+      formatSheet(prioritySheet,[18,85,15,18,15,21,26,75]);
       prioritySheet.getColumn(5).numFmt = "0.00%";
       prioritySheet.getColumn(6).numFmt = "0.00";
 
       const specs: [string, QueryRow[]][] = [
         ["BOFU keywords 1-20", QUERIES],
-        ["BOFU Page 1", pageOne],
+
         ["BOFU Page 1 no clicks", noClicks],
       ];
       specs.forEach(([name, rows]) => {
@@ -238,9 +279,26 @@ export default function KeywordPriorities() {
         sheet.getColumn(5).numFmt = "0.00";
       });
       const gapSheet = book.addWorksheet("Keyword gaps");
-      gapSheet.addRow(["Keyword","Intent","Existing page coverage","Volume","Difficulty","Competitor","Competitor page","Coverage evidence","Proposed new page","Action","Priority","Recommendation"]);
-      GAPS.forEach(row => gapSheet.addRow([row.keyword,row.intent,"No dedicated page","Not measured","Not measured",row.competitor,row.evidenceUrl,row.evidence,row.target,row.action,row.priority,row.recommendation]));
-      formatSheet(gapSheet,[48,17,28,18,18,20,75,50,75,26,15,100]);
+      gapSheet.addRow([
+        "Target Keyword",
+        "Competitor",
+        "Competitor Page",
+        "Competitor Evidence",
+        "Why Create This Page?",
+        "Priority"
+      ]);
+      GAPS.forEach(row => gapSheet.addRow([
+        row.keyword,
+        row.competitor,
+        row.evidenceUrl,
+        row.evidence,
+        gapRationale(row),
+        row.priority
+      ]));
+      formatSheet(gapSheet, [42, 24, 75, 65, 100, 15]);
+      gapSheet.getColumn(4).alignment = { wrapText: true };
+      gapSheet.getColumn(5).alignment = { wrapText: true };
+
       const buffer = await book.xlsx.writeBuffer();
       const href = URL.createObjectURL(new Blob([new Uint8Array(buffer)], { type: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" }));
       const a = document.createElement("a");
@@ -276,7 +334,7 @@ export default function KeywordPriorities() {
         <div className="ka-separator" />
 
         <nav className="ka-tabs" aria-label="Keyword opportunity groups">
-          {groupInfo.map(item => (
+          {groupInfo.filter(item => item.id !== "page-one").map(item => (
             <div className="ka-tab-item" key={item.id}>
 
               <button
@@ -364,7 +422,7 @@ export default function KeywordPriorities() {
           <div className="ka-table-scroll" tabIndex={0} aria-label="Scrollable keyword findings">
             {isPriority ? (
               <table className="ka-priority-table">
-                <thead><tr><th scope="col">Rank</th><th scope="col">Target keyword</th>{metricHeader("Clicks", "clicks")}{metricHeader("Impressions", "impressions")}{metricHeader("Site CTR", "ctr")}{metricHeader("Avg. position", "position")}<th scope="col">Recommended page &amp; action</th></tr></thead>
+                <thead><tr><th scope="col">Rank</th><th scope="col">Target keyword</th>{metricHeader("Clicks", "clicks")}{metricHeader("Impressions", "impressions")}{metricHeader("Site CTR", "ctr")}{metricHeader("Avg. position", "position")}<th scope="col">Target Page</th></tr></thead>
                 <tbody>
                   {visiblePriorities.map(item => (
                     <tr key={item.rank}>
@@ -374,7 +432,7 @@ export default function KeywordPriorities() {
                       <td>{fmt(item.metrics[2])}</td>
                       <td>{ctr(item.metrics[3])}</td>
                       <td><span className={"ka-position " + (item.metrics[4] <= 10 ? "is-page-one" : "")}>{pos(item.metrics[4])}</span></td>
-                      <td className="ka-priority-recommendation"><a href={item.target} target="_blank" rel="noreferrer">{item.target.replace("https://attribute-iq.com","")} <ExternalLink size={12} /></a><small>{item.recommendation}</small></td>
+                      <td className="ka-priority-recommendation"><a href={item.target} target="_blank" rel="noreferrer">{item.target.replace("https://attribute-iq.com","")} <ExternalLink size={12} /></a></td>
                     </tr>
                   ))}
                   {!count && <tr><td colSpan={7} className="ka-empty">No quick wins match your filters.</td></tr>}
@@ -382,15 +440,13 @@ export default function KeywordPriorities() {
               </table>
             ) : isGap ? (
               <table className="ka-gap-table">
-                <thead><tr><th scope="col">Keyword / intent</th><th scope="col">Competitor evidence</th><th scope="col">Recommended new page</th><th scope="col">Priority</th></tr></thead>
+                <thead><tr><th scope="col">Target Keyword</th><th scope="col">Competitor evidence</th><th scope="col">Why Create This Page?</th><th scope="col">Priority</th></tr></thead>
                 <tbody>
                   {visibleGaps.map(row => (
                     <tr key={row.keyword}>
-                      <td><strong>{row.keyword}</strong><small>{row.intent} · No dedicated page</small></td>
+                      <td><strong>{row.keyword}</strong></td>
                       <td><a href={row.evidenceUrl} target="_blank" rel="noreferrer">{row.competitor} <ExternalLink size={12} /></a><small>{row.evidence}</small></td>
-                      <td><span className="ka-action">{row.action}</span><span className="ka-target ka-proposed-url">
-  {row.target.replace("https://attribute-iq.com", "")}
-</span><small>{row.recommendation}</small></td>
+                      <td className="ka-gap-rationale">{gapRationale(row)}</td>
                       <td><span className={"ka-priority " + (row.priority === "High" ? "is-high" : "")}>{row.priority}</span></td>
                     </tr>
                   ))}

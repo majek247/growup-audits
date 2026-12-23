@@ -486,3 +486,110 @@
   }
 }
 
+
+/* Improve SEO Hygiene tab readability */
+.ta-section .ta-tabs strong {
+  font-size: 14px !important;
+  font-weight: 750;
+  line-height: 1.4;
+}
+
+.ta-section .ta-tabs small {
+  font-size: 12px !important;
+  line-height: 1.5;
+  margin-top: 7px;
+}
+
+.ta-section .ta-tooltip,
+.ta-section .ta-tabs [role="tooltip"] {
+  font-size: 13px !important;
+  line-height: 1.7;
+}
+
+.ta-section .ta-tabs {
+  grid-template-columns: repeat(8, minmax(140px, 1fr));
+}
+
+.ta-section .ta-tabs button {
+  min-height: 80px;
+}
+
+
+/* Larger SEO Hygiene tabs */
+.ta-tabs strong {
+  font-size: 17px !important;
+  font-weight: 700 !important;
+  line-height: 1.4;
+}
+
+.ta-tabs small {
+  font-size: 14px !important;
+  font-weight: 500 !important;
+  color: #011522 !important;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+
+.ta-tabs button {
+  min-height: 92px !important;
+}
+
+.ta-tabs {
+  grid-template-columns: repeat(8, minmax(160px, 1fr)) !important;
+}
+
+.ta-tooltip,
+.ta-tabs [role="tooltip"] {
+  font-size: 14px !important;
+  line-height: 1.7;
+}
+
+
+/* Final SEO Hygiene tab typography */
+.ta-section .ta-tabs strong {
+  font-size: 18px !important;
+  font-weight: 750 !important;
+  line-height: 1.4 !important;
+}
+
+.ta-section .ta-tabs small {
+  font-size: 15px !important;
+  font-weight: 500 !important;
+  color: #011522 !important;
+  margin-top: 8px !important;
+}
+
+.ta-section .ta-tabs button {
+  min-height: 95px !important;
+}
+
+.ta-section .ta-tabs {
+  grid-template-columns: repeat(8, minmax(160px, 1fr)) !important;
+  overflow-x: auto;
+}
+
+
+.ta-section .ta-tabs strong {
+  font-size: 17px !important;
+}
+
+.ta-section .ta-tabs small {
+  font-size: 14px !important;
+}
+
+
+/* Improve recommended action readability */
+.ta-section .ta-action strong,
+.ta-section .ta-recommendation strong {
+  font-size: 15px !important;
+  font-weight: 750 !important;
+  line-height: 1.5;
+}
+
+.ta-section .ta-action p,
+.ta-section .ta-recommendation p {
+  font-size: 16px !important;
+  line-height: 1.75;
+  color: #011522 !important;
+}
+
