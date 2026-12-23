@@ -125,8 +125,8 @@ export default function SeoAudit() {
   return (
     <>
       <Seo
-        title="Sample B2B SaaS SEO Audit: AttributeIQ | GrowUp"
-        description="Explore a sample B2B SaaS SEO audit covering commercial performance, SEO hygiene, quick-win keywords, SERP analysis, backlinks, AI search visibility and a prioritised 90-day roadmap."
+        title="Sample B2B SaaS SEO Audit Report | GrowUp"
+        description="Explore a real B2B SaaS SEO audit example covering technical SEO, keyword opportunities, conversion optimisation, AI search visibility and a 90-day roadmap."
         path="/samples/seo-audit"
         type="website"
       />

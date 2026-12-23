@@ -30,8 +30,8 @@ export default function AiSearchVisibilitySample() {
   return (
     <>
       <Seo
-        title="Sample B2B SaaS AI Search Visibility Audit: AttributeIQ | GrowUp"
-        description="Explore AttributeIQ's visibility across ChatGPT, Gemini, Perplexity and Google AI Mode, including competitive share of AI voice, buyer recommendations, cited sources and prioritised content opportunities."
+        title="B2B SaaS GEO & AI Search Audit Example | GrowUp"
+        description="Explore a real B2B SaaS AI search visibility audit covering brand mentions, competitive share of AI voice, cited sources and content recommendations."
         path="/samples/ai-search-visibility-audit"
         type="website"
       />

@@ -61,7 +61,7 @@ export default function App() {
     <>
       <ScrollTop />
 
-      {!isWorkspace && <Nav />}
+      {!isWorkspace && pathname !== "/" && <Nav />}
 
       <Routes>
         {/* EXISTING HOMEPAGE */}
@@ -70,8 +70,8 @@ export default function App() {
           element={
             <>
               <Seo
-                title="Free B2B SaaS SEO Plan & 90-Day Roadmap | GrowUp"
-                description="Get a free, tailored 90-day B2B SaaS SEO plan with priority keywords, recommended pages, competitor opportunities and a roadmap for growing qualified pipeline."
+                title="B2B SaaS SEO Audit Examples & Sample Reports | GrowUp"
+                description="Explore real B2B SaaS SEO audit examples, AI search visibility audits and content audit reports, with supporting research and 90-day roadmaps."
                 path="/"
                 type="website"
               />
@@ -176,7 +176,7 @@ export default function App() {
         />
       </Routes>
 
-      {!isWorkspace && <Footer />}
+      {!isWorkspace && pathname !== "/" && <Footer />}
     </>
   );
 }
