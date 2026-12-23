@@ -84,3 +84,49 @@
   font-size: 14px;
 }
 
+
+
+/* Roadmap typography refinement */
+
+.grm-section,
+.grm-section .grm-heading h2,
+.grm-section .grm-heading p,
+.grm-section .grm-context p,
+.grm-section .grm-context p strong,
+.grm-section .grm-panel-head h3,
+.grm-section .grm-panel-head p,
+.grm-section .grm-phase:not(.is-active) strong,
+.grm-section .grm-phase:not(.is-active) .grm-phase-copy,
+.grm-section .grm-table th,
+.grm-section .grm-table td:not(.grm-order),
+.grm-section .grm-table td strong,
+.grm-section .grm-table td small,
+.grm-section .grm-detail h4,
+.grm-section .grm-detail h5,
+.grm-section .grm-detail p,
+.grm-section .grm-detail li,
+.grm-section .grm-footer,
+.grm-section .grm-note {
+    color: #011522 !important;
+}
+
+/* Keep the active phase card readable */
+
+.grm-section .grm-phase.is-active strong {
+    color: #ffffff !important;
+}
+
+.grm-section .grm-phase.is-active .grm-phase-copy {
+    color: #d3e6e0 !important;
+}
+
+/* Refine the summary box after removing its heading */
+
+.grm-section .grm-context {
+    padding: 22px 24px;
+}
+
+.grm-section .grm-context p {
+    margin: 0;
+}
+

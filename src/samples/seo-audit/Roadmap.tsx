@@ -33,7 +33,7 @@ const phases: Phase[] = [
         source: "AI Search Visibility",
         section: "ai-visibility",
         owner: "SEO + Content",
-        timing: "Weeks 5–7",
+        timing: "Weeks 5–8",
         benefit: "Improve visibility across commercially relevant buyer questions.",
         reason: "The AI visibility audit identifies several buyer questions where AttributeIQ is rarely mentioned or recommended. Prioritise existing content addressing these questions before creating new pages.",
         tasks: [
@@ -46,23 +46,6 @@ const phases: Phase[] = [
         done: "Priority existing pages updated and prepared for AI visibility retesting."
       },
       {title:"Target quick-win commercial keywords",source:"Quick-Win Keywords",section:"keywords",owner:"SEO + Content",timing:"Weeks 5–8",benefit:"Turn existing impressions into qualified visits.",reason:"The supplied Search Console query export shows substantial impressions for some commercial queries with limited clicks, including Cometly alternatives. Validate which pages earn those impressions before changing them.",tasks:["Map prioritised commercial queries to landing pages using page-level Search Console evidence.","Improve titles, introductions, content relevance and internal links for the verified target pages.","Review existing alternatives and comparison content before commissioning new articles."],measure:"Clicks, CTR and average position for selected queries; landing-page signups.",done:"Keyword-to-page mapping confirmed and priority on-page changes implemented."},
-      {
-        title: "Improve competitor comparison pages",
-        source: "AI Search Visibility",
-        section: "ai-visibility",
-        owner: "SEO + Content",
-        timing: "Weeks 6–8",
-        benefit: "Increase visibility among buyers evaluating competing platforms.",
-        reason: "AttributeIQ has limited visibility in AI-generated recommendations for alternatives to established attribution platforms, particularly HockeyStack and Dreamdata.",
-        tasks: [
-          "Prioritise existing HockeyStack and Dreamdata alternatives articles.",
-          "Strengthen existing competitor comparisons with verified pricing, functionality and product differentiation.",
-          "Investigate the leading cited comparison pages identified in the AI Content Strategy.",
-          "Address buyer concerns around affordability, integrations and implementation."
-        ],
-        measure: "Product mentions in competitor-alternative prompts, organic clicks and qualified signups.",
-        done: "Priority competitor comparison pages updated and ready for retesting."
-      },
       {title:"Build stronger commercial internal links",source:"SEO Hygiene",section:"technical-seo",owner:"SEO + Content",timing:"Weeks 7–8",benefit:"Connect research to product evaluation.",reason:"Updated guides should provide a useful path to related feature, integration and pricing pages, helping visitors continue their evaluation.",tasks:["Add relevant contextual links from high-value guides to feature and integration pages.","Use descriptive anchor text and repair validated broken links.","Check that priority URLs are linked from relevant indexed pages."],measure:"Internal link coverage and referral clicks to commercial pages.",done:"Commercial content-to-product paths implemented and checked in a crawl."}
     ]
   },
@@ -120,8 +103,7 @@ export default function Roadmap({onNavigate}:{onNavigate?:(id:string)=>void}){
       </header>
       {error&&<p className="grm-error" role="alert">{error}</p>}
       <div className="grm-context">
-        <b>Context</b>
-        <p>Before investing in additional content and traffic acquisition, AttributeIQ should <strong>address the barriers preventing existing visitors from converting and commercially important pages from being discovered.</strong> Once these foundations are in place, the focus shifts towards improving existing content, capturing untapped search demand and strengthening competitive visibility.</p>
+        <p>Over the next 90 days, we would recommend starting with <strong>improvements to the website’s conversion journey and resolving indexing issues affecting commercially important pages.</strong> From there, the focus should move towards getting more out of existing content before expanding into new topics and building visibility through link building and digital PR.</p>
       </div>
       <div className="grm-phases" role="group" aria-label="Roadmap phase">
         {phases.map((p,i)=><button type="button" key={p.days} className={"grm-phase"+(active===i?" is-active":"")} aria-pressed={active===i} onClick={()=>{setActive(i);setExpanded(null);}}>
@@ -153,7 +135,8 @@ export default function Roadmap({onNavigate}:{onNavigate?:(id:string)=>void}){
         </div>
         <footer className="grm-footer"><span>Showing {phase.initiatives.length} of {total} proposed initiatives</span><div>{active>0&&<button type="button" onClick={()=>{setActive(active-1);setExpanded(null);}}>← Previous phase</button>}{active<phases.length-1&&<button type="button" onClick={()=>{setActive(active+1);setExpanded(null);}}>Next phase →</button>}</div></footer>
       </section>
-      <p className="grm-note">Timing and owners are proposed. Start measurement in week one; validate technical findings before changes and review delivery before progressing to the next phase.</p>
+   
+   
     </div>
   </section>;
 }

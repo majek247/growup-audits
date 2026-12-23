@@ -115,7 +115,7 @@ This audit looks at how well AttributeIQ is reaching potential customers through
               </div>
 
               <p className="ges-small">
-                Primary competitors tracked in the AI search analysis.
+                Primary competitors analysed in the audit.
               </p>
             </div>
 

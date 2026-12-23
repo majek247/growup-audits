@@ -165,7 +165,7 @@ function go(id: string) {
         </div>
 
      <main id="audit-main" tabIndex={-1}>
-  {active === sections[0].id && auditKind !== "ai" && (
+  {active === sections[0].id && (auditKind !== "ai" || active === "executive-summary") && (
     <section
       id="overview"
       className="tb-editorial-hero tb-page-section"
@@ -196,14 +196,19 @@ function go(id: string) {
                     <button
                       type="button"
                       className="tb-editorial-primary"
-onClick={() =>
+onClick={() => {
+  if (auditKind === "ai") {
+    go("ai-visibility");
+    return;
+  }
+
   document
     .getElementById(sections[0]?.id ?? "overview")
     ?.scrollIntoView({
       behavior: "smooth",
       block: "start",
-    })
-}
+    });
+}}
                     >
                       Explore the audit
                       <ArrowRight size={17} />
@@ -212,11 +217,19 @@ onClick={() =>
                 </div>
 
                 
-{auditKind === "seo" && company === "AttributeIQ" ? (
+{(auditKind === "seo" || auditKind === "ai") && company === "AttributeIQ" ? (
   <div className="ga-cover-wrap">
     <img
-      src="/images/aiqauditlogo.png"
-      alt="GrowUp SEO audit prepared for AttributeIQ"
+      src={
+        auditKind === "ai"
+          ? "/images/ai-search-audit-cover.png"
+          : "/images/aiqauditlogo.png"
+      }
+      alt={
+        auditKind === "ai"
+          ? "GrowUp AI search audit prepared for AttributeIQ"
+          : "GrowUp SEO audit prepared for AttributeIQ"
+      }
       style={{
         width: "100%",
         maxWidth: "340px",
@@ -260,7 +273,7 @@ onClick={() =>
           </section>
 )}
 
-{(activeIndex > 0 || auditKind === "ai") && activeDetails && (
+{(activeIndex > 0 || (auditKind === "ai" && active !== "executive-summary")) && activeDetails && (
   <section className="ga-compact-hero">
     <div className="tb-container">
       <div className="ga-compact-brandline">
