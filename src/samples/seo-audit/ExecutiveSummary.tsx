@@ -136,12 +136,12 @@ This audit looks at how well AttributeIQ is reaching potential customers through
           <header className="ges-card-header">
             <div className="ges-card-label">
               <span className="ges-icon"><MousePointerClick size={20} /></span>
-              <span>Conversion Rate Optimisation</span>
+              <span>Conversion Rate Optimisation (CRO)</span>
             </div>
             <span className="ges-priority immediate">Immediate priority</span>
           </header>
 
-          <h3>Turn existing traffic into qualified signups</h3>
+          <h3>Remove barriers to product signups</h3>
 
           <div className="ges-metric-grid ges-two">
             <div className="ges-metric">
@@ -160,25 +160,22 @@ This audit looks at how well AttributeIQ is reaching potential customers through
           </div>
 
           <p className="ges-analysis">
-            Before investing in additional traffic acquisition,
-            AttributeIQ should improve how its homepage, pricing and
-            feature pages communicate product value and guide potential
-            customers towards starting a trial.
+            There is little value in driving more traffic to the website if potential customers struggle to understand the product, evaluate its suitability or complete the signup process. We recommend addressing these areas across the homepage, pricing and feature pages before scaling acquisition.
           </p>
 
           <h4>Recommended actions</h4>
 
           <ul className="ges-actions">
-            <li>Simplify the journey from product discovery to signup.</li>
-            <li>Strengthen pricing transparency and plan differentiation.</li>
-            <li>Demonstrate product capabilities through screenshots, use cases and customer evidence.</li>
-            <li>Improve the positioning of trial calls to action across commercial pages.</li>
+            <li>Reduce unnecessary steps in the signup process.</li>
+            <li>Clarify pricing, plan differences and integration requirements.</li>
+            <li>Show how the product works through practical examples and customer evidence.</li>
+            <li>Make trial calls to action more prominent across commercial pages.</li>
           </ul>
 
           <footer className="ges-card-footer">
             <div>
               <b>Commercial objective</b>
-              <p>Generate more qualified signups from existing website traffic.</p>
+              <p>Increase qualified signups and marketing-sourced pipeline.</p>
             </div>
 
             {findingsLink("competitors", "View CRO findings")}
@@ -196,7 +193,7 @@ This audit looks at how well AttributeIQ is reaching potential customers through
             <span className="ges-priority immediate">Immediate priority</span>
           </header>
 
-          <h3>Remove barriers to organic discovery</h3>
+          <h3>Improve the search visibility of priority pages</h3>
 
           <div className="ges-metric-grid ges-three">
             <div className="ges-metric">
@@ -206,42 +203,35 @@ This audit looks at how well AttributeIQ is reaching potential customers through
             </div>
 
             <div className="ges-metric">
-              <span>Missing metadata</span>
+              <span>Missing descriptions</span>
               <strong>14</strong>
-              <small>Pages without descriptions</small>
+              <small>Pages without meta descriptions</small>
             </div>
 
             <div className="ges-metric">
-              <span>Page titles</span>
+              <span>Lengthy titles</span>
               <strong>12</strong>
-              <small>Pages with lengthy titles</small>
+              <small>Pages with long title tags</small>
             </div>
           </div>
 
-          <p className="ges-note">
-            Illustrative technical findings, subject to live validation.
-          </p>
 
           <p className="ges-analysis">
-            The immediate technical priority is to investigate why pages
-            remain outside Google’s index, particularly where they address
-            commercially relevant searches. Metadata and heading improvements
-            should be implemented alongside keyword optimisation rather
-            than treating every technical finding as equally important.
+            Alongside the CRO work, we recommend investigating why nine pages remain outside Google’s index, particularly those targeting commercially important searches. Other on-page issues, such as missing descriptions and lengthy titles, can be addressed during keyword optimisation, with priority given to pages with the greatest commercial potential.
           </p>
 
           <h4>Recommended actions</h4>
 
           <ul className="ges-actions">
-            <li>Validate and resolve indexing issues on commercially important pages.</li>
-            <li>Investigate broken URLs and internal links.</li>
-            <li>Improve titles and descriptions on pages with meaningful search visibility.</li>
+            <li>Investigate indexing exclusions on priority landing pages.</li>
+            <li>Resolve broken pages and affected internal links.</li>
+            <li>Improve page titles and descriptions in line with target keywords.</li>
           </ul>
 
           <footer className="ges-card-footer">
             <div>
               <b>Commercial objective</b>
-              <p>Ensure pages capable of generating qualified traffic are discoverable in search.</p>
+              <p>Maximise the search visibility of pages with customer acquisition potential.</p>
             </div>
 
             {findingsLink("technical-seo", "View SEO hygiene findings")}
@@ -259,32 +249,24 @@ This audit looks at how well AttributeIQ is reaching potential customers through
             <span className="ges-priority">High priority</span>
           </header>
 
-          <h3>Capture commercial demand already within reach</h3>
+          <h3>Capture more high-intent search traffic</h3>
 
           <div className="ges-metric-grid ges-two">
             <div className="ges-metric">
-              <span>Untapped commercial searches</span>
+              <span>Commercial keyword opportunities</span>
               <strong>284</strong>
-              <small>Commercial queries with zero clicks</small>
+              <small>Keywords ranking in positions 1–10 with zero clicks</small>
             </div>
 
             <div className="ges-metric">
-              <span>Combined search impressions</span>
+              <span>Combined impressions</span>
               <strong>30,958</strong>
-              <small>Across these 284 queries over six months</small>
+              <small>Across these queries over six months</small>
             </div>
           </div>
 
-          <p className="ges-note">
-            Queries with average ranking positions between 1 and 10.
-          </p>
-
           <p className="ges-analysis">
-            AttributeIQ already appears in search results for numerous
-            commercially relevant queries but is not consistently capturing
-            clicks. This presents an opportunity to generate additional
-            qualified traffic without relying entirely on new content
-            or substantial ranking improvements.
+            We would recommend focusing initially on commercially relevant searches where AttributeIQ has already established rankings. There are particularly interesting opportunities around competitor alternatives and software comparisons, where buyers are likely to be further along in their purchasing decisions.
           </p>
 
           <h4>Examples of existing opportunities</h4>
@@ -315,15 +297,16 @@ This audit looks at how well AttributeIQ is reaching potential customers through
           <h4>Recommended actions</h4>
 
           <ul className="ges-actions">
-            <li>Prioritise software comparison, competitor alternative and product evaluation searches.</li>
-            <li>Improve existing landing pages to better match buyer intent.</li>
-            <li>Create new pages where existing content cannot adequately satisfy the search demand.</li>
+            <li>Review competing search results to understand what buyers are looking for.</li>
+            <li>Strengthen existing comparison and product evaluation pages.</li>
+            <li>Create dedicated landing pages where relevant content does not exist.</li>
+            <li>Rewrite page titles and meta descriptions to attract more qualified clicks.</li>
           </ul>
 
           <footer className="ges-card-footer">
             <div>
               <b>Commercial objective</b>
-              <p>Capture more visitors who are actively evaluating attribution software.</p>
+              <p>Improve organic visibility and capture more commercially relevant search traffic.</p>
             </div>
 
             {findingsLink("keywords", "View keyword opportunities")}
@@ -341,7 +324,7 @@ This audit looks at how well AttributeIQ is reaching potential customers through
             <span className="ges-priority">High priority</span>
           </header>
 
-          <h3>Increase visibility during vendor shortlisting</h3>
+          <h3>Strengthen competitive visibility across AI search</h3>
 
           <div className="ges-voice">
             <div className="ges-voice-heading">
@@ -372,16 +355,12 @@ This audit looks at how well AttributeIQ is reaching potential customers through
             ))}
 
             <p className="ges-note">
-              Based on 527 product mentions across the four tracked
-              brands in answers to prompts that did not name AttributeIQ.
+              Calculated from 527 product mentions across the four tracked brands.
             </p>
           </div>
 
           <p className="ges-analysis">
-            AttributeIQ has limited visibility compared with its established
-            competitors when potential customers ask AI platforms to
-            recommend attribution software. The most significant gaps
-            include broader category and competitor-alternative questions.
+            AttributeIQ is mentioned considerably less frequently than its competitors when buyers use AI platforms to research attribution software. Of particular concern is its absence from recommendations for broader software discovery questions, where potential customers are still deciding which vendors to evaluate.
           </p>
 
           <h4>Priority content gaps</h4>
@@ -408,16 +387,16 @@ This audit looks at how well AttributeIQ is reaching potential customers through
           <h4>Recommended actions</h4>
 
           <ul className="ges-actions">
-            <li>Optimise existing software comparison and alternatives articles.</li>
-            <li>Investigate frequently cited competitor pages to identify content gaps.</li>
-            <li>Explore relevant external publications for potential editorial coverage.</li>
-            <li>Create content addressing commercially important unanswered buyer questions.</li>
+            <li>Strengthen existing software comparison and competitor alternatives pages.</li>
+            <li>Review frequently cited competitor content to understand gaps in coverage.</li>
+            <li>Investigate relevant third-party websites for potential editorial inclusion.</li>
+            <li>Create dedicated content for commercially relevant buyer questions.</li>
           </ul>
 
           <footer className="ges-card-footer">
             <div>
               <b>Commercial objective</b>
-              <p>Increase the likelihood of AttributeIQ appearing in buyers’ initial vendor shortlists.</p>
+              <p>Increase AttributeIQ’s visibility among buyers actively researching and comparing attribution platforms.</p>
             </div>
 
             {findingsLink("ai-visibility", "View AI search visibility findings")}
@@ -435,13 +414,10 @@ This audit looks at how well AttributeIQ is reaching potential customers through
             <span className="ges-priority secondary">Secondary priority</span>
           </header>
 
-          <h3>Build authority where potential customers research software</h3>
+          <h3>Identify relevant link building opportunities</h3>
 
           <p className="ges-analysis">
-            Rather than prioritising backlink volume, AttributeIQ should
-            concentrate on relevant websites that reach its target audience
-            and have the potential to support both organic discovery
-            and third-party credibility.
+            We would not recommend making link building the main focus at this stage. Once the conversion and on-page improvements are underway, there are opportunities to secure coverage through technology partners, industry publications and websites that already feature other attribution software providers.
           </p>
 
           <div className="ges-channel-grid">
@@ -467,15 +443,16 @@ This audit looks at how well AttributeIQ is reaching potential customers through
           <h4>Recommended actions</h4>
 
           <ul className="ges-actions">
-            <li>Qualify backlink opportunities based on audience and editorial relevance.</li>
-            <li>Investigate external websites frequently cited by AI platforms.</li>
-            <li>Develop outreach around original research, customer evidence and product expertise.</li>
+            <li>Identify relevant publications currently covering competitors.</li>
+            <li>Explore partner listings with existing technology providers.</li>
+            <li>Approach publishers of relevant attribution software comparisons.</li>
+            <li>Use original data and customer stories to secure editorial coverage.</li>
           </ul>
 
           <footer className="ges-card-footer">
             <div>
               <b>Commercial objective</b>
-              <p>Strengthen third-party credibility and visibility among prospective customers.</p>
+              <p>Improve search rankings and increase brand exposure within the target market.</p>
             </div>
 
             {findingsLink("backlinks", "View backlink opportunities")}

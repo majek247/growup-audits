@@ -804,3 +804,61 @@
   }
 }
 
+
+.ges-section .ges-intro,
+.ges-section .ges-findings-heading p {
+  color: #011522 !important;
+}
+
+
+/* Two-column recommended actions */
+.ges-section .ges-actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 36px;
+  row-gap: 12px;
+  margin-bottom: 26px !important;
+}
+
+.ges-section .ges-actions li {
+  padding-left: 4px;
+  line-height: 1.75;
+}
+
+/* Single column on mobile */
+@media (max-width: 700px) {
+  .ges-section .ges-actions {
+    grid-template-columns: 1fr;
+    row-gap: 9px;
+  }
+}
+
+
+/* Executive Summary text colours */
+.ges-section {
+  --ges-ink: #011522;
+  --ges-muted: #011522;
+  color: #011522;
+}
+
+.ges-section :is(
+  h2, h3, h4, p, li, small,
+  .ges-metric > span,
+  .ges-metric > strong,
+  .ges-table th,
+  .ges-table td,
+  .ges-table td strong,
+  .ges-voice-row > strong,
+  .ges-voice-row > b,
+  .ges-source-list span,
+  .ges-card-footer b
+) {
+  color: #011522 !important;
+}
+
+/* Preserve readability on the dark roadmap card */
+.ges-section .ges-phase.first h3,
+.ges-section .ges-phase.first p {
+  color: #ffffff !important;
+}
+
