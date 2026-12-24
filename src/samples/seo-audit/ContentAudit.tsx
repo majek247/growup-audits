@@ -18,6 +18,7 @@ Layers,
 import { PAGES, type ContentPage } from "./ContentAuditData";
 import { PRIORITIES } from "./KeywordAuditData";
 import ConversionAudit from "./ConversionAudit";
+import { PRIORITY_REVIEW_PAGES, priorityPageType } from "./PriorityReviewData";
 import { BASE as CRO_BASE, pages as CRO_PAGES, CAPTURE_DATE as CRO_CAPTURE_DATE } from "./ConversionAuditData";
 import "./ContentAudit.css";
 import ContentPerformance from "./ContentPerformance";
@@ -400,6 +401,10 @@ type PriorityBrief = {
   hasData: boolean;
 };
 
+function findPriorityMetrics(url: string) {
+  return PERFORMANCE_PAGES.find(p => p.url === url) ?? findPage(url);
+}
+
 function findPage(url: string) {
   return (
     PAGES.find(p => p.url === url) ??
@@ -643,7 +648,7 @@ function ActionBadge({ action }: { action: string }) {
 }
 
 export default function ContentAudit() {
-  const [tab, setTab] = useState<Tab>("performance");
+  
   const [query, setQuery] = useState("");
   const [filter, setFilter] = useState("all");
   const [sort, setSort] = useState("priority");
@@ -706,22 +711,6 @@ export default function ContentAudit() {
     currentPage * PAGE_SIZE
   );
 
-  const tabs = [
-    {
-      id: "performance" as Tab,
-      label: "Content Performance",
-      subtitle: `${PERFORMANCE_PAGES.length} URL records`,
-      icon: Search,
-      tooltip: "Search performance, priority optimisations and hub-and-spoke content opportunities."
-    },
-    {
-      id: "priority" as Tab,
-      label: "Page-Level Audit",
-      subtitle: `${CRO_PAGES.length} detailed assessments`,
-      icon: Target,
-      tooltip: "Detailed page reviews, screenshot evidence and recommended improvements."
-    }
-  ];
 
   async function exportAudit() {
     setExporting(true);
@@ -752,23 +741,23 @@ export default function ContentAudit() {
       }
 
       
-      const priorities = workbook.addWorksheet("Page-level audit");
+      const priorities = workbook.addWorksheet("Priority optimisations");
       priorities.addRow([
         "Rank", "Page", "Page URL", "Buyer intent", "Review items",
         "Impressions - current six months", "Impressions - previous six months",
         "Clicks - current six months", "Clicks - previous six months",
         "CTR - current six months", "CTR - previous six months",
-        "Average position - current six months", "Average position - previous six months"
+        "Average position - current six months", "Average position - previous six months", "Page type"
       ]);
-      CRO_PAGES.forEach((review, i) => {
+      PRIORITY_REVIEW_PAGES.forEach((review, i) => {
         const url = CRO_BASE + review.path;
-        const p = findPage(url);
+        const p = findPriorityMetrics(url);
         priorities.addRow([
           i + 1, review.name, url, review.intent, review.findings.length,
           p?.impressions ?? null, p?.previousImpressions ?? null,
           p?.clicks ?? null, p?.previousClicks ?? null,
           p?.ctr ?? null, p?.previousCtr ?? null,
-          p?.position ?? null, p?.previousPosition ?? null
+          p?.position ?? null, p?.previousPosition ?? null, priorityPageType(review.path)
         ]);
       });
       formatSheet(priorities);
@@ -778,19 +767,20 @@ export default function ContentAudit() {
       priorities.getColumn(11).numFmt = "0.00%";
       priorities.getColumn(12).numFmt = "0.00";
       priorities.getColumn(13).numFmt = "0.00";
-      priorities.autoFilter = { from: {row: 1, column: 1}, to: {row: 1, column: 13} };
+      priorities.getColumn(14).width = 24;
+      priorities.autoFilter = { from: {row: 1, column: 1}, to: {row: 1, column: 14} };
 
       const reviews = workbook.addWorksheet("Page review items");
       reviews.addRow([
-        "Page", "Page URL", "Section", "Priority", "Screenshot evidence", "Capture date",
+        "Page", "Page URL", "Section", "Priority", "Review evidence or screenshot path", "Capture date",
         "What needs improvement", "Recommended changes", "Suggested copy or questions",
         "Journey stages", "Experiments", "Additional recommendation", "Owner", "Success measure", "Test"
       ]);
-      CRO_PAGES.forEach(review => review.findings.forEach(finding => {
+      PRIORITY_REVIEW_PAGES.forEach(review => review.findings.forEach(finding => {
         reviews.addRow([
           review.name, CRO_BASE + review.path, finding.title, finding.priority,
-          "/images/attributeiq-cro/" + finding.evidence.image + ".jpg",
-          finding.evidence.date ?? CRO_CAPTURE_DATE,
+          finding.evidence ? "/images/attributeiq-cro/" + finding.evidence.image + ".jpg" : finding.evidenceNote ?? "",
+          finding.evidence ? (finding.evidence.date ?? CRO_CAPTURE_DATE) : "",
           finding.observation, finding.changes.join("\n"), finding.example ?? "",
           finding.journey?.map(stage => stage.name + ": " + stage.description).join("\n") ?? "",
           finding.experiments?.map(item => item.name + ": " + item.hypothesis + " | Measure: " + item.metric).join("\n") ?? "",
@@ -808,106 +798,6 @@ export default function ContentAudit() {
       }
       reviews.autoFilter = { from: {row: 1, column: 1}, to: {row: 1, column: 15} };
 
-      const cluster = workbook.addWorksheet("Content cluster");
-
-      cluster.addRow([
-        "Theme",
-        "Article",
-        "URL",
-        "Impressions",
-        "Clicks",
-        "Average position",
-        "Recommended action",
-        "Recommendation",
-        "Primary pillar"
-      ]);
-
-      CLUSTER_PAGES.forEach(item => {
-        cluster.addRow([
-          item.theme,
-          item.title,
-          item.url,
-          item.page?.impressions ?? null,
-          item.page?.clicks ?? null,
-          item.page?.position ?? null,
-          item.action,
-          item.recommendation,
-          BUYING_PILLAR
-        ]);
-      });
-
-      formatSheet(cluster);
-      cluster.getColumn(3).width = 85;
-      cluster.getColumn(8).width = 100;
-      cluster.getColumn(9).width = 85;
-
-      const outline = workbook.addWorksheet("Buyer guide outline");
-
-      outline.addRow(["Section", "Recommended coverage"]);
-
-      PILLAR_SECTIONS.forEach((section, i) => {
-        outline.addRow([i + 1, section]);
-      });
-
-      formatSheet(outline);
-      outline.getColumn(2).width = 100;
-
-      const inventory = workbook.addWorksheet("Full content inventory");
-
-      inventory.addRow([
-        "URL",
-        "Page type",
-        "Clicks - current 6m",
-        "Clicks - previous 6m",
-        "Impressions - current 6m",
-        "Impressions - previous 6m",
-        "CTR - current 6m",
-        "CTR - previous 6m",
-        "Avg position - current 6m",
-        "Avg position - previous 6m",
-        "Proposed decision",
-        "Decision reason",
-        "Proposed destination",
-        "Priority rank"
-      ]);
-
-      PAGES.forEach(p => {
-        const matched = PRIORITY_PAGES.find(
-          item => item.page.url === p.url
-        );
-
-        inventory.addRow([
-          p.url,
-          p.kind,
-          p.clicks,
-          p.previousClicks,
-          p.impressions,
-          p.previousImpressions,
-          p.ctr,
-          p.previousCtr,
-          p.position,
-          p.previousPosition,
-          decision(p),
-          matched
-            ? matched.keywords.map(k => k.recommendation).join("\n")
-            : inventoryReason(p),
-          p.target,
-          priorityRanks.get(p.url) ?? null
-        ]);
-      });
-
-      formatSheet(inventory);
-      inventory.getColumn(1).width = 80;
-      inventory.getColumn(12).width = 95;
-      inventory.getColumn(13).width = 80;
-      inventory.getColumn(7).numFmt = "0.00%";
-      inventory.getColumn(8).numFmt = "0.00%";
-
-      inventory.autoFilter = {
-        from: { row: 1, column: 1 },
-        to: { row: 1, column: 14 }
-      };
-
       const method = workbook.addWorksheet("Methodology");
 
       method.addRows([
@@ -918,7 +808,7 @@ export default function ContentAudit() {
         ],
         [
           "Priority selection",
-          "Six detailed CRO page reviews: homepage, four product pages and pricing. Current and prior Search Console metrics are joined by page URL; unavailable values are left blank. The content inventory retains the existing commercial URL decision and priority mapping."
+          "15 priority reviews: six core website pages with existing screenshots plus nine articles selected by impressions from the supplied commercial shortlist. Article review evidence is labelled; no article screenshots were supplied. Current and prior metrics are joined by URL."
         ],
         [
           "Keyword mapping",
@@ -926,7 +816,7 @@ export default function ContentAudit() {
         ],
         [
           "Consolidation",
-          "The buying-journey cluster groups related articles around the existing buyer guide. Merge candidates require validation. Historical redirects are reported by AttributeIQ."
+          "The six content hubs connect independent supporting articles with distinct search intents. Check actual content, query overlap and business value before changing URLs."
         ],
         [
           "Inventory",
@@ -972,7 +862,7 @@ export default function ContentAudit() {
       performance.getColumn(14).width = 85;
       performance.autoFilter = { from: {row: 1, column: 1}, to: {row: 1, column: 14} };
       method.addRow(["Content performance source", "Two user-supplied six-month comparison exports (56 historical URL records). Methodology comparison classified as educational; tools classified separately."]);
-      method.addRow(["Priority optimisations", "Commercial optimisation candidates with at least 1,000 impressions, average position 20 or better, and CTR of 0.10% or below."]);
+      method.addRow(["Priority optimisations", "Six core pages plus nine highest-impression articles in the supplied commercial shortlist. The 56-record performance sheet flags the nine articles; the priority sheet includes all 15."]);
       method.addRow(["Content recommendations", "Proposed actions based on URL intent and search metrics. Confirm distinct search intent, live status, backlinks and business value before implementation. No-impression periods have blank CTR/position."]);
       const hubSheet = workbook.addWorksheet("Hub and spoke strategy");
       hubSheet.addRow(["Content hub", "Priority", "Proposed hub title", "Hub URL", "Hub status", "Rationale", "Spoke URL", "Spoke search intent", "Spoke content role", "Clicks", "Impressions", "Average position", "Hub outline", "Related pages to cross-link", "Implementation"]);
@@ -986,7 +876,7 @@ export default function ContentAudit() {
       [35,20,65,75,20,95,85,35,60,15,18,20,80,85,95].forEach((w,i)=>{hubSheet.getColumn(i+1).width=w;});
       hubSheet.eachRow((row,i)=>{if(i>1){row.alignment={vertical:"top",wrapText:true};row.height=130;}});
       hubSheet.autoFilter={from:{row:1,column:1},to:{row:1,column:15}};
-      method.addRow(["Hub and spoke strategy","Six proposed central guides and independent supporting pages. New hub URLs are proposals; existing hub URLs retain their own search intent. Shared spokes may appear in more than one group. Historical cluster worksheets reflect the earlier audit, not the current hub strategy."]);
+      method.addRow(["Hub and spoke strategy","Six proposed central guides and independent supporting pages. New hub URLs are proposals; existing hub URLs retain their own search intent. Shared spokes may appear in more than one group. "]);
       const buffer = await workbook.xlsx.writeBuffer();
 
       const url = URL.createObjectURL(
@@ -1022,7 +912,7 @@ export default function ContentAudit() {
         
         <div className="ca-summary">
           <p>
-            We've reviewed <strong>AttributeIQ’s homepage, four core product pages and pricing page</strong> to identify where the content could better explain the product, answer buyers’ questions and support signups. We've also assessed search performance across existing content and identified priority optimisations and hub-and-spoke opportunities.
+            We've shortlisted <strong>15 commercially important pages</strong>: AttributeIQ’s homepage, four core product pages, pricing page and nine software comparison articles. The audit brings together search performance, page-level recommendations and opportunities to connect related articles through dedicated content hubs.
           </p>
         </div>
 
@@ -1030,58 +920,7 @@ export default function ContentAudit() {
         <div className="ca-separator" />
 
         
-      <nav
-  className="ca-v3-tabs"
-  aria-label="Content audit sections"
->
-  {tabs.map(item => {
-    const Icon = item.icon;
-
-    return (
-      <div className="ca-v3-tab-item" key={item.id}>
-
-        <button
-          type="button"
-          aria-pressed={tab === item.id}
-          className={`ca-v3-tab-button ${
-            tab === item.id ? "is-active" : ""
-          }`}
-          onClick={() => setTab(item.id)}
-        >
-          <span className="ca-v3-tab-title">
-            <Icon size={17} />
-            {item.label}
-          </span>
-
-          <small>{item.subtitle}</small>
-        </button>
-
-        <div className="ca-v3-tooltip-wrap">
-
-          <button
-            type="button"
-            className="ca-v3-info-button"
-            aria-label={`About ${item.label}`}
-            aria-describedby={`ca-tip-${item.id}`}
-          >
-            <Info size={15} />
-          </button>
-
-          <div
-            className="ca-v3-tooltip"
-            id={`ca-tip-${item.id}`}
-            role="tooltip"
-          >
-            <strong>{item.label}</strong>
-            <p>{item.tooltip}</p>
-          </div>
-
-        </div>
-
-      </div>
-    );
-  })}
-</nav>
+      
 
         <div className="ca-v3-toolbar">
           <span>
@@ -1101,11 +940,11 @@ export default function ContentAudit() {
 
         {error && <p role="alert">{error}</p>}
 
-        {tab === "performance" && <ContentPerformance />}
+        
 
-        {tab === "priority" && (
-          <ConversionAudit renderPageMetrics={(pagePath) => {
-            const record = findPage(CRO_BASE + pagePath);
+        <ContentPerformance renderPriorityReviews={(reviewPages, group) => (
+          <ConversionAudit key={group} reviewPages={reviewPages} pageGroup={group === "all" ? priorityPageType : undefined} renderPageMetrics={(pagePath) => {
+            const record = findPriorityMetrics(CRO_BASE + pagePath);
             return (
               <>
                 <div className="ca-v3-metrics">
@@ -1118,469 +957,7 @@ export default function ContentAudit() {
               </>
             );
           }} />
-        )}
-
-        {tab === "consolidation" && (
-
-          <div className="ca-cluster-workspace">
-
-            <div className="ca-cluster-heading">
-
-              <div className="ca-cluster-heading-top">
-                <span className="ca-v3-eyebrow">
-                  BUYING-JOURNEY CLUSTER
-                </span>
-
-                <span className="ca-cluster-priority">
-                  High priority
-                </span>
-              </div>
-
-              <h2>
-                Multi-Touch Attribution Software Buyer’s Guide
-              </h2>
-
-              <p>
-                AttributeIQ already has a dedicated buyer’s guide and
-                nine related articles covering the same broader buying
-                journey. Expand the existing guide into a comprehensive
-                resource, consolidate overlapping material and retain
-                articles that serve distinct buying needs.
-              </p>
-
-            </div>
-
-            <div className="ca-cluster-metrics">
-
-              <div>
-                <span>Supporting articles</span>
-                <strong>{CLUSTER_PAGES.length}</strong>
-              </div>
-
-              <div>
-                <span>Combined impressions</span>
-                <strong>{number(CLUSTER_IMPRESSIONS)}</strong>
-              </div>
-
-              <div>
-                <span>Combined clicks</span>
-                <strong>{number(CLUSTER_CLICKS)}</strong>
-              </div>
-
-              <div>
-                <span>Existing pillar pages</span>
-                <strong>1</strong>
-              </div>
-
-            </div>
-
-            <div className="ca-cluster-pillar">
-
-              <span>PRIMARY PILLAR PAGE</span>
-
-              <h3>
-                Complete Guide to Buying Multi-Touch Attribution Software
-              </h3>
-
-              <a
-                href={BUYING_PILLAR}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                {path(BUYING_PILLAR)}
-                <ExternalLink size={13} />
-              </a>
-
-              <p>
-                Expand and optimise the existing guide rather than
-                creating a competing pillar page.
-              </p>
-
-            </div>
-
-            <div className="ca-cluster-connector">
-              <ArrowDown size={22} />
-              <span>Supporting content</span>
-            </div>
-
-            <div className="ca-cluster-grid">
-
-              {[
-                "Business case and ROI",
-                "Pricing and costs",
-                "Technical requirements",
-                "Vendor evaluation"
-              ].map(theme => {
-
-                const articles = CLUSTER_PAGES.filter(
-                  item => item.theme === theme
-                );
-
-                return (
-                  <article
-                    className="ca-cluster-theme"
-                    key={theme}
-                  >
-
-                    <div className="ca-cluster-theme-head">
-                      <h3>{theme}</h3>
-                      <span>
-                        {articles.length} articles
-                      </span>
-                    </div>
-
-                    {articles.map(item => (
-
-                      <div
-                        className="ca-cluster-article"
-                        key={item.slug}
-                      >
-
-                        <div className="ca-cluster-article-head">
-
-                          <strong>{item.title}</strong>
-
-                          <span className={
-                            "ca-cluster-action " +
-                            (
-                              item.action === "Retain & interlink"
-                                ? "is-retain"
-                                : item.action === "Update"
-                                  ? "is-update"
-                                  : "is-review"
-                            )
-                          }>
-                            {item.action}
-                          </span>
-
-                        </div>
-
-                        <a
-                          href={item.url}
-                          target="_blank"
-                          rel="noopener noreferrer"
-                        >
-                          {path(item.url)}
-                          <ExternalLink size={12} />
-                        </a>
-
-                        {item.page ? (
-
-                          <div className="ca-cluster-article-metrics">
-
-                            <div>
-                              <span>Impressions</span>
-                              <strong>
-                                {number(item.page.impressions)}
-                              </strong>
-                            </div>
-
-                            <div>
-                              <span>Clicks</span>
-                              <strong>
-                                {number(item.page.clicks)}
-                              </strong>
-                            </div>
-
-                            <div>
-                              <span>Avg. position</span>
-                              <strong>
-                                {position(item.page.position)}
-                              </strong>
-                            </div>
-
-                          </div>
-
-                        ) : (
-                          <small>No matching page data in the export.</small>
-                        )}
-
-                        <p>{item.recommendation}</p>
-
-                      </div>
-
-                    ))}
-
-                  </article>
-                );
-              })}
-
-            </div>
-
-            <div className="ca-cluster-guide">
-
-              <div className="ca-cluster-guide-intro">
-
-                <h3>Recommended buyer’s guide structure</h3>
-
-                <p>
-                  Develop the existing pillar into a central resource
-                  for marketing and revenue teams evaluating attribution
-                  software, from building a business case through to
-                  vendor selection and implementation.
-                </p>
-
-              </div>
-
-              <div className="ca-cluster-outline">
-
-                {PILLAR_SECTIONS.map((section, i) => (
-                  <div key={section}>
-
-                    <span>
-                      {String(i + 1).padStart(2, "0")}
-                    </span>
-
-                    <strong>{section}</strong>
-
-                  </div>
-                ))}
-
-              </div>
-
-            </div>
-
-            <div className="ca-cluster-final-note">
-
-              <strong>Before implementation</strong>
-
-              <p>
-                Review each article’s existing search visibility,
-                backlinks and unique content before approving a merge.
-                Retain standalone articles where they serve distinct
-                buying questions. Previously redirected URLs are
-                excluded from this consolidation plan.
-              </p>
-
-            </div>
-
-          </div>
-        )}
-
-        {tab === "inventory" && (
-          <>
-
-            <div className="ca-controls">
-
-              <label className="ca-search">
-                <Search size={17} />
-
-                <input
-                  aria-label="Search content inventory"
-                  placeholder="Search pages, URLs or decisions..."
-                  value={query}
-                  onChange={e => {
-                    setQuery(e.target.value);
-                    setPage(1);
-                  }}
-                />
-              </label>
-
-              <label className="ca-select">
-                <span>Action</span>
-
-                <select
-                  value={filter}
-                  onChange={e => {
-                    setFilter(e.target.value);
-                    setPage(1);
-                  }}
-                >
-                  <option value="all">All actions</option>
-
-                  {ACTIONS.map(action => (
-                    <option key={action} value={action}>
-                      {action} ({
-                        PAGES.filter(p => decision(p) === action).length
-                      })
-                    </option>
-                  ))}
-                </select>
-              </label>
-
-              <label className="ca-select">
-                <span>Sort by</span>
-
-                <select
-                  value={sort}
-                  onChange={e => {
-                    setSort(e.target.value);
-                    setPage(1);
-                  }}
-                >
-                  <option value="priority">Recommended</option>
-                  <option value="impressions">Impressions</option>
-                  <option value="clicks">Clicks</option>
-                  <option value="position">Average position</option>
-                  <option value="url">URL A–Z</option>
-                </select>
-              </label>
-
-            </div>
-
-            <div className="ca-card">
-
-              <div className="ca-table-top">
-                <strong>{rows.length} matching URL records</strong>
-              </div>
-
-              <div className="ca-table-scroll" tabIndex={0}>
-
-                <table>
-
-                  <thead>
-                    <tr>
-                      <th>Page / URL</th>
-                      <th>Clicks</th>
-                      <th>Impressions</th>
-                      <th>CTR</th>
-                      <th>Avg. position</th>
-                      <th>Recommended action</th>
-                    </tr>
-                  </thead>
-
-                  <tbody>
-                    {visible.map(p => (
-                      <tr key={p.url}>
-
-                        <td className="ca-page">
-                          <strong>{p.title}</strong>
-
-                          <a
-                            href={p.url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                          >
-                            {path(p.url)}
-                            <ExternalLink size={12} />
-                          </a>
-
-                          <small>{p.kind}</small>
-                        </td>
-
-                        <td>
-                          <div className="ca-metric">
-                            <strong>{number(p.clicks)}</strong>
-                            <small>vs {number(p.previousClicks)}</small>
-                          </div>
-                        </td>
-
-                        <td>
-                          <div className="ca-metric">
-                            <strong>{number(p.impressions)}</strong>
-                            <small>vs {number(p.previousImpressions)}</small>
-                          </div>
-                        </td>
-
-                        <td>
-                          <div className="ca-metric">
-                            <strong>{percent(p.ctr)}</strong>
-                            <small>vs {percent(p.previousCtr)}</small>
-                          </div>
-                        </td>
-
-                        <td>
-                          <div className="ca-metric">
-                            <strong>{position(p.position)}</strong>
-                            <small>vs {position(p.previousPosition)}</small>
-                          </div>
-                        </td>
-
-                        <td className="ca-decision">
-
-                          <ActionBadge action={decision(p)} />
-
-                          {priorityRanks.has(p.url) ? (
-                            <>
-                              <p>Included in the priority optimisation plan.</p>
-
-                              <button
-                                type="button"
-                                className="ca-v3-text-button"
-                                onClick={() => {
-                                  setSelected(priorityRanks.get(p.url)! - 1);
-                                  setTab("priority");
-                                }}
-                              >
-                                View recommendation
-                                <ArrowRight size={13} />
-                              </button>
-                            </>
-                          ) : (
-                            <>
-                              <p>{inventoryReason(p)}</p>
-
-                              {p.target && (
-                                <small>
-                                  Proposed destination:{" "}
-                                  <a
-                                    href={p.target}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                  >
-                                    {path(p.target)}
-                                  </a>
-                                </small>
-                              )}
-                            </>
-                          )}
-
-                        </td>
-                      </tr>
-                    ))}
-
-                    {!visible.length && (
-                      <tr>
-                        <td colSpan={6} className="ca-empty">
-                          No pages match your current filters.
-                        </td>
-                      </tr>
-                    )}
-
-                  </tbody>
-                </table>
-              </div>
-
-              <div className="ca-pagination">
-
-                <span>
-                  {rows.length
-                    ? `${(currentPage - 1) * PAGE_SIZE + 1}–${Math.min(
-                        currentPage * PAGE_SIZE,
-                        rows.length
-                      )} of ${rows.length}`
-                    : "0 records"}
-                </span>
-
-                <div>
-
-                  <button
-                    type="button"
-                    className="ca-button"
-                    disabled={currentPage === 1}
-                    aria-label="Previous inventory page"
-                    onClick={() => setPage(currentPage - 1)}
-                  >
-                    <ChevronLeft size={16} />
-                  </button>
-
-                  <span>{currentPage} / {totalPages}</span>
-
-                  <button
-                    type="button"
-                    className="ca-button"
-                    disabled={currentPage === totalPages}
-                    aria-label="Next inventory page"
-                    onClick={() => setPage(currentPage + 1)}
-                  >
-                    <ChevronRight size={16} />
-                  </button>
-
-                </div>
-              </div>
-            </div>
-          </>
-        )}
+        )} />
 
       </div>
     </section>

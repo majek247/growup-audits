@@ -1,5 +1,6 @@
-import { useRef, useState, type ReactNode } from "react";
-import { BASE, CAPTURE_DATE, pages, type Finding } from "./ConversionAuditData";
+import { Fragment, useRef, useState, type ReactNode } from "react";
+import { BASE, CAPTURE_DATE, pages as defaultPages, type Finding } from "./ConversionAuditData";
+import type { PriorityReviewPage } from "./PriorityReviewData";
 import "./ConversionAudit.css";
 
 const ASSETS = import.meta.env.BASE_URL + "images/attributeiq-cro/";
@@ -8,7 +9,7 @@ const ASSETS = import.meta.env.BASE_URL + "images/attributeiq-cro/";
 function Priority({ value }: { value: Finding["priority"] }) {
   return <span className={"gca-priority gca-priority-" + value.toLowerCase()}>{value}</span>;
 }
-function Evidence({ finding }: { finding: Finding }) {
+function Evidence({ finding }: { finding: Pick<Finding, "evidence"> }) {
   const { evidence } = finding;
   const [alternate, setAlternate] = useState(false);
   const image = alternate && evidence.extra ? evidence.extra : evidence.image;
@@ -31,7 +32,8 @@ function Evidence({ finding }: { finding: Finding }) {
   );
 }
 
-export default function ConversionAudit({ renderPageMetrics }: { renderPageMetrics?: (path: string) => ReactNode } = {}) {
+export default function ConversionAudit({ renderPageMetrics, reviewPages, pageGroup }: { renderPageMetrics?: (path: string) => ReactNode; reviewPages?: PriorityReviewPage[]; pageGroup?: (path: string) => string } = {}) {
+  const pages: PriorityReviewPage[] = reviewPages ?? defaultPages;
   const [pageIndex, setPageIndex] = useState(0);
   const [findingIndex, setFindingIndex] = useState(0);
 
@@ -48,11 +50,16 @@ export default function ConversionAudit({ renderPageMetrics }: { renderPageMetri
               <div className="gca-sidebar-title"><h3>Pages Reviewed</h3><span>{pages.length} pages</span></div>
               <div className="gca-page-list" role="group" aria-label="Select a page">
                 {pages.map((item, i) => (
-                  <button type="button" key={item.path} aria-pressed={i === pageIndex} onClick={() => choose(i, 0, window.matchMedia("(max-width: 900px)").matches)}>
+                  <Fragment key={item.path}>
+                  {pageGroup && (i === 0 || pageGroup(pages[i-1].path) !== pageGroup(item.path)) && (
+                    <div className="gca-page-group-label">{pageGroup(item.path)}</div>
+                  )}
+                  <button type="button" aria-pressed={i === pageIndex} onClick={() => choose(i, 0, window.matchMedia("(max-width: 900px)").matches)}>
                     <span className="gca-page-number">{String(i+1).padStart(2,"0")}</span>
                     <span><strong>{item.name}</strong><small>{item.findings.length} review items</small></span>
                     <span className="gca-chevron" aria-hidden="true">›</span>
                   </button>
+                  </Fragment>
                 ))}
               </div>
               
@@ -77,7 +84,13 @@ export default function ConversionAudit({ renderPageMetrics }: { renderPageMetri
               </div>
               <article className="gca-finding" key={finding.id}>
                 <div className="gca-finding-header"><h4>{finding.title}</h4><Priority value={finding.priority}/></div>
-                <Evidence key={finding.id} finding={finding}/>
+                {finding.evidence ? <Evidence key={finding.id} finding={{evidence: finding.evidence}}/> : (
+                  <div className="gca-review-evidence">
+                    <strong>Review evidence</strong>
+                    <p>{finding.evidenceNote}</p>
+                    <a href={BASE + page.path} target="_blank" rel="noreferrer">View article ↗</a>
+                  </div>
+                )}
                 
 {finding.id === "home-overall" ? (
   <section className="gca-overall-review">

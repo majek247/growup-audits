@@ -18,21 +18,21 @@ export const phases: Phase[] = [
     goal: "Make it easier for buyers to understand the product, evaluate the right plan and start a trial.",
     initiatives: [
       {
-        title: "Record page-level performance and conversion data", source: "Commercial Content", section: "content-audit", owner: "SEO + Analytics", timing: "Week 1",
+        title: "Record page-level performance and conversion data", source: "Content Performance", section: "content-audit", owner: "SEO + Analytics", timing: "Week 1",
         reason: "The audit compares the last six months with the previous six months. Record the current figures for priority pages before changes are made so improvements can be evaluated against a consistent baseline.",
-        tasks: ["Export clicks, impressions, CTR and average position for the six reviewed pages and their main commercial queries.", "Record organic landing-page visits, trial starts and completed signups where tracking is available.", "Keep a dated record of page changes and agree a monthly reporting format."],
+        tasks: ["Export clicks, impressions, CTR and average position for the 15 priority pages and their main commercial queries.", "Record organic landing-page visits, trial starts and completed signups where tracking is available.", "Keep a dated record of page changes and agree a monthly reporting format."],
         measure: "Page-level organic clicks, CTR, trial starts and completed signups where measurable.",
         done: "A documented baseline, verified conversion events and a monthly reporting template."
       },
       {
-        title: "Update the homepage and pricing page", source: "Page-Level Audit", section: "content-audit", owner: "Product Marketing + Design", timing: "Weeks 1–3",
+        title: "Update the homepage and pricing page", source: "Priority Optimisations", section: "content-audit", owner: "Product Marketing + Design", timing: "Weeks 1–3",
         reason: "The homepage and pricing page are key evaluation points. Buyers should be able to establish whether their GA4 and HubSpot setup is supported, which plan they require and what happens when they start a trial.",
         tasks: ["Clarify supported integrations and the first useful reporting outcome on the homepage.", "Add a plan-selection guide explaining page attribution versus CRM-connected revenue reporting.", "Verify subscription, trial and historical data details and test the signup path on desktop and mobile."],
         measure: "Homepage and pricing-page trial starts, completed signups and conversion rates.",
         done: "Both pages revised and published with verified product and pricing information."
       },
       {
-        title: "Improve the four core product pages", source: "Page-Level Audit", section: "content-audit", owner: "Product Marketing + Content", timing: "Weeks 2–4",
+        title: "Improve the four core product pages", source: "Priority Optimisations", section: "content-audit", owner: "Product Marketing + Content", timing: "Weeks 2–4",
         reason: "The four product pages reviewed cover multi-touch attribution, buyer intent tracking, Journey Explorer and board reporting. Each has specific recommendations for explaining the product and supporting trial signups.",
         tasks: ["Work through the detailed reviews for all four product pages, beginning with the high-priority changes.", "Add verified reporting examples, screenshots and explanations of supported attribution models and visitor identification.", "Clarify GA4 and HubSpot setup, required permissions, subscription requirements and links to implementation documentation."],
         measure: "Product-page organic clicks, visits to pricing and trial conversion where measured.",
@@ -46,7 +46,7 @@ export const phases: Phase[] = [
     goal: "Capture existing search demand and make software evaluation content more useful.",
     initiatives: [
       {
-        title: "Optimise software comparisons and alternatives articles", source: "Commercial Content", section: "content-audit", owner: "SEO + Content", timing: "Weeks 5–7",
+        title: "Optimise software comparisons and alternatives articles", source: "Content Performance", section: "content-audit", owner: "SEO + Content", timing: "Weeks 5–7",
         reason: "AttributeIQ already has articles covering B2B marketing attribution software, content attribution tools, digital marketing attribution tools and competitor alternatives. Updating these pages is a more sensible starting point than commissioning overlapping comparisons.",
         tasks: ["Use query-to-page data to prioritise Cometly alternatives, Ruler Analytics alternatives and pipeline attribution software.", "Update evaluation criteria and verify vendor pricing, integrations and supported features in the priority comparisons.", "Clarify AttributeIQ's plan requirements and add relevant product examples and links to supporting feature pages."],
         measure: "Organic clicks, CTR and average position for priority comparison queries; trial signups from article landing pages where attributable.",
@@ -74,21 +74,21 @@ export const phases: Phase[] = [
     goal: "Use evidence from the updated portfolio to decide where further investment makes sense.",
     initiatives: [
       {
-        title: "Work through remaining commercial content recommendations", source: "Commercial Content", section: "content-audit", owner: "SEO + Content", timing: "Weeks 9–10",
+        title: "Work through remaining commercial content recommendations", source: "Content Performance", section: "content-audit", owner: "SEO + Content", timing: "Weeks 9–10",
         reason: "The commercial inventory contains 129 URL records. Once the first group of priority pages has been improved, review the remaining recommendations in order of relevance to buyers and demonstrated search opportunity.",
         tasks: ["Filter the inventory by recommended action and commercial relevance; review remaining update candidates.", "Prioritise content marketing ROI and buyer intent articles using query intent, current search performance and product fit.", "Confirm whether an existing page can address any identified topic gap before proposing new content."],
         measure: "Approved updates published, remaining priority URL decisions and performance for targeted queries.",
         done: "Remaining high-value content decisions reviewed and an agreed list of updates completed or scheduled."
       },
       {
-        title: "Review updated and consolidated pages", source: "Page-Level Audit", section: "content-audit", owner: "SEO + Analytics", timing: "Weeks 10–12",
+        title: "Review updated and consolidated pages", source: "Priority Optimisations", section: "content-audit", owner: "SEO + Analytics", timing: "Weeks 10–12",
         reason: "The effect of content changes should be assessed at page and query level, rather than relying on overall site traffic. Account for publication dates and the time search engines need to recrawl changes.",
         tasks: ["Compare updated pages against their recorded baseline using comparable periods and relevant queries.", "Check indexation, internal links and redirect outcomes for affected pages.", "Investigate any deterioration in clicks or CTR and identify pages that need more time or further improvements."],
         measure: "Organic clicks, impressions, CTR, average position and index status for affected URLs.",
         done: "A follow-up performance report documenting early results, outstanding issues and additional optimisation priorities."
       },
       {
-        title: "Assess commercial performance and agree next-quarter priorities", source: "Commercial Content", section: "content-audit", owner: "Marketing Lead + SEO + Analytics", timing: "Week 13",
+        title: "Assess commercial performance and agree next-quarter priorities", source: "Content Performance", section: "content-audit", owner: "Marketing Lead + SEO + Analytics", timing: "Week 13",
         reason: "By the end of the 90 days, assess whether changes are bringing more relevant visitors to commercial pages and whether those visits are leading to product evaluations and signups, where attribution allows.",
         tasks: ["Review organic landing-page traffic, product-page journeys, trial signups and qualified leads where identifiable.", "Compare delivery against the agreed page-level and consolidation recommendations.", "Agree which existing pages, new topics or conversion improvements warrant further investment."],
         measure: "Qualified organic visits, trial signups, qualified leads where attributable and completed initiatives.",

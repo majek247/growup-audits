@@ -1,5 +1,6 @@
-import { useMemo, useState } from "react";
-import { ChevronDown, ExternalLink, Search } from "lucide-react";
+import { useMemo, useState, type ReactNode } from "react";
+import { PRIORITY_REVIEW_PAGES, priorityPageType, type PriorityReviewPage, type PriorityPageType } from "./PriorityReviewData";
+import { ChevronDown, ExternalLink, Search, Info } from "lucide-react";
 import { PERFORMANCE_PAGES, type PerformancePage } from "./ContentPerformanceData";
 import ContentHubSpoke from "./ContentHubSpoke";
 import { CONTENT_HUBS, findContentHub } from "./ContentHubSpokeData";
@@ -9,19 +10,35 @@ const fmt = (n: number) => n.toLocaleString("en-GB");
 const pct = (n: number | null) => n === null ? "—" : (n * 100).toFixed(2) + "%";
 const pos = (n: number | null) => n === null ? "—" : n.toFixed(2);
 const path = (url: string) => (new URL(url).hostname.startsWith("www.") ? "www.attribute-iq.com" : "") + new URL(url).pathname;
-const priorities = PERFORMANCE_PAGES.filter(p => p.priority);
+const priorities = PRIORITY_REVIEW_PAGES;
+type PriorityFilter = "all" | PriorityPageType;
+const priorityFilters: {id: PriorityFilter; label: string}[] = [
+  {id:"all", label:"All priority pages"},
+  {id:"Homepage", label:"Homepage"},
+  {id:"Product pages", label:"Product pages"},
+  {id:"Pricing", label:"Pricing"},
+  {id:"Commercial articles", label:"Commercial articles"}
+];
+const articleUrls = new Set(priorities.filter(p => priorityPageType(p.path) === "Commercial articles").map(p => new URL(p.path, "https://attribute-iq.com").href));
+const articleTotals = PERFORMANCE_PAGES.filter(p => articleUrls.has(p.url)).reduce(
+  (total,p) => ({impressions:total.impressions+p.impressions, clicks:total.clicks+p.clicks}),
+  {impressions:0, clicks:0}
+);
 const views = [
-  { id: "all", name: "All Pages", count: PERFORMANCE_PAGES.length, unit: "URL records" },
-  { id: "priority", name: "Priority Optimisations", count: priorities.length, unit: "URL records" },
-  { id: "hub-spoke", name: "Hub & Spoke", count: CONTENT_HUBS.length, unit: "content hubs" }
+  { id: "all", name: "All Pages", count: PERFORMANCE_PAGES.length, unit: "URL records", tooltip: "A review of 56 URL records using Google Search Console data from the last six months compared with the previous six months, providing a clearer picture of how the website's content is performing in organic search." },
+  { id: "priority", name: "Priority Optimisations", count: priorities.length, unit: "pages reviewed", tooltip: "We've prioritised six core website pages and nine commercial articles. The articles had the highest impressions in the supplied commercial content shortlist, with very few clicks. Review the core pages for product messaging and conversion, and the articles for search intent, comparison quality and product relevance." },
+  { id: "hub-spoke", name: "Hub & Spoke", count: CONTENT_HUBS.length, unit: "content hubs", tooltip: "Alongside individual page optimisations, we've identified opportunities to improve how existing articles work together. For example, Dreamdata's pricing, alternatives and competitor comparison articles could be connected through a central buying guide rather than being optimised in isolation." }
 ] as const;
 const actions = ["Optimise", "Link to hub", "Review redirect"];
 type Sort = "impressions" | "clicks" | "position" | "ctr" | "growth";
 function Metric({ current, previous }: {current: string; previous: string}) {
   return <><strong>{current}</strong><small className="cp-previous">Prev: {previous}</small></>;
 }
-export default function ContentPerformance() {
+export default function ContentPerformance({ renderPriorityReviews }: { renderPriorityReviews: (pages: PriorityReviewPage[], group: PriorityFilter) => ReactNode }) {
   const [view, setView] = useState<string>("all");
+  const [priorityFilter, setPriorityFilter] = useState<PriorityFilter>("all");
+  const filteredPriorityPages = priorities.filter(p => priorityFilter === "all" || priorityPageType(p.path) === priorityFilter);
+  const [activeTip, setActiveTip] = useState<string | null>(null);
   const [selectedGroup, setSelectedGroup] = useState(CONTENT_HUBS[0].id);
   const [query, setQuery] = useState("");
   const [action, setAction] = useState("all");
@@ -31,7 +48,7 @@ export default function ContentPerformance() {
   const rows = useMemo(() => {
     const q = query.toLowerCase().trim();
     return PERFORMANCE_PAGES.filter(p =>
-      (view === "all" || (view === "priority" && p.priority)) &&
+      
       (action === "all" || p.action === action) &&
       [p.url,p.action,p.recommendation,p.target ?? ""].some(v => v.toLowerCase().includes(q))
     ).sort((a,b) => {
@@ -43,7 +60,6 @@ export default function ContentPerformance() {
   const maxPage = Math.max(1,Math.ceil(rows.length/12));
   const current = Math.min(page,maxPage);
   const shown = rows.slice((current-1)*12,current*12);
-  const total = PERFORMANCE_PAGES.reduce((s,p)=>({clicks:s.clicks+p.clicks,impressions:s.impressions+p.impressions}),{clicks:0,impressions:0});
   const reset = () => {setPage(1);setExpanded(null);};
   const openGroup = (id: string) => {setSelectedGroup(id);setView("hub-spoke");reset();};
   return <div className="cp-workspace">
@@ -51,17 +67,37 @@ export default function ContentPerformance() {
       <h2>Content Performance &amp; Opportunities</h2>
       <p>Review search performance across existing pages, identify the strongest optimisation opportunities and organise related articles into hubs and dedicated supporting pages.</p>
     </div>
-    <div className="cp-kpis">
-      <div><span>URL Records Analysed</span><strong>{PERFORMANCE_PAGES.length}</strong><small>Includes historical URL variants</small></div>
-      <div><span>Search Impressions</span><strong>{fmt(total.impressions)}</strong><small>Across the supplied URL records</small></div>
-      <div><span>Organic Clicks</span><strong>{fmt(total.clicks)}</strong><small>{pct(total.clicks/total.impressions)} aggregate CTR</small></div>
-      <div><span>Priority Optimisations</span><strong>{priorities.length}</strong><small>Commercial pages with existing visibility</small></div>
+    <div className="cp-unified-views" role="group" aria-label="Content audit views">
+      {views.map(v => <div key={v.id} className={"cp-unified-card"+(view===v.id?" is-active":"")}>
+        <button className="cp-unified-button" type="button" aria-pressed={view===v.id} onClick={()=>{setView(v.id);setAction("all");reset();}}>
+          <span>{v.name}</span><strong>{v.count}</strong><small>{v.unit}</small>
+        </button>
+        <div className="cp-unified-tooltip">
+          <button type="button" aria-label={"About "+v.name} aria-describedby={"cp-unified-tip-"+v.id}><span aria-hidden="true">ⓘ</span></button>
+          <div role="tooltip" id={"cp-unified-tip-"+v.id}><strong>{v.name}</strong><p>{v.tooltip}</p></div>
+        </div>
+      </div>)}
     </div>
-    <div className="cp-views" role="group" aria-label="Content performance views">
-      {views.map(v=><button key={v.id} type="button" aria-pressed={view===v.id} onClick={()=>{setView(v.id);setAction("all");reset();}}><span>{v.name}</span><small>{v.count} {v.unit}</small></button>)}
-    </div>
-    {view === "hub-spoke" ? <ContentHubSpoke selected={selectedGroup} onSelect={setSelectedGroup}/> : <>
-    <p className="cp-method">{view === "priority" ? "Priority selection: commercial pages with at least 1,000 impressions, an average position of 20 or better, and CTR of 0.10% or below." : "Recommendations are based on search performance and URL intent. Hub and spoke plans give related pages distinct search intents and reciprocal internal links. Legacy redirect candidates require validation."}</p>
+    {view === "hub-spoke" ? <ContentHubSpoke selected={selectedGroup} onSelect={setSelectedGroup}/> : view === "priority" ? <div className="cp-priority-review">
+      <section className="cp-priority-summary" aria-label="Priority optimisation summary">
+        
+        <p>We’ve reviewed the homepage, four product pages and pricing page section by section, looking at how clearly AttributeIQ explains its product, demonstrates its capabilities and helps prospective customers decide whether to start a free trial.</p>
+        <p>The nine priority commercial articles generated <strong>{fmt(articleTotals.impressions)} search impressions but only {fmt(articleTotals.clicks)} clicks</strong> over the last six months. The recommendations focus on matching buyer search intent, improving software comparisons and giving readers clearer reasons to evaluate AttributeIQ.</p>
+      </section>
+      <div className="cp-priority-filter-row">
+        <span className="cp-priority-filter-label" id="cp-priority-filter-label">Filter by page type</span>
+        <div className="cp-priority-segments" role="group" aria-labelledby="cp-priority-filter-label">
+          {priorityFilters.map(item => {
+            const count = item.id === "all" ? priorities.length : priorities.filter(p => priorityPageType(p.path) === item.id).length;
+            return <button key={item.id} type="button" aria-pressed={priorityFilter===item.id} onClick={()=>setPriorityFilter(item.id)}>
+              <span>{item.label}</span><small>{count}</small>
+            </button>;
+          })}
+        </div>
+      </div>
+      {renderPriorityReviews(filteredPriorityPages, priorityFilter)}
+    </div> : <>
+    <p className="cp-method">Recommendations are based on search performance and URL intent. Hub and spoke plans give related pages distinct search intents and reciprocal internal links. Legacy redirect candidates require validation.</p>
     <div className="cp-controls">
       <label className="cp-search"><Search size={17}/><input aria-label="Search pages" placeholder="Search pages or recommendations…" value={query} onChange={e=>{setQuery(e.target.value);reset();}}/></label>
       <label className="cp-select"><span>Action</span><select aria-label="Filter by recommended action" value={action} onChange={e=>{setAction(e.target.value);reset();}}><option value="all">All actions</option>{actions.map(a=><option key={a}>{a}</option>)}</select></label>

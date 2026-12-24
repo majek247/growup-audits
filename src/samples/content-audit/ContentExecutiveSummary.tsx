@@ -2,14 +2,14 @@ import { ArrowRight, Target, Layers, BarChart3 } from "lucide-react";
 import "./ContentStandalone.css";
 
 const metrics = [
-  { label: "Commercial URL Records", value: "129", note: "Search performance and content decisions" },
-  { label: "Pages Reviewed", value: "6", note: "45 detailed page-section review items" },
-  { label: "Content Consolidation", value: "9", note: "Supporting pages in one buying-guide cluster" },
+  { label: "URL Records Analysed", value: "56", note: "Search performance and content decisions" },
+  { label: "Pages Reviewed", value: "15", note: "Six core pages and nine commercial articles" },
+  { label: "Content Hubs", value: "6", note: "Proposed hub-and-spoke plans" },
 ];
 
 const findings = [
   {
-    icon: Target, section: "Page-Level Audit", priority: "Immediate priority",
+    icon: Target, section: "Priority Optimisations", priority: "Immediate priority",
     title: "Improve the pages buyers use to evaluate AttributeIQ",
     description: "The homepage, pricing page and key product pages need to make it easier for buyers to understand how AttributeIQ works, which integrations they need and what they can expect from a trial. The audit identifies specific changes to positioning, product evidence and the path to signup.",
     actions: [
@@ -20,7 +20,7 @@ const findings = [
     objective: "Help qualified buyers evaluate the product and choose the appropriate subscription before starting a trial."
   },
   {
-    icon: BarChart3, section: "Commercial Content", priority: "High priority",
+    icon: BarChart3, section: "Priority Optimisations", priority: "High priority",
     title: "Improve existing software comparisons and alternatives articles",
     description: "The existing inventory contains articles for buyers comparing attribution software, including Cometly and Ruler Analytics alternatives, pipeline attribution software and content marketing ROI tools. These are opportunities to improve the information buyers need before choosing a platform, without commissioning another article on the same subject.",
     actions: [
@@ -31,7 +31,7 @@ const findings = [
     objective: "Convert more of the existing visibility for commercial software searches into relevant website visits and product evaluations."
   },
   {
-    icon: Layers, section: "Content Clusters & Consolidation", priority: "High priority",
+    icon: Layers, section: "Hub & Spoke", priority: "High priority",
     title: "Build a more useful multi-touch attribution buying guide",
     description: "The content audit groups nine supporting articles around the existing multi-touch attribution software buying guide. Some address distinct questions, such as vendor evaluation and data requirements; others cover similar pricing, business case or procurement topics that warrant closer review.",
     actions: [
