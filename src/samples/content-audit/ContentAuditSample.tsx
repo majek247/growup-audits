@@ -1,11 +1,24 @@
 import AuditLayout from "../../components/audit/AuditLayout";
 import { Seo } from "../../components/Seo";
 import ContentAudit from "../seo-audit/ContentAudit";
+import ContentExecutiveSummary from "./ContentExecutiveSummary";
+import ContentRoadmap from "./ContentRoadmap";
 
 const sections = [
   {
+    id: "executive-summary",
+    label: "Executive Summary",
+    description: "Key findings and recommendations for improving AttributeIQ's existing content.",
+  },
+  {
     id: "content-audit",
     label: "Content Audit",
+    description: "Page-level assessments, content consolidation opportunities and commercial search performance.",
+  },
+  {
+    id: "roadmap",
+    label: "90-Day Roadmap",
+    description: "What to prioritise over the next 90 days and how to measure progress.",
   },
 ];
 
@@ -22,11 +35,15 @@ export default function ContentAuditSample() {
       <AuditLayout
         auditKind="content"
         company="AttributeIQ"
-        title="Content Audit"
-        description="An assessment of AttributeIQ’s existing content, where it falls short and what to improve to attract more qualified visitors and signups."
+        title="Executive Summary"
+        description="An assessment of AttributeIQ’s existing content, how well it serves potential buyers and where to focus over the next 90 days."
         sections={sections}
       >
-        {() => <ContentAudit />}
+        {(activeSection, navigateToSection) => {
+          if (activeSection === "content-audit") return <ContentAudit />;
+          if (activeSection === "roadmap") return <ContentRoadmap onNavigate={navigateToSection} />;
+          return <ContentExecutiveSummary onNavigate={navigateToSection} />;
+        }}
       </AuditLayout>
     </>
   );

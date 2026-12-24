@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type ReactNode } from "react";
 import { BASE, CAPTURE_DATE, pages, type Finding } from "./ConversionAuditData";
 import "./ConversionAudit.css";
 
@@ -31,7 +31,7 @@ function Evidence({ finding }: { finding: Finding }) {
   );
 }
 
-export default function ConversionAudit() {
+export default function ConversionAudit({ renderPageMetrics }: { renderPageMetrics?: (path: string) => ReactNode } = {}) {
   const [pageIndex, setPageIndex] = useState(0);
   const [findingIndex, setFindingIndex] = useState(0);
 
@@ -42,24 +42,7 @@ export default function ConversionAudit() {
     setPageIndex(p); setFindingIndex(f); 
     if (scroll) requestAnimationFrame(() => detail.current?.scrollIntoView({ block: "start", behavior: "smooth" }));
   };
-  return (
-    <section id="competition" className="tb-page-section gca-audit">
-      <div className="tb-container gca-container">
-       
-   <div className="gca-summary">
-  <p>
-    As we work towards bringing more potential customers to AttributeIQ’s
-    website, we also need to consider what happens once they arrive.
-    We’ve reviewed the <strong>homepage, four core product pages and pricing page</strong> to
-    see how well they explain the product, demonstrate its value and
-    address the questions buyers are likely to have before deciding
-    whether to start a free trial.
-  </p>
-</div>
-
-        
-
-        
+  const workspace = (
           <div className="gca-workspace">
             <aside className="gca-sidebar">
               <div className="gca-sidebar-title"><h3>Pages Reviewed</h3><span>{pages.length} pages</span></div>
@@ -79,6 +62,7 @@ export default function ConversionAudit() {
                 <div><h3>{page.name}</h3><a href={BASE + page.path} target="_blank" rel="noreferrer">{page.path} ↗</a></div>
                 <span>{pageIndex+1} / {pages.length}</span>
               </header>
+              {renderPageMetrics?.(page.path)}
               <div className="gca-intent">
                 <div><span>Buyer intent</span><p>{page.intent}</p></div>
                 
@@ -256,9 +240,31 @@ export default function ConversionAudit() {
               </article>
             </div>
           </div>
+  );
+
+  if (renderPageMetrics) {
+    return <div className="gca-audit gca-embedded">{workspace}</div>;
+  }
+
+  return (
+    <section id="competition" className="tb-page-section gca-audit">
+      <div className="tb-container gca-container">
+       
+   <div className="gca-summary">
+  <p>
+    As we work towards bringing more potential customers to AttributeIQ’s
+    website, we also need to consider what happens once they arrive.
+    We’ve reviewed the <strong>homepage, four core product pages and pricing page</strong> to
+    see how well they explain the product, demonstrate its value and
+    address the questions buyers are likely to have before deciding
+    whether to start a free trial.
+  </p>
+</div>
+
         
-  
- 
+
+        
+        {workspace}
       </div>
     </section>
   );

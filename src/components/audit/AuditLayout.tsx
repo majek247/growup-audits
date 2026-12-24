@@ -202,6 +202,12 @@ onClick={() => {
     return;
   }
 
+  if (auditKind === "content" && active === "executive-summary" &&
+      sections.some(section => section.id === "content-audit")) {
+    go("content-audit");
+    return;
+  }
+
   document
     .getElementById(sections[0]?.id ?? "overview")
     ?.scrollIntoView({

@@ -155,27 +155,27 @@
 .gca-experiment small { display:block; font-size:11px; color:var(--gca-muted); line-height:1.6; }
 
 /* Spacing between CRO summary and navigation */
-#competition .gca-summary {
+:is(#competition, .gca-embedded) .gca-summary {
   margin-bottom: 28px;
 }
 
-#competition .gca-tabs {
+:is(#competition, .gca-embedded) .gca-tabs {
   margin-top: 0;
 }
 
 
 
 /* Single-column editorial CRO assessment */
-#competition .gca-assessment-wide {
+:is(#competition, .gca-embedded) .gca-assessment-wide {
   display: block;
   width: 100%;
   margin: 0 0 24px;
 }
-#competition .gca-assessment-wide h5 {
+:is(#competition, .gca-embedded) .gca-assessment-wide h5 {
   color: var(--gca-ink);
   margin: 0 0 10px;
 }
-#competition .gca-assessment-wide p {
+:is(#competition, .gca-embedded) .gca-assessment-wide p {
   margin: 0;
   line-height: 1.8;
 }
@@ -185,18 +185,18 @@
 }
 
 /* Suggested copy — refined typography and spacing */
-#competition .gca-example {
+:is(#competition, .gca-embedded) .gca-example {
   padding: 16px 18px;
   margin-top: 16px;
 }
 
-#competition .gca-example > span {
+:is(#competition, .gca-embedded) .gca-example > span {
   font-size: 11px;
   font-weight: 600;
   margin-bottom: 10px;
 }
 
-#competition .gca-example p {
+:is(#competition, .gca-embedded) .gca-example p {
   font-size: 13px;
   font-weight: 400;
   line-height: 1.7;
@@ -204,36 +204,36 @@
   margin: 0 0 7px;
 }
 
-#competition .gca-example .gca-copy-headline {
+:is(#competition, .gca-embedded) .gca-example .gca-copy-headline {
   font-size: 16px;
   font-weight: 700;
   color: #011522;
   line-height: 1.5;
 }
 
-#competition .gca-example .gca-copy-cta {
+:is(#competition, .gca-embedded) .gca-example .gca-copy-cta {
   font-weight: 600;
   color: #146e72;
   margin-top: 10px;
   margin-bottom: 3px;
 }
 
-#competition .gca-example .gca-copy-reassurance {
+:is(#competition, .gca-embedded) .gca-example .gca-copy-reassurance {
   font-size: 11px;
   font-weight: 400;
   color: #667976;
 }
 
-#competition .gca-example p:last-child {
+:is(#competition, .gca-embedded) .gca-example p:last-child {
   margin-bottom: 0;
 }
 /* Simplified CRO review navigation */
-#competition .gca-bottom {
+:is(#competition, .gca-embedded) .gca-bottom {
   justify-content: flex-end;
   margin-top: 24px;
 }
 
-#competition .gca-footnote {
+:is(#competition, .gca-embedded) .gca-footnote {
   margin-top: 28px;
   padding-top: 14px;
   font-size: 11px;
@@ -241,19 +241,19 @@
 }
 
 /* Collapsible implementation details */
-#competition .gca-task-details {
+:is(#competition, .gca-embedded) .gca-task-details {
   padding: 0 18px 12px;
   background: #fff;
 }
 
-#competition .gca-task-details summary {
+:is(#competition, .gca-embedded) .gca-task-details summary {
   cursor: pointer;
   font-size: 11px;
   font-weight: 500;
   color: #146e72;
 }
 
-#competition .gca-task-details p {
+:is(#competition, .gca-embedded) .gca-task-details p {
   font-size: 13px;
   line-height: 1.7;
   margin: 8px 0 0;
@@ -261,13 +261,13 @@
 
 
 /* Suggested FAQ questions */
-#competition .gca-suggested-questions {
+:is(#competition, .gca-embedded) .gca-suggested-questions {
   margin: 6px 0 0;
   padding-left: 18px;
   list-style: disc outside;
 }
 
-#competition .gca-suggested-questions li {
+:is(#competition, .gca-embedded) .gca-suggested-questions li {
   display: list-item;
   font-size: 13px;
   font-weight: 400;
@@ -276,7 +276,7 @@
   color: #011522;
 }
 
-#competition .gca-suggested-questions li:last-child {
+:is(#competition, .gca-embedded) .gca-suggested-questions li:last-child {
   margin-bottom: 0;
 }
 
@@ -284,11 +284,11 @@
 
 /* Homepage overall CRO recommendations */
 
-#competition .gca-overall-review {
+:is(#competition, .gca-embedded) .gca-overall-review {
   margin: 0 0 24px;
 }
 
-#competition .gca-overall-intro {
+:is(#competition, .gca-embedded) .gca-overall-intro {
   font-size: 14px;
   line-height: 1.85;
   margin: 0 0 24px;
@@ -297,14 +297,14 @@
 
 /* Five-stage conversion journey */
 
-#competition .gca-journey-grid {
+:is(#competition, .gca-embedded) .gca-journey-grid {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 10px;
   margin-bottom: 30px;
 }
 
-#competition .gca-journey-stage {
+:is(#competition, .gca-embedded) .gca-journey-stage {
   background: #f0f6f4;
   border-top: 2px solid #146e72;
   border-radius: 4px;
@@ -312,7 +312,7 @@
   min-width: 0;
 }
 
-#competition .gca-journey-number {
+:is(#competition, .gca-embedded) .gca-journey-number {
   display: block;
   font-size: 13px;
   font-weight: 700;
@@ -320,7 +320,7 @@
   margin-bottom: 12px;
 }
 
-#competition .gca-journey-stage h5 {
+:is(#competition, .gca-embedded) .gca-journey-stage h5 {
   font-size: 13px;
   line-height: 1.5;
   font-weight: 700;
@@ -328,7 +328,7 @@
   color: #011522;
 }
 
-#competition .gca-journey-stage p {
+:is(#competition, .gca-embedded) .gca-journey-stage p {
   font-size: 12px;
   font-weight: 400;
   line-height: 1.65;
@@ -338,7 +338,7 @@
 
 /* CRO experiments table */
 
-#competition .gca-experiment-table-wrap {
+:is(#competition, .gca-embedded) .gca-experiment-table-wrap {
   overflow-x: auto;
   border: 1px solid #e2e9e6;
   border-radius: 5px;
@@ -346,14 +346,14 @@
   margin-bottom: 24px;
 }
 
-#competition .gca-experiment-table {
+:is(#competition, .gca-embedded) .gca-experiment-table {
   width: 100%;
   min-width: 600px;
   border-collapse: collapse;
   table-layout: fixed;
 }
 
-#competition .gca-experiment-table th {
+:is(#competition, .gca-embedded) .gca-experiment-table th {
   background: #edf3f1;
   padding: 14px 13px;
   font-size: 11px;
@@ -363,19 +363,19 @@
   color: #011522;
 }
 
-#competition .gca-experiment-table th:nth-child(1) {
+:is(#competition, .gca-embedded) .gca-experiment-table th:nth-child(1) {
   width: 24%;
 }
 
-#competition .gca-experiment-table th:nth-child(2) {
+:is(#competition, .gca-embedded) .gca-experiment-table th:nth-child(2) {
   width: 48%;
 }
 
-#competition .gca-experiment-table th:nth-child(3) {
+:is(#competition, .gca-embedded) .gca-experiment-table th:nth-child(3) {
   width: 28%;
 }
 
-#competition .gca-experiment-table td {
+:is(#competition, .gca-embedded) .gca-experiment-table td {
   padding: 16px 13px;
   border-bottom: 1px solid #edf1ef;
   font-size: 12px;
@@ -385,36 +385,36 @@
   overflow-wrap: break-word;
 }
 
-#competition .gca-experiment-table td:first-child {
+:is(#competition, .gca-embedded) .gca-experiment-table td:first-child {
   font-weight: 650;
 }
 
-#competition .gca-experiment-table td:last-child {
+:is(#competition, .gca-embedded) .gca-experiment-table td:last-child {
   color: #146e72;
   font-weight: 500;
 }
 
-#competition .gca-experiment-table tr:last-child td {
+:is(#competition, .gca-embedded) .gca-experiment-table tr:last-child td {
   border-bottom: 0;
 }
 
 /* Additional recommendation */
 
-#competition .gca-additional-recommendation {
+:is(#competition, .gca-embedded) .gca-additional-recommendation {
   background: #e5f0ed;
   border-left: 3px solid #146e72;
   padding: 20px;
   border-radius: 4px;
 }
 
-#competition .gca-additional-recommendation h5 {
+:is(#competition, .gca-embedded) .gca-additional-recommendation h5 {
   font-size: 15px;
   font-weight: 700;
   color: #146e72;
   margin: 0 0 9px;
 }
 
-#competition .gca-additional-recommendation p {
+:is(#competition, .gca-embedded) .gca-additional-recommendation p {
   font-size: 13px;
   line-height: 1.8;
   margin: 0;
@@ -424,17 +424,17 @@
 /* Responsive layout */
 
 @media (max-width: 1350px) {
-  #competition .gca-journey-grid {
+  :is(#competition, .gca-embedded) .gca-journey-grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (max-width: 700px) {
-  #competition .gca-journey-grid {
+  :is(#competition, .gca-embedded) .gca-journey-grid {
     grid-template-columns: 1fr;
   }
 
-  #competition .gca-journey-stage {
+  :is(#competition, .gca-embedded) .gca-journey-stage {
     padding: 15px 18px;
   }
 }
@@ -442,7 +442,7 @@
 
 /* CRO conversion journey — vertical flow */
 
-#competition .gca-journey-grid {
+:is(#competition, .gca-embedded) .gca-journey-grid {
   display: flex;
   flex-direction: column;
   gap: 26px;
@@ -450,7 +450,7 @@
   padding: 6px 0;
 }
 
-#competition .gca-journey-stage {
+:is(#competition, .gca-embedded) .gca-journey-stage {
   position: relative;
   display: grid;
   grid-template-columns: 38px minmax(0, 1fr);
@@ -462,7 +462,7 @@
   padding: 0;
 }
 
-#competition .gca-journey-number {
+:is(#competition, .gca-embedded) .gca-journey-number {
   grid-column: 1;
   grid-row: 1 / 3;
   display: flex;
@@ -478,7 +478,7 @@
   margin: 0;
 }
 
-#competition .gca-journey-stage h5 {
+:is(#competition, .gca-embedded) .gca-journey-stage h5 {
   grid-column: 2;
   font-size: 14px;
   font-weight: 700;
@@ -487,7 +487,7 @@
   margin: 0;
 }
 
-#competition .gca-journey-stage p {
+:is(#competition, .gca-embedded) .gca-journey-stage p {
   grid-column: 2;
   font-size: 13px;
   font-weight: 400;
@@ -496,7 +496,7 @@
   margin: 0;
 }
 
-#competition .gca-journey-stage:not(:last-child)::after {
+:is(#competition, .gca-embedded) .gca-journey-stage:not(:last-child)::after {
   content: "↓";
   position: absolute;
   bottom: -24px;
@@ -511,17 +511,17 @@
 
 
 /* Full-width buyer intent */
-#competition .gca-intent {
+:is(#competition, .gca-embedded) .gca-intent {
   grid-template-columns: minmax(0, 1fr);
 }
 
 
 /* Direct CRO page review layout */
-#competition .gca-summary {
+:is(#competition, .gca-embedded) .gca-summary {
   margin-bottom: 28px;
 }
 
-#competition .gca-workspace {
+:is(#competition, .gca-embedded) .gca-workspace {
   margin-top: 0;
 }
 
@@ -642,3 +642,13 @@
   }
 }
 
+
+/* Embedded content audit: reuse the original CRO review without its outer hero or container. */
+.ga-audit .gca-audit.gca-embedded { padding: 0 !important; }
+.gca-embedded .ca-v3-metrics { margin: 16px 0 0; padding: 20px 0; border-bottom: 0; }
+.gca-embedded .gca-intent { margin-top: 0; }
+.gca-embedded .gca-metrics-note { font-size: 12px; color: #011522; line-height: 1.65; margin: 0 0 12px; }
+@media (max-width: 760px) {
+  .gca-embedded .ca-v3-metric { padding: 0 10px; }
+  .gca-embedded .ca-v3-metric:nth-child(odd) { padding-left: 0; border-left: 0; }
+}
