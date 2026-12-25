@@ -26,7 +26,7 @@ const articleTotals = PERFORMANCE_PAGES.filter(p => articleUrls.has(p.url)).redu
 );
 const views = [
   { id: "all", name: "All Pages", count: PERFORMANCE_PAGES.length, unit: "URL records", tooltip: "A review of 56 URL records using Google Search Console data from the last six months compared with the previous six months, providing a clearer picture of how the website's content is performing in organic search." },
-  { id: "priority", name: "Priority Optimisations", count: priorities.length, unit: "pages reviewed", tooltip: "We've prioritised six core website pages and nine commercial articles. The articles had the highest impressions in the supplied commercial content shortlist, with very few clicks. Review the core pages for product messaging and conversion, and the articles for search intent, comparison quality and product relevance." },
+  { id: "priority", name: "Priority Optimisations", count: priorities.length, unit: "pages reviewed", tooltip: "We've prioritised six core website pages and nine commercial articles. The nine articles received at least 1,000 impressions each, with a CTR of 0.10% or below. We prioritised positions 1–10 before extending the shortlist to position 15. The core pages have screenshot-based reviews; each article has six thematic findings covering buyer fit, messaging, search, conversion and linking." },
   { id: "hub-spoke", name: "Hub & Spoke", count: CONTENT_HUBS.length, unit: "content hubs", tooltip: "Alongside individual page optimisations, we've identified opportunities to improve how existing articles work together. For example, Dreamdata's pricing, alternatives and competitor comparison articles could be connected through a central buying guide rather than being optimised in isolation." }
 ] as const;
 const actions = ["Optimise", "Link to hub", "Review redirect"];
@@ -82,7 +82,7 @@ export default function ContentPerformance({ renderPriorityReviews }: { renderPr
       <section className="cp-priority-summary" aria-label="Priority optimisation summary">
         
         <p>We’ve reviewed the homepage, four product pages and pricing page section by section, looking at how clearly AttributeIQ explains its product, demonstrates its capabilities and helps prospective customers decide whether to start a free trial.</p>
-        <p>The nine priority commercial articles generated <strong>{fmt(articleTotals.impressions)} search impressions but only {fmt(articleTotals.clicks)} clicks</strong> over the last six months. The recommendations focus on matching buyer search intent, improving software comparisons and giving readers clearer reasons to evaluate AttributeIQ.</p>
+        <p>Selected from pages with average positions between 1 and 15, the nine priority commercial articles generated <strong>{fmt(articleTotals.impressions)} search impressions but only {fmt(articleTotals.clicks)} clicks</strong> over the last six months. Each article is reviewed across six areas, from buyer fit and messaging to conversion elements, internal linking and source credibility.</p>
       </section>
       <div className="cp-priority-filter-row">
         <span className="cp-priority-filter-label" id="cp-priority-filter-label">Filter by page type</span>

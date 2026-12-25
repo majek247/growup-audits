@@ -2,6 +2,7 @@ import { Fragment, useRef, useState, type ReactNode } from "react";
 import { BASE, CAPTURE_DATE, pages as defaultPages, type Finding } from "./ConversionAuditData";
 import type { PriorityReviewPage } from "./PriorityReviewData";
 import "./ConversionAudit.css";
+import CommercialArticleAudit from "./CommercialArticleAudit";
 
 const ASSETS = import.meta.env.BASE_URL + "images/attributeiq-cro/";
 
@@ -56,7 +57,7 @@ export default function ConversionAudit({ renderPageMetrics, reviewPages, pageGr
                   )}
                   <button type="button" aria-pressed={i === pageIndex} onClick={() => choose(i, 0, window.matchMedia("(max-width: 900px)").matches)}>
                     <span className="gca-page-number">{String(i+1).padStart(2,"0")}</span>
-                    <span><strong>{item.name}</strong><small>{item.findings.length} review items</small></span>
+                    <span><strong>{item.name}</strong><small>{item.findings.length} {item.path.startsWith("/blog/") && reviewPages ? "review themes" : "review items"}</small></span>
                     <span className="gca-chevron" aria-hidden="true">›</span>
                   </button>
                   </Fragment>
@@ -74,6 +75,13 @@ export default function ConversionAudit({ renderPageMetrics, reviewPages, pageGr
                 <div><span>Buyer intent</span><p>{page.intent}</p></div>
                 
               </div>
+              {reviewPages && page.path.startsWith("/blog/") ? (
+                <CommercialArticleAudit key={page.path} page={page}
+                  canPrevious={pageIndex > 0} canNext={pageIndex < pages.length - 1}
+                  previous={() => choose(pageIndex - 1, 0, true)}
+                  next={() => choose(pageIndex + 1, 0, true)} />
+              ) : (
+                <>
               <div className="gca-finding-nav" role="group" aria-label="Select a page section">
                 {page.findings.map((item,i) => (
                   <button type="button" key={item.id} aria-pressed={i === findingIndex} onClick={() => setFindingIndex(i)}>
@@ -251,6 +259,8 @@ export default function ConversionAudit({ renderPageMetrics, reviewPages, pageGr
                   </div>
                 </div>
               </article>
+                </>
+              )}
             </div>
           </div>
   );

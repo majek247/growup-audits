@@ -1,3 +1,4 @@
+import ContextQA from "./clients/contextqa/ContextQA";
 
 import { useEffect } from "react";
 import { Routes, Route, useLocation } from "react-router-dom";
@@ -64,6 +65,7 @@ export default function App() {
       {!isWorkspace && pathname !== "/" && <Nav />}
 
       <Routes>
+        <Route path="/clients/contextqa" element={<ContextQA />} />
         {/* EXISTING HOMEPAGE */}
         <Route
           path="/"

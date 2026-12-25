@@ -808,7 +808,7 @@ export default function ContentAudit() {
         ],
         [
           "Priority selection",
-          "15 priority reviews: six core website pages with existing screenshots plus nine articles selected by impressions from the supplied commercial shortlist. Article review evidence is labelled; no article screenshots were supplied. Current and prior metrics are joined by URL."
+          "15 priority reviews: six core website pages with existing screenshots plus nine articles selected by impressions, CTR and average search position. Commercial articles have six thematic findings based on public article text and supplied search data; vendor claims and interactions were not independently verified. Current and prior metrics are joined by URL."
         ],
         [
           "Keyword mapping",
@@ -862,7 +862,7 @@ export default function ContentAudit() {
       performance.getColumn(14).width = 85;
       performance.autoFilter = { from: {row: 1, column: 1}, to: {row: 1, column: 14} };
       method.addRow(["Content performance source", "Two user-supplied six-month comparison exports (56 historical URL records). Methodology comparison classified as educational; tools classified separately."]);
-      method.addRow(["Priority optimisations", "Six core pages plus nine highest-impression articles in the supplied commercial shortlist. The 56-record performance sheet flags the nine articles; the priority sheet includes all 15."]);
+      method.addRow(["Priority optimisations", "Six core pages plus nine commercial articles. Commercial articles with at least 1,000 impressions and CTR of 0.10% or below; positions 1–10 prioritised, extended to 15 where necessary. The 56-record performance sheet flags the nine articles; the priority sheet includes all 15."]);
       method.addRow(["Content recommendations", "Proposed actions based on URL intent and search metrics. Confirm distinct search intent, live status, backlinks and business value before implementation. No-impression periods have blank CTR/position."]);
       const hubSheet = workbook.addWorksheet("Hub and spoke strategy");
       hubSheet.addRow(["Content hub", "Priority", "Proposed hub title", "Hub URL", "Hub status", "Rationale", "Spoke URL", "Spoke search intent", "Spoke content role", "Clicks", "Impressions", "Average position", "Hub outline", "Related pages to cross-link", "Implementation"]);

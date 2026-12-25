@@ -68,7 +68,7 @@ export const PERFORMANCE_PAGES: PerformancePage[] = [
     "action": "Optimise",
     "recommendation": "Rework comparison around marketing-channel coverage, CRM integration and reporting needs; review overlap with the broad B2B comparison.",
     "target": null,
-    "priority": true
+    "priority": false
   },
   {
     "url": "https://attribute-iq.com/blog/top-buyer-intent-tracking-tools",
@@ -148,7 +148,7 @@ export const PERFORMANCE_PAGES: PerformancePage[] = [
     "action": "Optimise",
     "recommendation": "Distinguish multi-channel tracking from general marketing attribution; show supported channels and data requirements.",
     "target": null,
-    "priority": true
+    "priority": false
   },
   {
     "url": "https://attribute-iq.com/blog/best-b2b-marketing-attribution-software",
@@ -180,7 +180,7 @@ export const PERFORMANCE_PAGES: PerformancePage[] = [
     "action": "Optimise",
     "recommendation": "Clarify why buyers switch from Ruler Analytics and compare verified product capabilities, implementation and pricing.",
     "target": null,
-    "priority": false
+    "priority": true
   },
   {
     "url": "https://attribute-iq.com/blog/hockeystack-pricing-breakdown",
@@ -228,7 +228,7 @@ export const PERFORMANCE_PAGES: PerformancePage[] = [
     "action": "Optimise",
     "recommendation": "Clarify how each tool attributes content to pipeline and revenue; connect to the product page with accurate workflows.",
     "target": null,
-    "priority": false
+    "priority": true
   },
   {
     "url": "https://attribute-iq.com/blog/affordable-dreamdata-alternatives",
@@ -276,7 +276,7 @@ export const PERFORMANCE_PAGES: PerformancePage[] = [
     "action": "Optimise",
     "recommendation": "Compare verified costs and enterprise versus smaller-team requirements; link to CaliberMind pricing review.",
     "target": null,
-    "priority": false
+    "priority": true
   },
   {
     "url": "https://attribute-iq.com/blog/hockeystack-cost-value",
@@ -388,7 +388,7 @@ export const PERFORMANCE_PAGES: PerformancePage[] = [
     "action": "Optimise",
     "recommendation": "Rework the comparison around attribution model support, setup and data requirements; investigate the deterioration in average position.",
     "target": null,
-    "priority": true
+    "priority": false
   },
   {
     "url": "https://attribute-iq.com/blog/best-pipeline-attribution-software",
