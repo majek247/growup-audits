@@ -238,13 +238,13 @@ const editorialPlans = [
     ]
   },
   {
-    title: "Building a Unified Test Automation Strategy Across SAP, Salesforce and Workday",
+    title: "How to Build an Enterprise Test Automation Strategy for ERP and CRM Systems",
     description:
-      "An enterprise-focused guide covering cross-application workflows, business process validation, integration dependencies and regression testing following application updates.",
+      "A practical guide for enterprise QA leaders covering how to plan, implement and manage test automation across ERP and CRM systems, including SAP, Salesforce and Workday. The guide would address platform selection, integration testing, business-critical workflows and regression testing following application updates.",
     consolidation:
-      "Review overlapping ERP automation and enterprise application testing articles for consolidation into a central cross-application testing resource. Retain platform-specific guides where they address distinct technical requirements.",
+      "Consolidate overlapping articles on ERP test automation and enterprise application testing into a comprehensive strategic guide. Retain specialist resources where they address platform-specific testing requirements and link them to the central guide.",
     conversion:
-      "Encourage enterprise QA teams to request a demonstration based on their application portfolio and business-critical workflows.",
+      "Encourage enterprise QA leaders to explore how ContextQA can automate testing across their existing ERP and CRM systems.",
     links: [
       {
         label: "Enterprise application testing",
@@ -257,13 +257,13 @@ const editorialPlans = [
     ]
   },
   {
-    title: "How to Reduce Test Automation Maintenance Across Frequent Software Releases",
+    title: "How to Reduce Test Maintenance Without Slowing Down Software Releases",
     description:
-      "A practical resource covering flaky tests, broken selectors, self-healing capabilities, CI/CD integration and the engineering effort required to maintain automated test suites.",
+      "A guide for engineering teams looking to reduce the time spent fixing automated tests, maintain reliable test coverage and avoid testing bottlenecks during software releases.",
     consolidation:
       "Review existing in-sprint automation, continuous testing and self-healing articles for overlapping coverage of test maintenance. Retain distinct technical guides and product documentation.",
     conversion:
-      "Encourage engineering teams to evaluate how ContextQA handles application changes, test failures and ongoing automation maintenance.",
+      "Encourage engineering teams to explore how ContextQA can reduce manual test maintenance and maintain reliable test coverage as applications change.",
     links: [
       {
         label: "AI-based self-healing",
@@ -280,13 +280,13 @@ const editorialPlans = [
     ]
   },
   {
-    title: "Enterprise Test Automation Business Case: Budget Planning and Investment Template",
+    title: "How to Build a Financial Business Case for Enterprise Test Automation",
     description:
-      "A decision-making resource covering existing QA expenditure, implementation costs, total cost of ownership, expected savings and measurable investment criteria.",
+      "A practical guide to calculating current testing costs, forecasting potential savings, estimating payback periods and justifying test automation investment to senior leadership.",
     consolidation:
       "Review existing business case, automation ROI and benefits articles for duplicated financial guidance. Consolidate overlapping editorial material while retaining pricing content as a separate commercial resource.",
     conversion:
-      "Encourage QA leaders to discuss implementation requirements, investment and measurable efficiency targets with ContextQA.",
+      "Encourage QA leaders to explore the potential cost savings and financial return of implementing ContextQA.",
     links: [
       {
         label: "Test automation pricing",
@@ -299,13 +299,13 @@ const editorialPlans = [
     ]
   },
   {
-    title: "How to Establish Production Readiness Criteria for Enterprise AI Agents",
+    title: "How to Build a Testing Strategy for Enterprise AI Agents",
     description:
-      "A practical framework covering agent reliability, failure scenarios, response accuracy, multi-step workflows and measurable deployment approval criteria.",
+      "A guide to establishing reliable testing processes for enterprise AI agents, covering functional accuracy, complex workflows, failure scenarios and ongoing performance monitoring.",
     consolidation:
       "Review general AI agent testing articles for overlapping reliability and testing guidance. Retain WebRTC and voice agent testing resources where they address distinct technical use cases.",
     conversion:
-      "Encourage engineering teams to evaluate ContextQA using representative AI agent workflows and agreed reliability criteria.",
+      "Encourage engineering teams to explore how ContextQA can support their AI agent testing strategy and reliability requirements.",
     links: [
       {
         label: "AI agents testing platform",
@@ -422,38 +422,21 @@ export default function QualifiedDiscovery({
         <small className="cma-eyebrow">Key finding</small>
 
         <p>
-          ContextQA already has search visibility across a broad
-          range of informational topics, from general software
-          development concepts to more commercially relevant
-          areas such as enterprise application testing,
-          regression automation and AI-powered testing.
+          ContextQA already ranks for a wide range of informational searches, but <strong>not all of these topics are equally relevant to the QA and engineering teams it wants to attract.</strong>
         </p>
 
         <p>
-          We would look to <strong>organise existing informational
-          content around the operational challenges, technical
-          requirements and business objectives of prospective
-          customers</strong>, rather than treating each keyword
-          or article as an isolated opportunity.
+          We see an opportunity to build on existing visibility around regression testing, enterprise application testing, automation costs and AI agent testing by <strong>developing more comprehensive resources that address the challenges prospective customers face.</strong>
         </p>
 
         <p>
-          This would help inform which content to consolidate,
-          reposition or develop further, with a greater emphasis
-          on attracting qualified QA and engineering buyers.
+          This would involve <strong>consolidating overlapping articles, strengthening relevant existing content and identifying new topics</strong> with a clearer connection to ContextQA's offering.
         </p>
       </div>
 
       <div className="cqd-section">
 
-        <small className="cma-eyebrow">
-          Content restructuring opportunities
-        </small>
-
-        <p className="cqd-section-intro">
-          Existing search visibility grouped by buyer need,
-          with proposed editorial and commercial actions.
-        </p>
+        
 
         <div className="cqd-accordion">
 

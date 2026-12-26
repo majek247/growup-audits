@@ -1233,3 +1233,82 @@
         min-width: 420px;
     }
 }
+
+
+/* BUYER EVALUATION LEGEND REFINEMENT */
+
+.cma-map-legend {
+    margin-top: 20px !important;
+    padding-top: 0 !important;
+    margin-bottom: 12px !important;
+    font-size: 12px !important;
+    font-weight: 500;
+    gap: 20px;
+}
+
+.cma-map-legend span,
+.cma-map-legend label {
+    font-size: 12px !important;
+    font-weight: 500;
+}
+
+
+/* BUYER EVALUATION COMPACT SPACING */
+
+.cma-map-legend {
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+    margin-bottom: 12px !important;
+}
+
+div:has(> p > a[href*="best-test-automation-tools-2026"]) {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+p:has(> a[href*="best-test-automation-tools-2026"]) {
+    margin-bottom: 0 !important;
+}
+
+div:has(> .cma-map-legend) {
+    margin-top: 16px !important;
+    padding-top: 0 !important;
+}
+
+
+/* MINI AUDIT SUBHEADING COLOUR */
+
+.cma-workspace h2,
+.cma-workspace h3,
+.cma-workspace h4,
+.cma-workspace h5,
+.cma-workspace h6 {
+    color: #011522;
+}
+
+
+/* OPPORTUNITY 03 COMPACT CONTENT LAYOUT */
+
+.cma-opportunity-three {
+    gap: 0 !important;
+    row-gap: 0 !important;
+}
+
+.cma-opportunity-three .cqd-finding {
+    margin-bottom: 0 !important;
+    padding-bottom: 0 !important;
+}
+
+.cma-opportunity-three .cqd-finding p:last-child {
+    margin-bottom: 0 !important;
+}
+
+.cma-opportunity-three .cqd-finding strong {
+    color: #011522;
+    font-weight: 700;
+}
+
+.cma-opportunity-three .cqd-finding + .cqd-section {
+    margin-top: 24px !important;
+    padding-top: 0 !important;
+}

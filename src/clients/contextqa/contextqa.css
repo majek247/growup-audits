@@ -846,3 +846,52 @@
         max-height: 180px;
     }
 }
+
+
+/* CONTEXTQA SIDEBAR LOGO REFINEMENT */
+
+.cq-root .cq-sidebar > a:first-child {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    align-self: flex-start;
+    width: fit-content;
+    padding: 0;
+    margin: 4px 0 40px 10px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+.cq-root .cq-sidebar .cq-logo {
+    display: block;
+    width: 146px;
+    height: auto;
+    max-width: 100%;
+    object-fit: contain;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+    background: transparent;
+    transform: none;
+}
+
+.cq-root .cq-sidebar > a:first-child:focus:not(:focus-visible) {
+    outline: none;
+}
+
+.cq-root .cq-sidebar > a:first-child:focus-visible {
+    outline: 2px solid #79bdb3;
+    outline-offset: 6px;
+}
+
+@media (max-width: 760px) {
+    .cq-root .cq-sidebar > a:first-child {
+        margin: 0 0 20px;
+    }
+
+    .cq-root .cq-sidebar .cq-logo {
+        width: 125px;
+    }
+}

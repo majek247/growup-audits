@@ -21,7 +21,7 @@ const sourceSets = [
 const evaluationPaths = [
   {
     question: "How is ContextQA different from other tools?",
-    description: "The article introduces CodiTOS, agentic AI, self-healing and automated failure analysis. Help buyers explore these capabilities in more detail.",
+    description: "The article highlights several of ContextQA's distinguishing features, but we'd like to see more evidence of how these translate into advantages over competing platforms.",
     category: "Differentiation",
     assets: [
       { label: "Platform overview", href: "/platform/" },
@@ -31,17 +31,17 @@ const evaluationPaths = [
   },
   {
     question: "Can it automate the types of tests we run?",
-    description: "The article outlines coverage across web, mobile, API and enterprise applications. Connect readers to the solutions relevant to their application portfolio.",
+    description: "ContextQA already does a good job of linking readers to its individual testing solutions. We'd look at whether those pages provide enough technical detail and practical examples to support buyer evaluation.",
     category: "Capabilities",
     assets: [
       { label: "Web automation", href: "/solutions/web-automation/" },
       { label: "Mobile automation", href: "/solutions/mobile-automation/" },
-      { label: "API and enterprise testing documentation", href: "https://learning.contextqa.com/" }
+      { label: "API automation", href: "https://contextqa.com/solutions/api-testing/" }
     ]
   },
   {
     question: "How does the product actually work?",
-    description: "Move beyond written feature descriptions by showing how tests are generated, executed, maintained and reviewed in practice.",
+    description: "While the article describes several individual capabilities, we'd also give readers the opportunity to explore the platform as a whole and understand how it fits into their existing testing workflows.",
     category: "Product workflow",
     assets: [
       { label: "Product walkthrough", href: "/platform/at-a-glance/" },
@@ -51,7 +51,7 @@ const evaluationPaths = [
   },
   {
     question: "Will it work with our existing technology stack?",
-    description: "The article references more than 50 integrations, including Jenkins, GitHub Actions and Azure DevOps. Help buyers assess compatibility with their own workflows.",
+    description: "The article already links to the integrations directory. We'd review this page to see whether it provides enough technical detail to help buyers assess compatibility with their existing stack.",
     category: "Integrations",
     assets: [
       { label: "Integrations directory", href: "/integrations/" },
@@ -60,7 +60,7 @@ const evaluationPaths = [
   },
   {
     question: "Has it worked for engineering teams like ours?",
-    description: "The article references IBM and customer-reported outcomes. Give buyers access to the underlying evidence and demonstrate results in comparable testing environments.",
+    description: "ContextQA already backs up some of its claims with customer-reported results. We'd like to see more detail around how those results were achieved and the types of teams achieving them.",
     category: "Customer evidence",
     assets: [
       { label: "IBM partnership", href: "/blog/contextqa-ibm-partnership-watsonx-ai/" },
@@ -71,7 +71,7 @@ const evaluationPaths = [
   },
   {
     question: "What would implementation involve?",
-    description: "The article introduces a 12-week pilot. Buyers also need to understand migration, onboarding, internal resource requirements and how success will be measured.",
+    description: "The article does well to direct buyers to the pilot programme, but the page itself could be more detailed. We'd like to see an interactive roadmap showing what happens at each stage, what's required from the customer's team and how success is measured.",
     category: "Implementation",
     assets: [
       { label: "Migration guidance", href: "/migrate/" },
@@ -82,7 +82,7 @@ const evaluationPaths = [
   },
   {
     question: "Does it meet our enterprise security requirements?",
-    description: "The article references SOC 2 Type II, ISO 27001, SSO, role-based access and audit trails. Support these claims with information suitable for enterprise procurement.",
+    description: "The article highlights relevant security certifications and enterprise controls, but doesn't link to supporting evidence. We'd give buyers a dedicated resource where they can explore ContextQA's security and compliance credentials in more detail.",
     category: "Enterprise readiness",
     assets: [
       { label: "Platform documentation", href: "https://learning.contextqa.com/" },
@@ -92,7 +92,7 @@ const evaluationPaths = [
   },
   {
     question: "Does it make commercial sense?",
-    description: "The article discusses custom pricing and total cost of ownership. Help buyers assess the investment against engineering time, test maintenance and existing software costs.",
+    description: "The article mentions custom pricing but gives buyers little indication of what determines the cost of using ContextQA. We'd provide more detail on pricing factors and potential savings across software licences, engineering time and test maintenance.",
     category: "Commercial fit",
     assets: [
       { label: "Test automation pricing and TCO", href: "/blog/test-automation-pricing/" },
@@ -118,12 +118,12 @@ const auditOpportunities = [
   },
   {
     "number": "02",
-    "title": "Create Clear Paths from Content to Product Evaluation",
+    "title": "Strengthen Internal Linking Around Buyer Evaluation",
     "description": ""
   },
   {
     "number": "03",
-    "title": "Align Informational Content with Qualified Discovery",
+    "title": "Attract More Qualified Buyers Through Informational Content",
     "description": ""
   }
 ];
@@ -138,26 +138,20 @@ export default function MiniAudit() {
     
     <div className="cq-intro">
       <p>
-        We've reviewed <strong>53 commercial ranking records,
-        214 organic landing pages and 281 informational ranking records</strong>
-        {" "}to understand where ContextQA already has search visibility
-        and which existing content could better support product evaluation.
+        As part of our initial research, we looked at ContextQA’s
+        existing rankings, landing pages and content to understand
+        where we could make meaningful progress without necessarily
+        increasing content production.
       </p>
 
       <p>
-        Our recommendations focus on <strong>three commercial opportunities:</strong>
-        {" "}improving existing content, connecting discovery with product evaluation,
-        and aligning informational content with qualified buyer discovery.
+        We've outlined <strong>three opportunities that we believe
+        are worth exploring</strong>, alongside practical examples
+        of how we would approach each one.
       </p>
     </div>
 
-<div className="cma-kpis">
-        {[{n:quick.length, label:"Commercial ranking records"},{n:pages.length,label:"Organic landing pages"},{n:info.length,label:"Informational ranking records"}].map(({n,label})=><div key={label}><strong>{n}</strong><span>{label}</span></div>)}
-      </div>
-    
-
-    
-    <div className="cma-workspace" id="contextqa-opportunities">
+<div className="cma-workspace" id="contextqa-opportunities">
 
       <aside className="cma-opportunity-nav">
 
@@ -227,16 +221,19 @@ export default function MiniAudit() {
         {activeOpportunity === 0 && (
           <article className="cma-panel cma-opportunity-one">
 <div className="cma-finding"><small className="cma-eyebrow">Key finding</small>
-        <p>As part of our initial research, we reviewed <strong>53 commercial keyword rankings between positions 4 and 20</strong> to understand where ContextQA could make progress without necessarily creating more content.</p>
-
-        <p style={{marginTop: "16px"}}>Several existing comparison articles stood out. Taking the QA Wolf alternatives article as an example, we'd like to see <strong>more of the product in action, practical testing scenarios and tangible evidence</strong> of what ContextQA could deliver for a prospective customer's QA team.</p>
+        <p>
+  We started by looking at <strong>commercial keywords where ContextQA already ranks between positions 4 and 20</strong>, as these give us a useful starting point for making progress with existing content.
+</p>
+<p style={{ marginTop: "16px" }}>
+  Among the pages we reviewed, we found that several comparison articles, the QA Wolf alternatives piece among them, rely heavily on text and generic stock imagery. We'd like to see <strong>more of the product in action, practical testing scenarios and stronger evidence of why buyers evaluating alternatives should consider ContextQA.</strong>
+</p>
       </div>
       <div className="cma-examples"><small className="cma-eyebrow">Examples</small>
         <Example name="QA Wolf alternatives" position={6} href={qaWolf}/>
         <Example name="SauceLabs alternative" position={14} href={sauce}/>
       </div>
       <div className="cma-recommendation"><small className="cma-eyebrow">Recommendation</small>
-        <ul>{["Break up text-heavy sections with actual product screenshots and demonstrations.","Support comparisons with verified data around cost, testing efficiency and implementation.","Give readers relevant opportunities to explore the product without waiting until the end of the article."].map(t=><li key={t}><span className="cma-check"><Check size={15} strokeWidth={2.7}/></span><span>{t}</span></li>)}</ul>
+        <ul>{["Replace generic stock imagery with relevant product screenshots and demonstrations.","Show how ContextQA handles common testing scenarios through practical examples.","Support comparisons with verified data around cost, testing efficiency and implementation.","Address common buyer concerns around switching platforms, onboarding and integration.","Give readers relevant opportunities to explore the product throughout the article."].map(t=><li key={t}><span className="cma-check"><Check size={15} strokeWidth={2.7}/></span><span>{t}</span></li>)}</ul>
       </div>
           </article>
         )}
@@ -251,33 +248,11 @@ export default function MiniAudit() {
       <small>KEY FINDING</small>
 
       <p>
-        ContextQA already addresses many of the questions
-        enterprise buyers are likely to ask when evaluating
-        test automation platforms.
-        <strong> Much of the supporting content also exists
-        across its website.</strong>
-      </p>
-
-      <p>
-        The opportunity is to connect discovery articles to
-        relevant product information and customer evidence,
-        while strengthening the areas where buyers need
-        more detail before requesting a demo.
-      </p>
-
-      <p>
-        Using the{" "}
-        <a
-          href="https://contextqa.com/blog/best-test-automation-tools-2026/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          <strong>Best Test Automation Tools</strong>
-        </a>
-        {" "}article as an example, the mapping below
-        identifies the questions buyers may want to explore
-        and the content that could support their evaluation.
-      </p>
+  Alongside improving existing content, we'd look at how relevant articles can make better use of the product information and supporting resources that already exist across ContextQA's website.
+</p>
+<p style={{ marginTop: "16px", fontSize: "inherit", lineHeight: "inherit" }}>
+  Using the <a href="https://contextqa.com/blog/best-test-automation-tools-2026/" target="_blank" rel="noopener noreferrer">Best Test Automation Tools</a> article as an example, the mapping below highlights <strong>where internal linking could better support buyer evaluation and where additional content may be needed.</strong>
+</p>
 
     </div>
 
@@ -386,7 +361,7 @@ export default function MiniAudit() {
         <div>
           <small>CONVERSION DESTINATION</small>
 
-          <h3>Book an enterprise demo</h3>
+          <h3 style={{ color: "#ffffff" }}>Book an enterprise demo</h3>
 
           <p>
             Provide a clear route to a tailored product
@@ -445,15 +420,10 @@ export default function MiniAudit() {
 
 
     <details className="cma-methodology">
-      <summary><Info size={26} strokeWidth={1.8}/><div><strong>Supporting research &amp; methodology</strong><p>Data sources, Semrush filters, inclusion and exclusion criteria, and how we identified these opportunities.</p></div><ChevronDown size={22} className="cma-method-chevron"/></summary>
+      <summary><Info size={26} strokeWidth={1.8}/><div><strong>Supporting research &amp; methodology</strong><p>How we identified and prioritised the opportunities in this review.</p></div><ChevronDown size={22} className="cma-method-chevron"/></summary>
       <div className="cma-method-content">
-        <p><strong>Research basis:</strong> supplied Semrush US desktop exports, 24 December 2026. Search performance figures are estimates; positions are keyword-level observations, not guarantees.</p>
-        <div className="cma-method-grid">
-          <div><h3>Commercial rankings</h3><p>53 records across 38 distinct ranking URLs, positions 4–20. We screened for QA buyer relevance and prioritised existing product, comparison and evaluation pages. Monitor newly published articles before making major changes.</p></div>
-          <div><h3>Organic landing pages</h3><p>214 supplied URLs, with 455 estimated monthly organic visits. The homepage and SDLC phases article account for 323 estimated visits (71%). We grouped pages by type and proposed contextual paths to relevant product pages.</p></div>
-          <div><h3>Informational rankings &amp; AI discovery</h3><p>281 informational ranking records across 105 URLs. We reviewed educational intent and cross-referenced existing content. The page export contains 33 page–prompt associations across 15 URLs; these are not unique prompts or verified referrals.</p></div>
-        </div>
-        <p><strong>Limitations:</strong> The recommended journeys, gaps and actions are hypotheses for validation. Search Console, analytics, CRM, live conversion tracking and a complete internal-link or content-gap audit are not available. Verify page content, publication dates, existing links and product evidence before implementing changes.</p>
+        <p><strong>Research basis:</strong> Our findings are based on Semrush US desktop data from 24 December 2026, alongside an initial review of ContextQA's existing content.</p>
+        <p><strong>Limitations:</strong> At this stage, we haven't had access to ContextQA's first-party performance or conversion data. Further analysis would help us validate these findings and refine our recommendations.</p>
         <div className="cma-source-tabs" role="group" aria-label="Supporting datasets">{sourceSets.map((s,i)=><button type="button" key={s.label} aria-pressed={i===source} onClick={()=>{setSource(i);setQuery("")}}>{s.label} · {s.records.length}</button>)}</div>
         <input className="cma-search" aria-label="Search supporting research" placeholder="Search keywords or URLs…" value={query} onChange={e=>setQuery(e.target.value)}/>
         <p className="cma-result-count">{filtered.length} matching records</p>

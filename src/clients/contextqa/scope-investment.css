@@ -1,0 +1,737 @@
+
+/* CONTEXTQA — SCOPE & INVESTMENT */
+
+.cqs-scope {
+  --cqs-navy: #011522;
+  --cqs-teal: #167273;
+  --cqs-dark: #10383e;
+  --cqs-mint: #e6f1ee;
+  --cqs-border: #dce4e2;
+  display: flex;
+  flex-direction: column;
+  gap: 26px;
+  width: 100%;
+  color: var(--cqs-navy);
+}
+
+.cqs-scope *,
+.cqs-scope *::before,
+.cqs-scope *::after {
+  box-sizing: border-box;
+}
+
+.cqs-scope h2,
+.cqs-scope h3,
+.cqs-scope p {
+  margin: 0;
+}
+
+.cqs-scope h2,
+.cqs-scope h3 {
+  color: var(--cqs-navy);
+  font-weight: 800;
+  letter-spacing: -0.035em;
+}
+
+.cqs-scope p {
+  font-size: 14px;
+  line-height: 1.75;
+  color: #34484d;
+}
+
+/* Full-width recommendation and credit banners */
+
+.cqs-recommendation,
+.cqs-credit-banner {
+  display: grid;
+  grid-template-columns: 86px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 28px;
+  padding: 28px;
+  background: var(--cqs-mint);
+  border-radius: 9px;
+}
+
+.cqs-banner-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  align-self: stretch;
+  color: var(--cqs-teal);
+  border-right: 1px solid #b8d3ce;
+  padding-right: 24px;
+}
+
+.cqs-banner-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.cqs-banner-copy h2 {
+  font-size: 23px;
+  line-height: 1.3;
+}
+
+.cqs-banner-copy p {
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+.cqs-banner-copy strong {
+  color: var(--cqs-navy);
+  font-weight: 750;
+}
+
+/* Shared buttons */
+
+.cqs-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 14px 19px;
+  min-height: 46px;
+  border: 1px solid var(--cqs-teal);
+  border-radius: 7px;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  line-height: 1.4;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background .18s ease, color .18s ease;
+}
+
+.cqs-button-outline {
+  background: transparent;
+  color: var(--cqs-navy);
+}
+
+.cqs-button-outline:hover {
+  background: #ffffff;
+}
+
+.cqs-button-primary {
+  background: var(--cqs-teal);
+  color: #ffffff;
+}
+
+.cqs-button-primary:hover {
+  background: #0b5557;
+}
+
+/* Three audit cards */
+
+.cqs-audit-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 1fr 1fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.cqs-card {
+  min-width: 0;
+  padding: 26px;
+  border: 1px solid var(--cqs-border);
+  border-radius: 9px;
+  background: #ffffff;
+}
+
+.cqs-card-title {
+  font-size: 30px;
+  line-height: 1.2;
+  margin-bottom: 12px !important;
+}
+
+.cqs-eyebrow {
+  display: block;
+  color: var(--cqs-teal);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+  line-height: 1.5;
+}
+
+.cqs-checklist {
+  list-style: none;
+  padding: 0;
+  margin: 18px 0 0;
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+
+.cqs-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--cqs-navy);
+}
+
+.cqs-checklist svg {
+  flex-shrink: 0;
+  color: var(--cqs-teal);
+  margin-top: 3px;
+}
+
+/* Investment card */
+
+.cqs-investment {
+  background: var(--cqs-mint);
+  border-color: transparent;
+}
+
+.cqs-price {
+  font-size: 34px;
+  font-weight: 850;
+  line-height: 1.2;
+  margin: 12px 0 !important;
+  letter-spacing: -.045em !important;
+}
+
+.cqs-factor-list {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  margin-top: 20px;
+}
+
+.cqs-factor {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.cqs-factor svg {
+  color: var(--cqs-teal);
+  flex-shrink: 0;
+}
+
+.cqs-scope .cqs-price-note {
+  font-size: 11px;
+  margin-top: 20px;
+  padding-top: 15px;
+  border-top: 1px solid #cbded9;
+  color: #526765;
+}
+
+/* Deliverables card */
+
+.cqs-deliverables {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 22px;
+}
+
+.cqs-deliverable {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.cqs-small-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  background: var(--cqs-mint);
+  color: var(--cqs-teal);
+  border-radius: 7px;
+}
+
+/* Audit credit banner */
+
+.cqs-credit-banner {
+  background: #e5f1ee;
+}
+
+.cqs-credit-banner .cqs-banner-icon {
+  color: #0d696b;
+}
+
+/* Access and implementation ownership */
+
+.cqs-bottom-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+  align-items: stretch;
+}
+
+.cqs-section-heading {
+  display: flex;
+  align-items: flex-start;
+  gap: 15px;
+}
+
+.cqs-section-heading h2 {
+  font-size: 23px;
+  line-height: 1.3;
+  margin-bottom: 7px;
+}
+
+.cqs-section-heading p {
+  font-size: 13px;
+}
+
+.cqs-access .cqs-checklist {
+  margin-left: 5px;
+  margin-top: 20px;
+}
+
+.cqs-scope .cqs-access-note {
+  margin-top: 18px;
+  font-size: 11px;
+  color: #627472;
+}
+
+.cqs-owner-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 26px;
+}
+
+.cqs-owner {
+  padding-right: 22px;
+}
+
+.cqs-owner + .cqs-owner {
+  border-left: 1px solid var(--cqs-border);
+  padding-left: 22px;
+  padding-right: 0;
+}
+
+.cqs-owner-label {
+  display: inline-block;
+  background: var(--cqs-mint);
+  color: var(--cqs-navy);
+  padding: 7px 13px;
+  border-radius: 5px;
+  font-size: 12px;
+  font-weight: 800;
+  margin-bottom: 14px;
+}
+
+.cqs-growup-label {
+  background: var(--cqs-teal);
+  color: #ffffff;
+}
+
+.cqs-owner p {
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+/* Optional implementation accordion */
+
+.cqs-implementation {
+  background: #ffffff;
+  border: 1px solid var(--cqs-border);
+  border-radius: 9px;
+  overflow: hidden;
+}
+
+.cqs-implementation-toggle {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  gap: 18px;
+  padding: 24px 26px;
+  border: 0;
+  background: #ffffff;
+  text-align: left;
+  font: inherit;
+  color: var(--cqs-navy);
+  cursor: pointer;
+}
+
+.cqs-implementation-title {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 6px;
+}
+
+.cqs-implementation-title strong {
+  font-size: 18px;
+  font-weight: 800;
+  letter-spacing: -.025em;
+}
+
+.cqs-implementation-title > span {
+  font-size: 12px;
+  color: #637572;
+  line-height: 1.6;
+}
+
+.cqs-implementation-price {
+  color: var(--cqs-teal);
+  font-size: 16px;
+  font-weight: 800;
+}
+
+.cqs-implementation-toggle > svg {
+  color: var(--cqs-teal);
+  transition: transform .2s ease;
+  flex-shrink: 0;
+}
+
+.cqs-rotated {
+  transform: rotate(180deg);
+}
+
+.cqs-implementation-body {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+  padding: 28px;
+  border-top: 1px solid var(--cqs-border);
+}
+
+.cqs-measurement {
+  background: var(--cqs-mint);
+  border-radius: 7px;
+  padding: 24px;
+}
+
+.cqs-measurement h3 {
+  font-size: 21px;
+  margin-bottom: 12px;
+}
+
+/* Audit credit calculator modal */
+
+.cqs-dialog {
+  width: min(540px, calc(100vw - 32px));
+  max-height: calc(100dvh - 40px);
+  padding: 0;
+  border: 1px solid var(--cqs-border);
+  border-radius: 14px;
+  background: #ffffff;
+  color: var(--cqs-navy);
+  font: inherit;
+  box-shadow: 0 24px 90px rgba(1, 21, 34, .22);
+  overflow-y: auto;
+}
+
+.cqs-dialog::backdrop {
+  background: rgba(1, 21, 34, .55);
+  backdrop-filter: blur(4px);
+}
+
+.cqs-dialog-content {
+  position: relative;
+  padding: 32px;
+}
+
+.cqs-dialog-close {
+  position: absolute;
+  right: 15px;
+  top: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border: 0;
+  border-radius: 50%;
+  background: #edf3f1;
+  color: var(--cqs-navy);
+  cursor: pointer;
+}
+
+.cqs-dialog h2 {
+  font-size: 28px;
+  line-height: 1.25;
+  margin: 12px 0 !important;
+}
+
+.cqs-dialog p {
+  font-size: 13px;
+}
+
+.cqs-field-label {
+  display: block;
+  font-size: 12px;
+  font-weight: 750;
+  margin: 22px 0 9px;
+}
+
+.cqs-dialog input {
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 12px;
+  border: 1px solid var(--cqs-border);
+  border-radius: 6px;
+  background: #ffffff;
+  color: var(--cqs-navy);
+  font: inherit;
+  font-size: 18px;
+  font-weight: 750;
+}
+
+.cqs-field-note {
+  display: block;
+  color: #6b7b79;
+  font-size: 11px;
+  margin-top: 7px;
+  line-height: 1.5;
+}
+
+.cqs-duration-options {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 4px;
+  padding: 5px;
+  background: #edf3f1;
+  border-radius: 7px;
+}
+
+.cqs-duration-options button {
+  padding: 12px 5px;
+  border: 0;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--cqs-navy);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.cqs-duration-options button.active {
+  background: var(--cqs-teal);
+  color: #ffffff;
+}
+
+.cqs-calculator-result {
+  background: #edf3f1;
+  border-radius: 9px;
+  padding: 24px;
+  margin-top: 22px;
+}
+
+.cqs-calculator-result > small {
+  font-size: 12px;
+}
+
+.cqs-calculator-result h3 {
+  font-size: 38px;
+  color: var(--cqs-teal);
+  line-height: 1.2;
+  margin: 9px 0 !important;
+  font-variant-numeric: tabular-nums;
+}
+
+.cqs-calculator-result > p {
+  margin-bottom: 20px;
+  font-size: 11px;
+}
+
+.cqs-calculator-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 16px;
+  margin-top: 13px;
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.cqs-calculator-line strong {
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.cqs-teal {
+  color: var(--cqs-teal);
+}
+
+.cqs-calculator-result hr {
+  border: 0;
+  border-top: 1px solid #d3e1dd;
+  margin: 18px 0;
+}
+
+.cqs-dialog .cqs-calculator-terms {
+  font-size: 10px;
+  line-height: 1.7;
+  margin-top: 16px;
+  color: #627472;
+}
+
+.cqs-modal-button {
+  width: 100%;
+  margin-top: 18px;
+}
+
+.cqs-scope button:focus-visible,
+.cqs-scope a:focus-visible,
+.cqs-scope input:focus-visible {
+  outline: 2px solid var(--cqs-teal);
+  outline-offset: 3px;
+}
+
+/* Responsive layout */
+
+@media (max-width: 1250px) {
+  .cqs-card {
+    padding: 22px;
+  }
+
+  .cqs-recommendation,
+  .cqs-credit-banner {
+    grid-template-columns: 64px minmax(0, 1fr);
+    gap: 20px;
+  }
+
+  .cqs-recommendation > .cqs-button,
+  .cqs-credit-banner > .cqs-button {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .cqs-price {
+    font-size: 29px;
+  }
+
+  .cqs-banner-copy h2 {
+    font-size: 21px;
+  }
+}
+
+@media (max-width: 1050px) {
+  .cqs-audit-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cqs-audit-grid > :last-child {
+    grid-column: 1 / -1;
+  }
+
+  .cqs-deliverables {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .cqs-bottom-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 700px) {
+  .cqs-scope {
+    gap: 18px;
+  }
+
+  .cqs-audit-grid,
+  .cqs-bottom-grid,
+  .cqs-deliverables,
+  .cqs-implementation-body {
+    grid-template-columns: 1fr;
+  }
+
+  .cqs-card {
+    padding: 22px;
+  }
+
+  .cqs-recommendation,
+  .cqs-credit-banner {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 16px;
+  }
+
+  .cqs-banner-icon {
+    border: 0;
+    padding: 0;
+    justify-content: flex-start;
+  }
+
+  .cqs-recommendation > .cqs-button,
+  .cqs-credit-banner > .cqs-button {
+    grid-column: 1;
+  }
+
+  .cqs-owner-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .cqs-owner {
+    padding: 0;
+  }
+
+  .cqs-owner + .cqs-owner {
+    border-left: 0;
+    border-top: 1px solid var(--cqs-border);
+    padding: 20px 0 0;
+  }
+
+  .cqs-implementation-toggle {
+    flex-wrap: wrap;
+    padding: 20px;
+  }
+
+  .cqs-implementation-price {
+    font-size: 14px;
+  }
+
+  .cqs-implementation-body {
+    padding: 20px;
+  }
+
+  .cqs-dialog-content {
+    padding: 25px;
+  }
+}
+
+
+/* SUBTLE PRICING DETAILS LINKS */
+
+.cqs-scope .cqs-pricing-details {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    width: fit-content;
+    margin-top: 8px;
+    color: #167273;
+    font-size: 11px;
+    font-weight: 500;
+    line-height: 1.6;
+    letter-spacing: 0;
+    text-decoration: underline;
+    text-decoration-color: #9bbfba;
+    text-underline-offset: 3px;
+    transition: color .15s ease;
+}
+
+.cqs-scope .cqs-pricing-details:hover {
+    color: #0a2e2e;
+    text-decoration-color: currentColor;
+}
+
+.cqs-scope .cqs-pricing-details svg {
+    flex-shrink: 0;
+}
+
+.cqs-dialog .cqs-pricing-details {
+    margin-top: 5px;
+}
+
+.cqs-implementation-body .cqs-pricing-details {
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
