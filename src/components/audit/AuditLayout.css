@@ -592,3 +592,60 @@
   }
 }
 
+
+
+/* CONTENT AUDIT HERO COVER */
+
+.ga-audit .ga-content-cover-hero .tb-container {
+    position: relative;
+    box-sizing: border-box;
+    min-height: 300px;
+    padding-right: 340px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+}
+
+.ga-audit .ga-content-cover-hero .ga-content-hero-cover {
+    position: absolute;
+    top: 50%;
+    right: 40px;
+    transform: translateY(-50%);
+    width: 260px;
+    pointer-events: none;
+}
+
+.ga-audit .ga-content-hero-cover img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+@media (max-width: 1100px) {
+    .ga-audit .ga-content-cover-hero .tb-container {
+        padding-right: 260px;
+        min-height: 260px;
+    }
+
+    .ga-audit .ga-content-cover-hero .ga-content-hero-cover {
+        width: 210px;
+        right: 24px;
+    }
+}
+
+@media (max-width: 760px) {
+    .ga-audit .ga-content-cover-hero .tb-container {
+        padding-right: 24px;
+        min-height: 0;
+    }
+
+    .ga-audit .ga-content-cover-hero .ga-content-hero-cover {
+        position: static;
+        transform: none;
+        width: 200px;
+        margin: 24px auto 0;
+        align-self: center;
+    }
+}

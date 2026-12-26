@@ -4,6 +4,7 @@ import { ArrowRight, Menu, X } from "lucide-react";
 
 import "../../samples/thanksben/ThanksBen.css";
 import "./AuditLayout.css";
+import contentAuditCover from "../../samples/seo-audit/content-audit-cover.webp";
 
 type AuditSection = {
   id: string;
@@ -197,6 +198,16 @@ function go(id: string) {
                       type="button"
                       className="tb-editorial-primary"
 onClick={() => {
+  if (auditKind === "content" && active === "content-audit") {
+    document
+      .getElementById("content-audit-start")
+      ?.scrollIntoView({
+        behavior: "smooth",
+        block: "start",
+      });
+    return;
+  }
+
   if (auditKind === "ai") {
     go("ai-visibility");
     return;
@@ -223,18 +234,22 @@ onClick={() => {
                 </div>
 
                 
-{(auditKind === "seo" || auditKind === "ai") && company === "AttributeIQ" ? (
+{company === "AttributeIQ" ? (
   <div className="ga-cover-wrap">
     <img
       src={
-        auditKind === "ai"
-          ? "/images/ai-search-audit-cover.png"
-          : "/images/aiqauditlogo.png"
+        auditKind === "content"
+          ? contentAuditCover
+          : auditKind === "ai"
+            ? "/images/ai-search-audit-cover.png"
+            : "/images/aiqauditlogo.png"
       }
       alt={
-        auditKind === "ai"
-          ? "GrowUp AI search audit prepared for AttributeIQ"
-          : "GrowUp SEO audit prepared for AttributeIQ"
+        auditKind === "content"
+          ? "GrowUp Content Audit prepared for AttributeIQ"
+          : auditKind === "ai"
+            ? "GrowUp AI search audit prepared for AttributeIQ"
+            : "GrowUp SEO audit prepared for AttributeIQ"
       }
       style={{
         width: "100%",
@@ -280,7 +295,7 @@ onClick={() => {
 )}
 
 {(activeIndex > 0 || (auditKind === "ai" && active !== "executive-summary")) && activeDetails && (
-  <section className="ga-compact-hero">
+  <section className={"ga-compact-hero" + (auditKind === "content" && active === "content-audit" ? " ga-content-cover-hero" : "")}>
     <div className="tb-container">
       <div className="ga-compact-brandline">
         <strong>GrowUp</strong>
@@ -300,9 +315,24 @@ onClick={() => {
        <p>{activeDetails.description}</p>
      )}
 
+     {auditKind === "content" && active === "content-audit" && (
+       <div className="ga-content-hero-cover">
+         <img
+           src={contentAuditCover}
+           alt="GrowUp Content Audit prepared for AttributeIQ"
+           width={1248}
+           height={1248}
+         />
+       </div>
+     )}
+
       
     </div>
   </section>
+)}
+
+{auditKind === "content" && active === "content-audit" && (
+  <div id="content-audit-start" aria-hidden="true" />
 )}
 
 {children(active, go)}

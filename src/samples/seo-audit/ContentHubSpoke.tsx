@@ -13,7 +13,9 @@ export default function ContentHubSpoke({selected,onSelect}:{selected:string;onS
   const records=rows.map(s=>find(s.path)).filter(p=>p!==undefined);
   const total=records.reduce((a,p)=>({impressions:a.impressions+p.impressions,clicks:a.clicks+p.clicks}),{impressions:0,clicks:0});
   return <div className="cc-workspace">
-    <div className="cc-intro"><h3>Hub &amp; Spoke Content Strategy</h3><p>Organise related articles around central guides, with individual pages answering specific buyer questions and contextual internal links connecting them.</p></div>
+    <section className="cp-priority-summary" aria-label="Content consolidation and linking summary">
+      <p>Several of AttributeIQ's existing articles cover different aspects of the same buying decision. We've grouped these into six content clusters and identified where combining overlapping content, creating central guides and improving internal links could strengthen search performance and help buyers find the information they need.</p>
+    </section>
     <div className="cc-layout">
       <aside className="cc-list" aria-label="Content hubs">
         <div className="cc-list-head"><strong>Content Hubs</strong><small>{CONTENT_HUBS.length} hubs</small></div>
@@ -52,7 +54,8 @@ export default function ContentHubSpoke({selected,onSelect}:{selected:string;onS
 </div></section>
         <section className="cc-section"><h4>Related Pages to Cross-Link</h4><div className="cc-related">{group.related.map(s=><a key={s} href={url(s)} target="_blank" rel="noreferrer">{s} <ExternalLink size={12}/></a>)}</div></section>
         <section className="cc-section cc-steps"><h4>Recommended Implementation</h4><ol>{group.steps.map(s=><li key={s}>{s}</li>)}</ol></section>
-        <p className="cc-note">Proposed architecture based on existing URLs and search data. Confirm each page's distinct query intent and content before publishing or revising it. Hubs may share relevant spokes; group totals should not be added together.</p>
+
+   
       </article>
     </div>
   </div>;
