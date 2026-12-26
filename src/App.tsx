@@ -1,3 +1,9 @@
+
+function ClientsRedirect() {
+  window.location.replace("/");
+  return null;
+}
+
 import ContextQA from "./clients/contextqa/ContextQA";
 
 import { useEffect } from "react";
@@ -131,15 +137,7 @@ export default function App() {
 ))}
 
         {/* CLIENT ACCESS PLACEHOLDER */}
-        <Route
-          path="/clients"
-          element={
-            <AuditPlaceholder
-              title="Client Access"
-              description="Client authentication is not yet configured."
-            />
-          }
-        />
+        <Route path="/clients" element={<ClientsRedirect />} />
 
         {/* CLIENT WORKSPACE */}
         <Route

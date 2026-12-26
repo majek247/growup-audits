@@ -55,6 +55,26 @@ jobs:
           mkdir -p dist/clients/contextqa
           node scripts/prepare-contextqa.mjs
 
+      - name: Prepare clients redirect
+        run: |
+          mkdir -p dist/clients
+          cat > dist/clients/index.html <<'EOF'
+          <!doctype html>
+          <html lang="en">
+          <head>
+            <meta charset="utf-8">
+            <title>GrowUp Audits</title>
+            <meta name="robots" content="noindex, follow">
+            <meta http-equiv="refresh" content="0; url=/">
+            <link rel="canonical" href="https://audits.seo-growup.com/">
+            <script>window.location.replace("/");</script>
+          </head>
+          <body>
+            <a href="/">Continue to GrowUp Audits</a>
+          </body>
+          </html>
+          EOF
+
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
