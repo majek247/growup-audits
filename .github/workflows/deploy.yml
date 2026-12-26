@@ -50,6 +50,11 @@ jobs:
             done
           fi
 
+      - name: Prepare ContextQA client route
+        run: |
+          mkdir -p dist/clients/contextqa
+          cp dist/index.html dist/clients/contextqa/index.html
+
       - name: Upload website
         uses: actions/upload-pages-artifact@v4
         with:
