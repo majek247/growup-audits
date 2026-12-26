@@ -912,7 +912,7 @@ export default function ContentAudit() {
         
         <div className="ca-summary">
           <p>
-            We've shortlisted <strong>15 commercially important pages</strong>: AttributeIQ’s homepage, four core product pages, pricing page and nine software comparison articles. The audit brings together search performance, page-level recommendations and opportunities to connect related articles through dedicated content hubs.
+            As part of your goal to <strong>generate more qualified pipeline through organic search</strong>, we've reviewed the pages most relevant to potential buyers. We assessed their search performance, relevance to target buyers, product messaging and conversion opportunities. Based on this review, we've identified <strong>which pages to keep, update or consolidate</strong>, with detailed recommendations for the <strong>15 pages we've prioritised for pipeline growth</strong>.
           </p>
         </div>
 

@@ -13,7 +13,7 @@ const sections = [
   {
     id: "content-audit",
     label: "Content Audit",
-    description: "Page-level assessments, content consolidation opportunities and commercial search performance.",
+    description: "A closer look at content performance and growth opportunities.",
   },
   {
     id: "roadmap",

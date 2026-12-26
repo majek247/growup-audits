@@ -97,7 +97,8 @@ export default function ContentPerformance({ renderPriorityReviews }: { renderPr
       </div>
       {renderPriorityReviews(filteredPriorityPages, priorityFilter)}
     </div> : <>
-    <p className="cp-method">Recommendations are based on search performance and URL intent. Hub and spoke plans give related pages distinct search intents and reciprocal internal links. Legacy redirect candidates require validation.</p>
+  
+    
     <div className="cp-controls">
       <label className="cp-search"><Search size={17}/><input aria-label="Search pages" placeholder="Search pages or recommendations…" value={query} onChange={e=>{setQuery(e.target.value);reset();}}/></label>
       <label className="cp-select"><span>Action</span><select aria-label="Filter by recommended action" value={action} onChange={e=>{setAction(e.target.value);reset();}}><option value="all">All actions</option>{actions.map(a=><option key={a}>{a}</option>)}</select></label>

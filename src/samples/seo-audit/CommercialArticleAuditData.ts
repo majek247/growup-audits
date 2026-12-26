@@ -1,3 +1,4 @@
+import { ARTICLE_ASSESSMENTS } from "./CommercialArticleAssessmentDetails";
 import type { PriorityReviewPage, PriorityReviewFinding } from "./PriorityReviewData";
 
 type Theme = {
@@ -140,16 +141,24 @@ const articles: Article[] = [
   }
 ];
 
+// DETAILED_COMMERCIAL_EXPORT_V1
 export const COMMERCIAL_ARTICLE_REVIEWS: PriorityReviewPage[] = articles.map(article => ({
-  name:article.name, path:article.path, intent:article.intent, objective:article.objective,
-  findings:article.themes.map((item,i):PriorityReviewFinding => {
-    const theme=themes[i];
+  name: article.name, path: article.path, intent: article.intent, objective: article.objective,
+  findings: article.themes.map((item, i): PriorityReviewFinding => {
+    const theme = themes[i];
+    const assessment = ARTICLE_ASSESSMENTS[article.path]?.[theme.id];
     return {
-      id:article.path+"-"+theme.id, title:theme.title,
-      priority:item.priority ?? "High", observation:item.observation, changes:item.changes,
-      example:item.example, owner:theme.owner, metric:theme.metric, test:theme.test, phase:theme.phase,
-      barrier:"An opportunity to improve "+theme.title.toLowerCase()+".",
-      evidenceNote:"Public article text reviewed on 24 December 2026, alongside supplied Google Search Console page data. No screenshot, interaction test or independent vendor claim verification."
+      id: article.path + "-" + theme.id, title: theme.title,
+      priority: assessment?.priority ?? item.priority ?? "High",
+      observation: assessment ? [
+        assessment.summary,
+        ...assessment.criteria.map(row => row.criterion + " (" + row.status + ") — " + row.location + ": " + row.evidence)
+      ].join("\n") : item.observation,
+      changes: assessment ? assessment.actions.map(action => action.priority + " — " + action.title + ": " + action.instruction) : item.changes,
+      example: assessment?.example ?? item.example,
+      owner: theme.owner, metric: assessment?.measure ?? theme.metric, test: theme.test, phase: theme.phase,
+      barrier: assessment?.summary ?? ("An opportunity to improve " + theme.title.toLowerCase() + "."),
+      evidenceNote: "Public article text reviewed on 26 December 2026, alongside supplied Google Search Console page data. The article observations are paraphrased; vendor claims, live interactions and conversion performance were not independently verified."
     };
   })
 }));
