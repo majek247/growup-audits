@@ -53,7 +53,7 @@ jobs:
       - name: Prepare ContextQA client route
         run: |
           mkdir -p dist/clients/contextqa
-          cp dist/index.html dist/clients/contextqa/index.html
+          node scripts/prepare-contextqa.mjs
 
       - name: Upload website
         uses: actions/upload-pages-artifact@v4

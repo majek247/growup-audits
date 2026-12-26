@@ -1,3 +1,4 @@
+import { Helmet } from "react-helmet-async";
 import ScopeInvestment from './ScopeInvestment';
 
 import MiniAudit from './MiniAudit';
@@ -7,7 +8,19 @@ import { useState } from 'react';
 import cover from './cover.webp';
 import './contextqa.css';
 const tabs=['Mini Audit','30-Day Roadmap','Scope & Investment'];
-export default function ContextQA(){const [tab,setTab]=useState(0);const navigate=(n:number)=>{setTab(n);window.scrollTo(0,0)};return <div className="cq-root"><aside className="cq-sidebar">
+export default function ContextQA(){const [tab,setTab]=useState(0);const navigate=(n:number)=>{setTab(n);window.scrollTo(0,0)};return <div className="cq-root">
+  <Helmet>
+    <title>ContextQA SEO Growth Opportunity Review | GrowUp</title>
+    <meta name="description" content="A tailored review of ContextQA's search opportunities, content improvements, 30-day implementation priorities and proposed SEO investment." />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta property="og:title" content="ContextQA SEO Growth Opportunity Review | GrowUp" />
+    <meta property="og:description" content="A tailored review of ContextQA's search opportunities, content improvements, 30-day implementation priorities and proposed SEO investment." />
+    <meta property="og:url" content="https://audits.seo-growup.com/clients/contextqa/" />
+    <meta name="twitter:title" content="ContextQA SEO Growth Opportunity Review | GrowUp" />
+    <meta name="twitter:description" content="A tailored review of ContextQA's search opportunities, content improvements, 30-day implementation priorities and proposed SEO investment." />
+    <link rel="canonical" href="https://audits.seo-growup.com/clients/contextqa/" />
+  </Helmet>
+<aside className="cq-sidebar">
   <a href="/" aria-label="GrowUp home">
     <img className="cq-logo" src="/images/growupblacklogotransparent.png" alt="GrowUp" />
   </a>
