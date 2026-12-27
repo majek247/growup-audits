@@ -1,7 +1,7 @@
 export const phases = [
   {
     "days": "Days 1–30",
-    "title": "Improve the core website pages",
+    "title": "Improve Product Messaging Across the Core Website Pages",
     "focus": "Homepage, four product pages and pricing.",
     "goal": "Work with the product team to make it easier for potential customers to understand AttributeIQ, see how it works and decide whether it's right for them.",
     "outcome": "Six updated core website pages with clearer product messaging, stronger product demonstrations and fewer unanswered buying questions.",
@@ -28,7 +28,7 @@ export const phases = [
         "timing": "Weeks 2–3",
         "source": "Priority Optimisations",
         "section": "content-audit",
-        "reason": "These pages help potential customers understand what AttributeIQ does, how its features work and whether the platform meets their needs. Improving them first gives visitors a better experience when they arrive from search or existing articles.",
+        "reason": "There's little value in attracting more buyers if the website doesn't clearly explain what AttributeIQ offers. These pages should give buyers enough information and confidence to start a trial.",
         "tasks": [
           "Rewrite the homepage messaging around the problems AttributeIQ solves for B2B marketing teams.",
           "Explain the practical use cases and business outcomes of each product feature.",
@@ -59,7 +59,7 @@ export const phases = [
   },
   {
     "days": "Days 31–60",
-    "title": "Improve articles that already rank",
+    "title": "Attract More Potential Customers Through Existing Commercial Content",
     "focus": "Nine existing articles with significant search visibility but very few clicks.",
     "goal": "Focus on the nine articles that generated 55,595 search impressions but only 14 clicks over the last six months, before committing resources to new articles.",
     "outcome": "Nine improved articles that better match buying searches, explain AttributeIQ's value and give readers a clearer path to evaluating the product.",
@@ -70,7 +70,7 @@ export const phases = [
         "timing": "Week 5",
         "source": "Content Performance",
         "section": "content-audit",
-        "reason": "These articles already appear in relevant search results but attract very few visitors. Understanding the queries behind their impressions will help us identify why buyers may be choosing competing results.",
+        "reason": "These articles already rank for relevant searches but attract very few visitors. Reviewing the search queries will help us understand why buyers may be clicking on competing results.",
         "tasks": [
           "Review the actual search queries generating impressions for each article in Google Search Console.",
           "Compare existing titles with competing search results.",
@@ -86,7 +86,7 @@ export const phases = [
         "timing": "Weeks 5–7",
         "source": "Priority Optimisations",
         "section": "content-audit",
-        "reason": "Attracting more visitors is only useful if the articles help potential customers evaluate their options and understand where AttributeIQ fits.",
+        "reason": "Each article should be reviewed with the reader in mind: what brought them to the page, what information they need and what would encourage them to explore AttributeIQ further.",
         "tasks": [
           "Improve competitor comparisons with clearer differences in pricing, capabilities, integrations and implementation requirements.",
           "Explain which types of businesses each tool is best suited to.",
@@ -117,7 +117,7 @@ export const phases = [
   },
   {
     "days": "Days 61–90",
-    "title": "Consolidate content and review results",
+    "title": "Consolidate Overlapping Content and Agree Next Quarter's Priorities",
     "focus": "Related articles, buying guides and priorities for the next quarter.",
     "goal": "Organise related articles into useful buying guides, resolve unnecessary overlap and use performance data to decide what to prioritise next.",
     "outcome": "Better-connected content, fewer unnecessary overlaps and a clear, evidence-based plan for the next quarter.",

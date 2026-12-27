@@ -20,8 +20,8 @@ export default function ContentAuditSample() {
   return (
     <>
       <Seo
-        title="Sample B2B SaaS Content Audit: AttributeIQ | GrowUp"
-        description="Explore a sample B2B SaaS content audit covering page-level assessments, commercial content performance, consolidation opportunities and recommended improvements."
+        title="Sample SaaS Content Audit & 90-Day Roadmap | GrowUp"
+        description="See how we audit B2B SaaS content, identify opportunities to attract more qualified buyers and prioritise improvements through a detailed 90-day roadmap."
         path="/samples/content-audit"
         type="website"
       />

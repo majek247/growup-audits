@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     "question": "How much does a B2B SaaS SEO audit cost?",
-    "answer": "Our comprehensive B2B SaaS SEO audits range from £1,500 to £3,500. If you need a more focused assessment, standalone AI search visibility audits start at £750 and content audits start at £950."
+    "answer": "Our comprehensive B2B SaaS SEO audits range from £1,500 to £3,500. If you need a more focused assessment, standalone AI search visibility audits start at £750 and content audits start at £1250."
   },
   {
     "question": "How long does it take to complete an SEO audit?",
@@ -92,13 +92,13 @@ export default function Home() {
             <div className="gal-card-grid">
               <Link to="/samples/ai-search-visibility-audit" className="gal-audit-card gal-specialist">
                 <div className="gal-card-heading"><Sparkles size={28} strokeWidth={1.7} aria-hidden="true" /><h3>AI Search Visibility Audit</h3></div>
-                <p className="gal-card-description">See an example of a B2B SaaS AI search visibility audit, covering brand mentions, competitor visibility and cited sources across ChatGPT, Gemini, Perplexity and Google AI Mode.</p>
+                <p className="gal-card-description">A practical example of how we measure brand visibility, competitor mentions and source citations across leading AI search platforms.</p>
                 
                 <span className="gal-explore-link">Explore audit <ArrowRight size={20} aria-hidden="true" /></span>
               </Link>
               <Link to="/samples/content-audit" className="gal-audit-card gal-specialist">
                 <div className="gal-card-heading"><FileText size={28} strokeWidth={1.7} aria-hidden="true" /><h3>Content Audit</h3></div>
-                <p className="gal-card-description">Explore a B2B SaaS content audit example with page-level performance assessments and recommendations on which content to optimise, consolidate or develop.</p>
+                <p className="gal-card-description">A page-by-page review of existing content with recommendations on what to improve, consolidate or develop to attract more buyers.</p>
                 
                 <span className="gal-explore-link">Explore audit <ArrowRight size={20} aria-hidden="true" /></span>
               </Link>

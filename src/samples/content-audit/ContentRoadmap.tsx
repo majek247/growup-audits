@@ -65,18 +65,15 @@ export default function ContentRoadmap({onNavigate}:{onNavigate?:(id:string)=>vo
 
   return <section id="roadmap" className="tb-page-section tb-pad grm-section gcr-section">
     <div className="tb-container ka-container grm-container">
-      <header className="grm-heading">
-        <div><h2>90-Day Content Roadmap</h2><p>A practical plan to improve existing content, attract more qualified buyers and turn organic traffic into product trials.</p></div>
+      <header className="grm-heading gcr-export-toolbar">
+        
         <button type="button" className="grm-export" disabled={exporting} onClick={download}><Download size={16}/>{exporting?"Exporting…":"Export Excel plan"}</button>
       </header>
       {error&&<p className="grm-error" role="alert">{error}</p>}
-      <div className="grm-context">
-        <p><strong>Our recommendation:</strong> Start with the homepage and four product pages, working closely with your product team to improve how AttributeIQ communicates its value. From there, focus on the articles already ranking for relevant buying searches before investing in additional content.</p>
-      </div>
       <div className="grm-phases" role="group" aria-label="Roadmap phase">
         {phases.map((p,i)=><button type="button" key={p.days} className={"grm-phase"+(active===i?" is-active":"")} aria-pressed={active===i} onClick={()=>{setActive(i);setExpanded(null);}}>
           <span className="grm-phase-meta">{p.days}<ArrowRight size={16}/></span>
-          <strong>{p.title}</strong><span className="grm-phase-copy">{p.focus}</span>
+          <strong>{p.title}</strong>
         </button>)}
       </div>
       <section className="grm-panel" aria-label={phase.title}>
@@ -95,43 +92,14 @@ export default function ContentRoadmap({onNavigate}:{onNavigate?:(id:string)=>vo
                   <div className="grm-detail-heading"><h4>{t.title}</h4>{onNavigate&&<button type="button" className="grm-evidence" onClick={()=>onNavigate(t.section)}>View supporting audit <ArrowRight size={15}/></button>}</div>
                   <p className="grm-reason">{t.reason}</p>
                   <h5>What we need to do</h5><ul>{t.tasks.map(task=><li key={task}>{task}</li>)}</ul>
-                  <div className="grm-measures"><div><h5>How to measure success</h5><p>{t.measure}</p></div><div><h5>What completion looks like</h5><p>{t.done}</p></div></div>
+                  <div className="grm-measures"><div><h5>How to measure success</h5><p>{t.measure}</p></div></div>
                 </article>}</td></tr>
               </Fragment>;
             })}</tbody>
           </table>
         </div>
-        <div className="gcr-phase-outcome">
-          <strong>Expected outcome</strong>
-          <p>{phase.outcome}</p>
-        </div>
         <footer className="grm-footer"><span>Showing {phase.initiatives.length} of {total} proposed initiatives</span><div>{active>0&&<button type="button" onClick={()=>{setActive(active-1);setExpanded(null);}}>← Previous phase</button>}{active<phases.length-1&&<button type="button" onClick={()=>{setActive(active+1);setExpanded(null);}}>Next phase →</button>}</div></footer>
       </section>
-      <section className="gcr-measurement" aria-label="How we'll measure progress">
-        <header className="gcr-measurement-head">
-          <h3>How we'll measure progress</h3>
-          <p>We'll establish starting figures in week one and track how the updated content contributes to search traffic, product evaluation, trials and qualified pipeline.</p>
-        </header>
-        <div className="grm-scroll">
-          <table className="gcr-measurement-table">
-            <thead>
-              <tr>
-                <th scope="col">Metric</th>
-                <th scope="col">What it tells us</th>
-              </tr>
-            </thead>
-            <tbody>
-              {roadmapMetrics.map(item => (
-                <tr key={item.metric}>
-                  <td><strong>{item.metric}</strong></td>
-                  <td>{item.purpose}</td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      </section>
-      <p className="grm-note">The suggested timing and team responsibilities should be agreed with AttributeIQ. Conversion and pipeline measurement depends on access to analytics and CRM data. Content consolidation decisions should be validated before implementation, and pipeline results may take longer than 90 days to materialise.</p>
     </div>
   </section>;
 }

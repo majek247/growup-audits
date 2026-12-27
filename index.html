@@ -59,6 +59,14 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <link rel="manifest" href="/site.webmanifest" />
 
+  
+    <!-- SAMPLES ROOT REDIRECT -->
+    <script>
+      if (/^\/samples\/?$/.test(window.location.pathname)) {
+        window.location.replace("https://audits.seo-growup.com/");
+      }
+    </script>
+
   </head>
 
   <body>

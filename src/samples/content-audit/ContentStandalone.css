@@ -164,3 +164,53 @@
     padding: 16px;
   }
 }
+
+
+/* FULL WIDTH ROADMAP SUCCESS MEASURES */
+
+.gcr-section .grm-measures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  width: 100%;
+}
+
+.gcr-section .grm-measures > div {
+  grid-column: 1 / -1;
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+
+/* SIMPLIFIED CONTENT ROADMAP HEADER */
+
+.gcr-section.tb-pad {
+  padding-top: 24px;
+}
+
+.gcr-section .gcr-export-toolbar {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  margin: 0 0 16px;
+  padding: 0;
+  min-height: 0;
+}
+
+.gcr-section .gcr-export-toolbar .grm-export {
+  margin: 0;
+}
+
+.gcr-section .grm-phases {
+  margin-top: 0;
+}
+
+@media (max-width: 760px) {
+  .gcr-section.tb-pad {
+    padding-top: 18px;
+  }
+
+  .gcr-section .gcr-export-toolbar {
+    margin-bottom: 12px;
+  }
+}
