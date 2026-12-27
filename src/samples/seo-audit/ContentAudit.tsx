@@ -911,9 +911,13 @@ export default function ContentAudit() {
 
         
         <div className="ca-summary">
-          <p>
-            As part of your goal to <strong>generate more qualified pipeline through organic search</strong>, we've reviewed the pages most relevant to potential buyers. We assessed their search performance, relevance to target buyers, product messaging and conversion opportunities. Based on this review, we've identified <strong>which pages to keep, update or consolidate</strong>, with detailed recommendations for the <strong>15 pages we've prioritised for pipeline growth</strong>.
-          </p>
+        
+ 
+ <p>
+  As part of your goal to <strong>generate more qualified pipeline through organic search</strong>, we've reviewed the pages most relevant to potential buyers, looking at their search performance, product messaging and ability to encourage conversions. From this review, we've selected <strong>15 pages for detailed optimisation</strong> and identified opportunities to consolidate related content and improve internal linking.
+</p>
+
+
         </div>
 
 

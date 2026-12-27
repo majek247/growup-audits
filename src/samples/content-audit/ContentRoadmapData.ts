@@ -1,99 +1,203 @@
-type Initiative = {
-  title: string;
-  source: string;
-  section: "content-audit";
-  owner: string;
-  timing: string;
-  reason: string;
-  tasks: string[];
-  measure: string;
-  done: string;
-};
-type Phase = { days: string; title: string; focus: string; goal: string; initiatives: Initiative[] };
+export const phases = [
+  {
+    "days": "Days 1–30",
+    "title": "Improve the core website pages",
+    "focus": "Homepage, four product pages and pricing.",
+    "goal": "Work with the product team to make it easier for potential customers to understand AttributeIQ, see how it works and decide whether it's right for them.",
+    "outcome": "Six updated core website pages with clearer product messaging, stronger product demonstrations and fewer unanswered buying questions.",
+    "initiatives": [
+      {
+        "title": "Agree on product messaging and establish current performance",
+        "owner": "SEO, Product & Marketing",
+        "timing": "Week 1",
+        "source": "Content Performance",
+        "section": "content-audit",
+        "reason": "Before updating the website, we need to understand why customers choose AttributeIQ, what questions they ask before buying and how the existing pages contribute to trials and pipeline.",
+        "tasks": [
+          "Run a working session with the product team to understand customer pain points, product differentiators, common objections and reasons customers choose AttributeIQ.",
+          "Confirm product capabilities, integrations, pricing and implementation requirements.",
+          "Review existing customer feedback, sales conversations and product demonstrations where available.",
+          "Record current organic traffic, trial sign-ups, conversion rates and qualified pipeline by landing page where tracking allows."
+        ],
+        "measure": "Establish starting figures for organic clicks, trial registrations, conversion rates and qualified pipeline where data is available.",
+        "done": "Product messaging agreed, product information verified and starting performance recorded before website changes begin."
+      },
+      {
+        "title": "Update the homepage and four product pages",
+        "owner": "SEO, Product & Design",
+        "timing": "Weeks 2–3",
+        "source": "Priority Optimisations",
+        "section": "content-audit",
+        "reason": "These pages help potential customers understand what AttributeIQ does, how its features work and whether the platform meets their needs. Improving them first gives visitors a better experience when they arrive from search or existing articles.",
+        "tasks": [
+          "Rewrite the homepage messaging around the problems AttributeIQ solves for B2B marketing teams.",
+          "Explain the practical use cases and business outcomes of each product feature.",
+          "Use real product screenshots and examples to demonstrate how the platform works.",
+          "Address common buying questions directly on the relevant pages.",
+          "Improve page titles, headings, internal links and calls to action."
+        ],
+        "measure": "Monitor organic clicks, visits to pricing, trial CTA clicks and trial registrations from the updated pages.",
+        "done": "Homepage and all four product pages updated, reviewed by the product team and published."
+      },
+      {
+        "title": "Improve the pricing page and path to trial",
+        "owner": "Product, Marketing & Design",
+        "timing": "Week 4",
+        "source": "Priority Optimisations",
+        "section": "content-audit",
+        "reason": "Potential customers need to understand what each plan includes, what it takes to get started and whether they can evaluate the product before committing.",
+        "tasks": [
+          "Clarify what customers receive with each plan and who each plan is best suited to.",
+          "Explain integration requirements, setup expectations and trial conditions.",
+          "Ensure pricing and product claims are consistent across the website.",
+          "Review the journey from organic landing pages through to trial registration."
+        ],
+        "measure": "Monitor pricing page visits, trial CTA clicks, completed registrations and pricing-to-trial conversion rates.",
+        "done": "Pricing information verified, pricing page updated and the trial registration journey reviewed."
+      }
+    ]
+  },
+  {
+    "days": "Days 31–60",
+    "title": "Improve articles that already rank",
+    "focus": "Nine existing articles with significant search visibility but very few clicks.",
+    "goal": "Focus on the nine articles that generated 55,595 search impressions but only 14 clicks over the last six months, before committing resources to new articles.",
+    "outcome": "Nine improved articles that better match buying searches, explain AttributeIQ's value and give readers a clearer path to evaluating the product.",
+    "initiatives": [
+      {
+        "title": "Improve search titles and descriptions across the nine articles",
+        "owner": "SEO & Content",
+        "timing": "Week 5",
+        "source": "Content Performance",
+        "section": "content-audit",
+        "reason": "These articles already appear in relevant search results but attract very few visitors. Understanding the queries behind their impressions will help us identify why buyers may be choosing competing results.",
+        "tasks": [
+          "Review the actual search queries generating impressions for each article in Google Search Console.",
+          "Compare existing titles with competing search results.",
+          "Prioritise articles with the greatest visibility and lowest click-through rates, starting with the Cometly alternatives article.",
+          "Rewrite titles and meta descriptions to better reflect what buyers are searching for."
+        ],
+        "measure": "Compare clicks, impressions and CTR for the updated articles and their main target queries.",
+        "done": "Query-level review completed and revised search titles and descriptions prepared for all nine articles."
+      },
+      {
+        "title": "Update the nine articles to better address buyer questions",
+        "owner": "SEO, Content & Product",
+        "timing": "Weeks 5–7",
+        "source": "Priority Optimisations",
+        "section": "content-audit",
+        "reason": "Attracting more visitors is only useful if the articles help potential customers evaluate their options and understand where AttributeIQ fits.",
+        "tasks": [
+          "Improve competitor comparisons with clearer differences in pricing, capabilities, integrations and implementation requirements.",
+          "Explain which types of businesses each tool is best suited to.",
+          "Show where AttributeIQ offers a relevant alternative, using specific product capabilities and examples.",
+          "Verify competitor information and AttributeIQ product claims.",
+          "Address the individual recommendations identified in the content audit."
+        ],
+        "measure": "Monitor organic clicks, article-to-product page visits, trial registrations and assisted conversions where measurable.",
+        "done": "All nine articles updated using the page-specific audit recommendations, with product and competitor information verified."
+      },
+      {
+        "title": "Connect articles to relevant product and pricing pages",
+        "owner": "SEO & Content",
+        "timing": "Weeks 7–8",
+        "source": "Priority Optimisations",
+        "section": "content-audit",
+        "reason": "Readers researching attribution software should be able to move naturally from an article to the product information they need to make a buying decision.",
+        "tasks": [
+          "Add contextual links to product pages where buyers would benefit from seeing how a feature works.",
+          "Link to pricing when discussing costs, affordability or software comparisons.",
+          "Introduce relevant trial calls to action at appropriate points within each article.",
+          "Track whether organic visitors continue to product pages, pricing and trial registration."
+        ],
+        "measure": "Track internal link clicks, article-to-product page visits, pricing page visits and trial registrations from article visitors.",
+        "done": "Relevant internal links and trial calls to action added across the nine articles, with tracking configured where possible."
+      }
+    ]
+  },
+  {
+    "days": "Days 61–90",
+    "title": "Consolidate content and review results",
+    "focus": "Related articles, buying guides and priorities for the next quarter.",
+    "goal": "Organise related articles into useful buying guides, resolve unnecessary overlap and use performance data to decide what to prioritise next.",
+    "outcome": "Better-connected content, fewer unnecessary overlaps and a clear, evidence-based plan for the next quarter.",
+    "initiatives": [
+      {
+        "title": "Review the six identified content clusters",
+        "owner": "SEO & Content",
+        "timing": "Week 9",
+        "source": "Content Consolidation & Linking",
+        "section": "content-audit",
+        "reason": "Several existing articles cover different aspects of the same buying decision. We need to establish which pages serve distinct purposes before deciding whether to combine them or improve how they are connected.",
+        "tasks": [
+          "Review existing articles covering Dreamdata, HockeyStack, Bizible, attribution software costs and multi-touch attribution.",
+          "Use query-level data to determine whether related articles serve distinct buying needs or compete for the same searches.",
+          "Decide which articles should remain standalone, which should be expanded and which could be combined.",
+          "Check backlinks, conversions and existing rankings before consolidating or redirecting any page."
+        ],
+        "measure": "Review query overlap, organic traffic, backlinks and conversion contribution across the six content clusters.",
+        "done": "A documented decision for each reviewed URL, including which pages to retain, update, connect or consolidate."
+      },
+      {
+        "title": "Build and connect the priority buying guides",
+        "owner": "SEO & Content",
+        "timing": "Weeks 10–12",
+        "source": "Content Consolidation & Linking",
+        "section": "content-audit",
+        "reason": "Central buying guides can help potential customers navigate related information without having to find each individual article separately.",
+        "tasks": [
+          "Develop the multi-touch attribution buying guide as an initial priority.",
+          "Create or expand central guides for the remaining clusters where the search data supports them and resources allow.",
+          "Connect supporting articles to their respective guides and relevant product pages.",
+          "Implement approved content consolidations and redirects, updating internal links accordingly."
+        ],
+        "measure": "Monitor search visibility for the buying guides, supporting article performance, internal navigation and traffic to relevant product pages.",
+        "done": "The priority buying guide published, supporting articles connected and agreed consolidation changes implemented within the available resources."
+      },
+      {
+        "title": "Review performance and agree on the next 90 days",
+        "owner": "SEO & Marketing",
+        "timing": "Week 13",
+        "source": "Content Performance",
+        "section": "content-audit",
+        "reason": "The next phase of content investment should be informed by what the updated pages are achieving, rather than publishing more articles without a clear reason.",
+        "tasks": [
+          "Compare search impressions, clicks and CTR for the updated pages against their starting performance.",
+          "Review organic visits to product and pricing pages.",
+          "Assess trial registrations, qualified trials and pipeline generated from organic search where sufficient data is available.",
+          "Identify pages that require further improvements.",
+          "Decide which new topics are worth investing in based on buyer demand and gaps in the existing content."
+        ],
+        "measure": "Review organic search performance, trial registrations, qualified trials and organic-sourced pipeline using comparable reporting periods.",
+        "done": "A performance review completed and the next 90-day priorities agreed with the marketing team."
+      }
+    ]
+  }
+];
 
-export const phases: Phase[] = [
+export const roadmapMetrics = [
   {
-    days: "Days 1–30", title: "Optimise priority commercial pages",
-    focus: "Homepage, pricing and product feature pages.",
-    goal: "Make it easier for buyers to understand the product, evaluate the right plan and start a trial.",
-    initiatives: [
-      {
-        title: "Record page-level performance and conversion data", source: "Content Performance", section: "content-audit", owner: "SEO + Analytics", timing: "Week 1",
-        reason: "The audit compares the last six months with the previous six months. Record the current figures for priority pages before changes are made so improvements can be evaluated against a consistent baseline.",
-        tasks: ["Export clicks, impressions, CTR and average position for the 15 priority pages and their main commercial queries.", "Record organic landing-page visits, trial starts and completed signups where tracking is available.", "Keep a dated record of page changes and agree a monthly reporting format."],
-        measure: "Page-level organic clicks, CTR, trial starts and completed signups where measurable.",
-        done: "A documented baseline, verified conversion events and a monthly reporting template."
-      },
-      {
-        title: "Update the homepage and pricing page", source: "Priority Optimisations", section: "content-audit", owner: "Product Marketing + Design", timing: "Weeks 1–3",
-        reason: "The homepage and pricing page are key evaluation points. Buyers should be able to establish whether their GA4 and HubSpot setup is supported, which plan they require and what happens when they start a trial.",
-        tasks: ["Clarify supported integrations and the first useful reporting outcome on the homepage.", "Add a plan-selection guide explaining page attribution versus CRM-connected revenue reporting.", "Verify subscription, trial and historical data details and test the signup path on desktop and mobile."],
-        measure: "Homepage and pricing-page trial starts, completed signups and conversion rates.",
-        done: "Both pages revised and published with verified product and pricing information."
-      },
-      {
-        title: "Improve the four core product pages", source: "Priority Optimisations", section: "content-audit", owner: "Product Marketing + Content", timing: "Weeks 2–4",
-        reason: "The four product pages reviewed cover multi-touch attribution, buyer intent tracking, Journey Explorer and board reporting. Each has specific recommendations for explaining the product and supporting trial signups.",
-        tasks: ["Work through the detailed reviews for all four product pages, beginning with the high-priority changes.", "Add verified reporting examples, screenshots and explanations of supported attribution models and visitor identification.", "Clarify GA4 and HubSpot setup, required permissions, subscription requirements and links to implementation documentation."],
-        measure: "Product-page organic clicks, visits to pricing and trial conversion where measured.",
-        done: "Four product pages updated with approved messaging, verified product examples and a clear trial journey."
-      },
-    ],
+    "metric": "Organic clicks to priority pages",
+    "purpose": "Whether we're attracting more visitors from relevant searches"
   },
   {
-    days: "Days 31–60", title: "Improve and consolidate existing content",
-    focus: "Software comparisons, commercial articles and buying guides.",
-    goal: "Capture existing search demand and make software evaluation content more useful.",
-    initiatives: [
-      {
-        title: "Optimise software comparisons and alternatives articles", source: "Content Performance", section: "content-audit", owner: "SEO + Content", timing: "Weeks 5–7",
-        reason: "AttributeIQ already has articles covering B2B marketing attribution software, content attribution tools, digital marketing attribution tools and competitor alternatives. Updating these pages is a more sensible starting point than commissioning overlapping comparisons.",
-        tasks: ["Use query-to-page data to prioritise Cometly alternatives, Ruler Analytics alternatives and pipeline attribution software.", "Update evaluation criteria and verify vendor pricing, integrations and supported features in the priority comparisons.", "Clarify AttributeIQ's plan requirements and add relevant product examples and links to supporting feature pages."],
-        measure: "Organic clicks, CTR and average position for priority comparison queries; trial signups from article landing pages where attributable.",
-        done: "Priority articles updated, internally linked and added to monthly performance reporting."
-      },
-      {
-        title: "Develop the multi-touch attribution buying guide", source: "Content Clusters & Consolidation", section: "content-audit", owner: "Content + Product Marketing", timing: "Weeks 5–7",
-        reason: "The existing buying guide can help software buyers work through vendor selection, implementation, costs and the business case. Nine related articles provide supporting material that can make the guide more useful.",
-        tasks: ["Expand the buying guide around evaluation criteria, data requirements, pricing models and expected implementation costs.", "Retain and interlink the RFP questions, data requirements and buy-versus-build articles where they serve distinct needs.", "Review the software pricing article and strengthen the explanation of total costs using verified information."],
-        measure: "Organic clicks and query coverage for the buying guide and supporting articles; internal clicks to commercial pages where available.",
-        done: "Buying guide updated and distinct supporting resources connected through contextual links."
-      },
-      {
-        title: "Resolve overlapping content and update internal links", source: "Content Clusters & Consolidation", section: "content-audit", owner: "SEO + Content + Development", timing: "Weeks 6–8",
-        reason: "The audit flags potential overlap across business case, upgrade, security approval and cost articles. These are review candidates, not confirmed duplication. Consolidation should be based on search intent and the value of each URL.",
-        tasks: ["Compare query overlap, unique information, backlinks, organic traffic and conversions for the flagged pages.", "Merge useful content only when there is confirmed overlap and document the preferred URL for any approved redirect.", "Update affected internal links and sitemap entries and test redirect destinations and indexability."],
-        measure: "Approved overlap decisions implemented, redirect checks and retained search visibility.",
-        done: "A documented consolidation plan with approved changes implemented and all affected URLs checked."
-      },
-    ],
+    "metric": "CTR across the nine priority articles",
+    "purpose": "Whether existing search visibility is generating more traffic"
   },
   {
-    days: "Days 61–90", title: "Review performance and remaining opportunities",
-    focus: "Content results, outstanding URL decisions and next-quarter priorities.",
-    goal: "Use evidence from the updated portfolio to decide where further investment makes sense.",
-    initiatives: [
-      {
-        title: "Work through remaining commercial content recommendations", source: "Content Performance", section: "content-audit", owner: "SEO + Content", timing: "Weeks 9–10",
-        reason: "The commercial inventory contains 129 URL records. Once the first group of priority pages has been improved, review the remaining recommendations in order of relevance to buyers and demonstrated search opportunity.",
-        tasks: ["Filter the inventory by recommended action and commercial relevance; review remaining update candidates.", "Prioritise content marketing ROI and buyer intent articles using query intent, current search performance and product fit.", "Confirm whether an existing page can address any identified topic gap before proposing new content."],
-        measure: "Approved updates published, remaining priority URL decisions and performance for targeted queries.",
-        done: "Remaining high-value content decisions reviewed and an agreed list of updates completed or scheduled."
-      },
-      {
-        title: "Review updated and consolidated pages", source: "Priority Optimisations", section: "content-audit", owner: "SEO + Analytics", timing: "Weeks 10–12",
-        reason: "The effect of content changes should be assessed at page and query level, rather than relying on overall site traffic. Account for publication dates and the time search engines need to recrawl changes.",
-        tasks: ["Compare updated pages against their recorded baseline using comparable periods and relevant queries.", "Check indexation, internal links and redirect outcomes for affected pages.", "Investigate any deterioration in clicks or CTR and identify pages that need more time or further improvements."],
-        measure: "Organic clicks, impressions, CTR, average position and index status for affected URLs.",
-        done: "A follow-up performance report documenting early results, outstanding issues and additional optimisation priorities."
-      },
-      {
-        title: "Assess commercial performance and agree next-quarter priorities", source: "Content Performance", section: "content-audit", owner: "Marketing Lead + SEO + Analytics", timing: "Week 13",
-        reason: "By the end of the 90 days, assess whether changes are bringing more relevant visitors to commercial pages and whether those visits are leading to product evaluations and signups, where attribution allows.",
-        tasks: ["Review organic landing-page traffic, product-page journeys, trial signups and qualified leads where identifiable.", "Compare delivery against the agreed page-level and consolidation recommendations.", "Agree which existing pages, new topics or conversion improvements warrant further investment."],
-        measure: "Qualified organic visits, trial signups, qualified leads where attributable and completed initiatives.",
-        done: "A completed 90-day review and an agreed content plan with owners for the following quarter."
-      },
-    ],
+    "metric": "Article-to-product page visits",
+    "purpose": "Whether readers are progressing towards product evaluation"
   },
+  {
+    "metric": "Organic trial registrations",
+    "purpose": "Whether content is contributing to customer acquisition"
+  },
+  {
+    "metric": "Qualified organic trials",
+    "purpose": "Whether we're attracting the right potential customers"
+  },
+  {
+    "metric": "Organic-sourced qualified pipeline",
+    "purpose": "Whether the work is contributing to business growth"
+  }
 ];

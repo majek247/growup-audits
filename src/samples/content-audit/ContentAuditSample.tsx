@@ -7,7 +7,7 @@ const sections = [
   {
     id: "content-audit",
     label: "Content Audit",
-    description: "A closer look at content performance and growth opportunities.",
+    description: "A review of how your existing content performs and where improvements could help you attract more qualified buyers.",
   },
   {
     id: "roadmap",
@@ -30,7 +30,7 @@ export default function ContentAuditSample() {
         auditKind="content"
         company="AttributeIQ"
         title="Content Audit"
-        description="A closer look at content performance and growth opportunities."
+        description="A review of how your existing content performs and where improvements could help you attract more qualified buyers."
         sections={sections}
       >
         {(activeSection, navigateToSection) => {

@@ -56,3 +56,111 @@
   .ces-card-top{align-items:flex-start;flex-wrap:wrap}
   .ces-next{align-items:flex-start;flex-direction:column;padding:23px}
 }
+
+
+/* CONTENT ROADMAP OUTCOMES AND MEASUREMENT */
+
+.gcr-section .gcr-phase-outcome {
+  margin: 20px 0 0;
+  padding: 18px 20px;
+  background: #e7f1ee;
+  border-left: 3px solid #137577;
+  border-radius: 3px;
+}
+
+.gcr-section .gcr-phase-outcome > strong {
+  display: block;
+  color: #10383d;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.gcr-section .gcr-phase-outcome p {
+  font-size: 13px;
+  line-height: 1.75;
+  margin: 0;
+  color: #263b40;
+}
+
+.gcr-section .gcr-measurement {
+  margin-top: 24px;
+  padding: 24px;
+  background: #fff;
+  border: 1px solid #dfe5e3;
+  border-radius: 6px;
+}
+
+.gcr-section .gcr-measurement-head {
+  margin-bottom: 20px;
+}
+
+.gcr-section .gcr-measurement-head h3 {
+  margin: 0 0 8px;
+  font-size: 21px;
+  line-height: 1.4;
+  color: #0b202c;
+  font-weight: 700;
+}
+
+.gcr-section .gcr-measurement-head p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.8;
+  color: #35484d;
+}
+
+.gcr-section .gcr-measurement-table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.gcr-section .gcr-measurement-table th {
+  padding: 12px 16px;
+  background: #e9efed;
+  color: #0b202c;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.gcr-section .gcr-measurement-table th:first-child {
+  width: 38%;
+}
+
+.gcr-section .gcr-measurement-table td {
+  padding: 15px 16px;
+  border-bottom: 1px solid #e5eae8;
+  vertical-align: top;
+  color: #35484d;
+}
+
+.gcr-section .gcr-measurement-table td strong {
+  font-weight: 600;
+  color: #0b202c;
+}
+
+.gcr-section .gcr-measurement-table tr:last-child td {
+  border-bottom: 0;
+}
+
+.gcr-section .grm-note {
+  margin-top: 16px;
+  line-height: 1.7;
+}
+
+@media (max-width: 760px) {
+  .gcr-section .gcr-measurement {
+    padding: 18px;
+  }
+
+  .gcr-section .gcr-measurement-table {
+    min-width: 500px;
+  }
+
+  .gcr-section .gcr-phase-outcome {
+    padding: 16px;
+  }
+}
